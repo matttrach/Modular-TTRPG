@@ -1,0 +1,45 @@
+# Modular TTRPG
+
+A setting-agnostic, modular tabletop RPG system where distinct scene types are resolved by standalone, purpose-built board/card games instead of a single monolithic rulebook. A centralized **Character Sheet** bridges all modules using three cross-game Status Pools, nine Attributes, eighteen Skills, and permanent **Boons & Banes**.
+
+## Repository Structure
+
+Each game/mode lives in its own top-level directory, like modules in a workspace:
+
+| Directory | Role | Status |
+| --- | --- | --- |
+| [`beginnings/`](beginnings/) | Solo or co-op backstory & character-creation game (`3 Acts × 3 Hooks`) + Go balance checker | Rules & budgets locked; Go checker implemented |
+| [`clash/`](clash/) | Tactical combat & multi-phase boss encounters | Concept & bridge notes only |
+| [`delve/`](delve/) | Dungeon crawling, ruins, and overland travel/survival | Concept & bridge notes only |
+| [`shadowbound/`](shadowbound/) | Stealth, heists, and chases | Concept & bridge notes only |
+| [`intrigue/`](intrigue/) | Social manipulation, negotiation, and mystery/investigation | Concept & bridge notes only |
+| [`cipher/`](cipher/) | Puzzles, riddles, codes, mechanical locks, and traps | Concept & bridge notes only |
+| [`docs/`](docs/) | System architecture, finalized character sheet, and open gaps/ambiguities | Distilled from design notebook |
+
+## Shared System Summary
+
+- **Status Pools (3, base `10`):** `Body`, `Mind`, `Emotion` — `Total = 10 + Boons - Banes`.
+- **Attributes (9, `1–20` scale, base `10`):** Permanent after *Beginnings*. Only *Beginnings* may alter Attributes (capped `6–18` during character creation).
+  - **Physical:** Strength, Dexterity, Endurance
+  - **Mental:** Intellect, Wits, Resolve
+  - **Emotional:** Charisma, Empathy, Presence
+- **Skills (18, 2 per Attribute, base rank `0`):** `Total = Base + Rank + Boons - Banes`. In play after *Beginnings*, only **Skills** take Boons and Banes.
+- **Boons & Banes:** Unified terminology where **Boons** are any `+` modifiers (including starting gear/relics) and **Banes** are any `-` modifiers (including psychological/social tolls).
+
+## Go Tooling
+
+Requires Go 1.19+.
+
+Run all unit tests (including *Beginnings* Hook budget checks and notebook example validations):
+
+```bash
+go test -v ./...
+```
+
+Run the CLI balance checker against a JSON file of Hook cards:
+
+```bash
+go run ./beginnings/cmd/checkhooks -file beginnings/data/sample_hooks_draft.json
+```
+
+See [`docs/gaps-and-ambiguities.md`](docs/gaps-and-ambiguities.md) for verified math discrepancies and open design questions carried over from the source notebook.
