@@ -1,0 +1,30 @@
+{
+  "id": "act2-collapsing-structure-2",
+  "title": "Trapped in a Collapse",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Squeeze Through a Crack",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Twists through shifting gaps" },
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Holds breath past thick dust" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Tumbles clear of rubble" },
+        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Shrugs off falling grit" }
+      ],
+      "character_hook": "Took an untested crawlspace through falling dust and tumbled out bruised into open air."
+    },
+    {
+      "name": "Dig Out a Companion",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Lifts pinned timber aside" },
+        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Keeps a trapped friend calm" },
+        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Follows steady tapping cues" },
+        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Keeps everyone talking and hopeful" }
+      ],
+      "character_hook": "Refused to bolt while another voice echoed inside, clawing rubble free until both of you stumbled clear."
+    }
+  ]
+}

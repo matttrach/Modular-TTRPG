@@ -1,0 +1,35 @@
+{
+  "id": "act2-night-ambush-1",
+  "title": "Ambushed on the Road",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Kick Up Dust and Bolt",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Fast, desperate sprint" },
+        { "layer": "status_pool", "target": "Emotion", "delta": -1, "reason": "Jumpiness after dark ever since" },
+        { "layer": "attribute", "target": "Dexterity", "delta": 2, "reason": "Ducks low and breaks free" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Spots a gap in the circle" },
+        { "layer": "attribute", "target": "Strength", "delta": -1, "reason": "Relies on speed, not force" },
+        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Flings grit accurately" },
+        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Reads the ambushers' spacing" }
+      ],
+      "character_hook": "Toppled the lantern, flung loose dirt, and vanished into the brush before the circle closed."
+    },
+    {
+      "name": "Steal the Only Mount",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Cold smugness escaping clean" },
+        { "layer": "status_pool", "target": "Body", "delta": -1, "reason": "Sore from a frantic ride" },
+        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Ignores shouts behind" },
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Swings cleanly into the saddle" },
+        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Calls out a false direction" },
+        { "layer": "skill", "target": "Intimidation", "delta": 1, "reason": "Strikes back a grasping hand" }
+      ],
+      "character_hook": "Shoved a frightened traveler out of the saddle and rode off into the night, leaving them stranded before the ambushers."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "act2-rising-flood-1",
+  "title": "Caught in Rising Water",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Guide Everyone to High Ground",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Clear head amid chaos" },
+        { "layer": "status_pool", "target": "Body", "delta": -1, "reason": "Chilled deep by surging water" },
+        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Steady commanding voice" },
+        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Spreads weight across firm footing" },
+        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Directs a calm single-file climb" },
+        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Keeps watch on the rising edge" }
+      ],
+      "character_hook": "Called out clear orders and paced a careful line up to high ground before the rushing water crested."
+    },
+    {
+      "name": "Haul the Stranded Clear",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Hard-won grit fighting the current" },
+        { "layer": "status_pool", "target": "Mind", "delta": -1, "reason": "Exhausted from near-drowning panic" },
+        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Holds tight against the surge" },
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Keeps going through cold water" },
+        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Braces and pulls others up" },
+        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Endures the biting chill" }
+      ],
+      "character_hook": "Waded back into waist-deep current to haul a trapped neighbor up onto dry stone."
+    }
+  ]
+}

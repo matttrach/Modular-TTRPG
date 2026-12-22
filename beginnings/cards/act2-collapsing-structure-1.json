@@ -1,0 +1,35 @@
+{
+  "id": "act2-collapsing-structure-1",
+  "title": "Trapped in a Collapse",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Brace the Frame",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Methodical under falling dust" },
+        { "layer": "status_pool", "target": "Emotion", "delta": -1, "reason": "Haunted by the creaking dark" },
+        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Reads where the load bears" },
+        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Props a heavy beam steady" },
+        { "layer": "skill", "target": "Tinkering", "delta": 1, "reason": "Wedges scrap supports fast" },
+        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Finds the safest gap out" }
+      ],
+      "character_hook": "Stayed calm beneath shifting timber, wedged a makeshift brace, and crawled out before the final drop."
+    },
+    {
+      "name": "Bar the Narrow Gap",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Cold relief saving own skin" },
+        { "layer": "status_pool", "target": "Mind", "delta": -1, "reason": "Guilty echo of muffled cries" },
+        { "layer": "attribute", "target": "Strength", "delta": 2, "reason": "Pries loose debris forward" },
+        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Blocks out voices behind" },
+        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Cares only about getting free" },
+        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Forces a clear exit alone" },
+        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Claims the passage was already sealed" }
+      ],
+      "character_hook": "Slipped through the last opening and pulled loose stone across it to keep dust back—leaving someone behind trapped in the dark."
+    }
+  ]
+}

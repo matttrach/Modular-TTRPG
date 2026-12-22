@@ -1,0 +1,35 @@
+{
+  "id": "act2-wild-beast-1",
+  "title": "Cornered by a Wild Creature",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Make Yourself Loud",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Burst of desperate energy" },
+        { "layer": "status_pool", "target": "Emotion", "delta": -1, "reason": "Shaken long after it bolted" },
+        { "layer": "attribute", "target": "Presence", "delta": 2, "reason": "Wild, startling bluff" },
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Darts clear of a lunge" },
+        { "layer": "attribute", "target": "Intellect", "delta": -1, "reason": "Pure instinct, no plan" },
+        { "layer": "skill", "target": "Intimidation", "delta": 1, "reason": "Roars and clashes gear" },
+        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Scrambles to higher ground" }
+      ],
+      "character_hook": "Waved sparks, shouted wildly, and bluff-charged a cornered beast until it turned and fled."
+    },
+    {
+      "name": "Draw Its Chase Away",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Relief seeing others escape" },
+        { "layer": "status_pool", "target": "Body", "delta": -1, "reason": "Scraped and bruised running" },
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Outlasts the chase" },
+        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Shields panicked companions" },
+        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Sprints past exhaustion" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Slips through tight cover" }
+      ],
+      "character_hook": "Whistled and ran the opposite way so a frightened group could scramble to safety unharmed."
+    }
+  ]
+}

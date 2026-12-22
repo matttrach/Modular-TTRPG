@@ -1,0 +1,30 @@
+{
+  "id": "act2-rising-flood-2",
+  "title": "Caught in Rising Water",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Ride the Current on Debris",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Balances on tumbling timber" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Spots a low branch to grab" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Leaps from drift to bank" },
+        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Catches an overhanging rope" }
+      ],
+      "character_hook": "Clung to floating driftwood through swirling rapids and lunged onto a low bank with seconds to spare."
+    },
+    {
+      "name": "Take the Only Boat",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Shoves others off the bow" },
+        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Ignores desperate pleas" },
+        { "layer": "skill", "target": "Intimidation", "delta": 1, "reason": "Threatens back anyone reaching out" },
+        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Rows hard without looking back" }
+      ],
+      "character_hook": "Cut loose the only raft to save yourself, pushing weaker hands away and leaving others stranded in rising water."
+    }
+  ]
+}
