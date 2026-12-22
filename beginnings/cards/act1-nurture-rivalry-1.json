@@ -1,0 +1,29 @@
+{
+  "id": "act1-nurture-rivalry-1",
+  "title": "Raised Amid Rivalry",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Daring Challenger",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Bold physical contests" },
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Quick feints and footwork" },
+        { "layer": "skill", "target": "Melee", "delta": 1, "reason": "Play-sparring every afternoon" }
+      ],
+      "character_hook": "Always answered every dare with a grin, turning ordinary afternoons into spirited contests."
+    },
+    {
+      "name": "Bitter Competitor",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "attribute", "target": "Presence", "delta": 2, "reason": "Refuses to yield ground" },
+        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Sharp, persuasive boasting" },
+        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Treats peers as obstacles" },
+        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Spins every win favorably" }
+      ],
+      "character_hook": "Grew tired of finishing second and learned to press every edge just to stay ahead of rivals."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "act1-nurture-solitary-2",
+  "title": "Raised in Quiet Solitude",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Daydreaming Wanderer",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Roaming quiet trails" },
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Unbothered by long walks" },
+        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Patient solitary practice" }
+      ],
+      "character_hook": "Filled silent afternoons with wandering daydreams and restless curiosity about what lay beyond sight."
+    },
+    {
+      "name": "Detached Skeptic",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "attribute", "target": "Resolve", "delta": 2, "reason": "Unmoved by loneliness" },
+        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Cool, unreadable stillness" },
+        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Distant from others' feelings" },
+        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Hardened against discomfort" }
+      ],
+      "character_hook": "Grew so comfortable in silence that other people's attachments began to seem fragile and inconvenient."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "act1-nurture-independent-2",
+  "title": "Raised to Stand Alone",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Self-Taught Steward",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Builds dependable habits" },
+        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Keeps personal promises" },
+        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Pushes through minor hardship" }
+      ],
+      "character_hook": "With little hand-holding, invented strict daily habits to stay steady, capable, and accountable."
+    },
+    {
+      "name": "Steady Companion",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Shoulders own share" },
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Reliable over long stretches" },
+        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Keeps pace to help others" }
+      ],
+      "character_hook": "Learned independence early and chose to be the dependable presence that others could lean on."
+    }
+  ]
+}

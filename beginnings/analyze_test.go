@@ -68,25 +68,25 @@ func TestAnalyzeDeck_ActICardsValidAndBalanced(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadCardsFromDir(cards) failed: %v", err)
 	}
-	if len(cards) != 24 {
-		t.Fatalf("expected 24 Act I cards in beginnings/cards (12 race + 12 upbringing), got %d", len(cards))
+	if len(cards) != 36 {
+		t.Fatalf("expected 36 Act I cards in beginnings/cards (12 born + 12 upbringing + 12 nurture), got %d", len(cards))
 	}
 
 	report := AnalyzeDeck(cards)
-	if report.ActCounts[ActI] != 24 || report.ActCounts[ActII] != 0 || report.ActCounts[ActIII] != 0 {
+	if report.ActCounts[ActI] != 36 || report.ActCounts[ActII] != 0 || report.ActCounts[ActIII] != 0 {
 		t.Errorf("unexpected Act counts: %+v", report.ActCounts)
 	}
-	// Exact 12/12/12/12 balance across Law, Chaos, Good, Evil.
+	// Exact 18/18/18/18 balance across Law, Chaos, Good, Evil.
 	for _, align := range []Alignment{AlignLaw, AlignChaos, AlignGood, AlignEvil} {
-		if report.AlignmentCounts[align] != 12 {
-			t.Errorf("expected %s count 12, got %d", align, report.AlignmentCounts[align])
+		if report.AlignmentCounts[align] != 18 {
+			t.Errorf("expected %s count 18, got %d", align, report.AlignmentCounts[align])
 		}
 	}
 	if len(report.Issues) != 0 {
-		t.Fatalf("expected 0 validation issues across 24 Act I cards, got %d: %v", len(report.Issues), report.Issues)
+		t.Fatalf("expected 0 validation issues across 36 Act I cards, got %d: %v", len(report.Issues), report.Issues)
 	}
 
-	// All 9 Attributes and all 18 Skills should have coverage across the 24 Act I cards.
+	// All 9 Attributes and all 18 Skills should have coverage across the 36 Act I cards.
 	for _, skill := range ValidSkills {
 		if report.SkillReach[skill].Uncovered {
 			t.Errorf("expected Skill %s to be covered", skill)
@@ -99,7 +99,7 @@ func TestAnalyzeDeck_ActICardsValidAndBalanced(t *testing.T) {
 	}
 
 	out := report.FormatText()
-	if !strings.Contains(out, "Validation: OK (0 rule issues across 24 card(s))") {
+	if !strings.Contains(out, "Validation: OK (0 rule issues across 36 card(s))") {
 		t.Errorf("FormatText missing OK validation summary:\n%s", out)
 	}
 }

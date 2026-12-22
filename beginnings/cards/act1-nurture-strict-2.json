@@ -1,0 +1,30 @@
+{
+  "id": "act1-nurture-strict-2",
+  "title": "Raised Under Strict Expectations",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Quiet Rebel",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "attribute", "target": "Dexterity", "delta": 2, "reason": "Slipped past watchful eyes" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Fast with clever alternatives" },
+        { "layer": "attribute", "target": "Endurance", "delta": -1, "reason": "Avoided tedious drills" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Light, unseen footing" }
+      ],
+      "character_hook": "Chafed under constant oversight and learned to bend rigid schedules whenever no one was looking."
+    },
+    {
+      "name": "Perfectionist Critic",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "attribute", "target": "Presence", "delta": 2, "reason": "Sharp, demanding gaze" },
+        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Unbending standards" },
+        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Little patience for mistakes" },
+        { "layer": "skill", "target": "Intimidation", "delta": 1, "reason": "Calls out every flaw bluntly" }
+      ],
+      "character_hook": "Absorbed harsh expectations so deeply that others are now judged by the same unforgiving measure."
+    }
+  ]
+}

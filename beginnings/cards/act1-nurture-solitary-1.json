@@ -1,0 +1,29 @@
+{
+  "id": "act1-nurture-solitary-1",
+  "title": "Raised in Quiet Solitude",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Patient Observer",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "attribute", "target": "Intellect", "delta": 2, "reason": "Long hours of reflection" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Notices subtle patterns" },
+        { "layer": "attribute", "target": "Charisma", "delta": -1, "reason": "Unused to lively chatter" },
+        { "layer": "skill", "target": "Arcana", "delta": 1, "reason": "Ponders old mysteries quietly" }
+      ],
+      "character_hook": "Spent quiet years watching the seasons turn and ordering scattered thoughts into careful understanding."
+    },
+    {
+      "name": "Gentle Watcher",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Attentive to small signs" },
+        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Quiet appreciation for life" },
+        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Sharp ears in stillness" }
+      ],
+      "character_hook": "Found peace in stillness and carried a gentle, attentive concern for anyone passing nearby."
+    }
+  ]
+}
