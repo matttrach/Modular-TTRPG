@@ -1,0 +1,35 @@
+{
+  "id": "act2-prove-yourself-1",
+  "title": "Proving Yourself to a Tough Crew",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Pull Off a Bold Stunt",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Raw athletic daring" },
+        { "layer": "status_pool", "target": "Emotion", "delta": -1, "reason": "Nervous strain chasing approval" },
+        { "layer": "attribute", "target": "Dexterity", "delta": 2, "reason": "Flashy, fearless timing" },
+        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Commands surprised cheers" },
+        { "layer": "attribute", "target": "Intellect", "delta": -1, "reason": "Leapt before checking the risk" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Executes a risky leap cleanly" },
+        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Nails a tough target under stares" }
+      ],
+      "character_hook": "Answered a tough crew's jeers with a wild, unorthodox stunt that silenced the room and earned a nod."
+    },
+    {
+      "name": "Stand Up for the Newcomer",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Steady pride doing right" },
+        { "layer": "status_pool", "target": "Body", "delta": -1, "reason": "Took a hard shove stepping in" },
+        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Refuses to be bullied aside" },
+        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Refuses to watch hazing go too far" },
+        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Sets a fairer tone" },
+        { "layer": "skill", "target": "Melee", "delta": 1, "reason": "Blocks a bully cleanly" }
+      ],
+      "character_hook": "Stepped between a veteran crew and a nervous newcomer, proving your courage by refusing to join cruel hazing."
+    }
+  ]
+}

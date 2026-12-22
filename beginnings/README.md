@@ -67,14 +67,16 @@ See [`docs/story-guidelines.md`](../docs/story-guidelines.md) for full details:
 
 Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed with the card's Act in lowercase `kebab-case` (`act<N>-<slug>-<variant>.json` when multiple hooks share a title/theme, e.g., `act1-born-human-1.json` / `act1-born-human-2.json`).
 
-`beginnings/cards/` holds **60 validated Hook cards** (**36 Act I + 24 Act II**), balanced **30 Law / 30 Chaos / 30 Good / 30 Evil**, with **0 rule issues** and full coverage across **all 3 Status Pools**, **all 9 Attributes**, and **all 18 Skills**:
+**Deck-Size Norm:** Each Act targets **36 cards** (3 categories × 12 cards each, 6 themes × 2 opposite-orthogonal cards per theme).
 
-### Act I — Child (36 cards, 3 pillars)
+`beginnings/cards/` holds **72 validated Hook cards** (**36 Act I + 36 Act II**), balanced **36 Law / 36 Chaos / 36 Good / 36 Evil**, with **0 rule issues** and full coverage across **all 3 Status Pools**, **all 9 Attributes**, and **all 18 Skills**:
+
+### Act I — Child (36 cards, 3 categories)
 1. **Nature (`act1-born-*`, 12 cards):** Dwarf, Elf, Gnome, Halfling, Human, Orc
 2. **Environment / Socioeconomic (`act1-upbringing-*`, 12 cards):** Artisan, Laborer, Merchant, Noble, Traveler, Ward
 3. **Nurture (`act1-nurture-*`, 12 cards):** Independent, Mentor, Rivalry, Solitary, Strict, Warm
 
-### Act II — Adolescent (24 cards, 2 categories)
+### Act II — Adolescent (36 cards, 3 categories)
 1. **Trouble & Overconfidence (12 cards):**
    - `act2-after-curfew-{1,2}.json` — `1: C+G | 2: L+E`
    - `act2-bad-wager-{1,2}.json` — `1: C+E | 2: L+G`
@@ -89,6 +91,13 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed wit
    - `act2-rising-flood-{1,2}.json` — `1: L+G | 2: C+E`
    - `act2-wild-beast-{1,2}.json` — `1: C+G | 2: L+E`
    - `act2-wildfire-{1,2}.json` — `1: C+G | 2: L+E`
+3. **Early Craft & Proving Yourself (12 cards):**
+   - `act2-borrowed-workshop-{1,2}.json` — `1: C+G | 2: L+E`
+   - `act2-failed-audition-{1,2}.json` — `1: L+E | 2: C+G`
+   - `act2-first-apprenticeship-{1,2}.json` — `1: L+G | 2: C+E`
+   - `act2-first-errand-{1,2}.json` — `1: L+G | 2: C+E`
+   - `act2-prove-yourself-{1,2}.json` — `1: C+G | 2: L+E`
+   - `act2-unlicensed-trade-{1,2}.json` — `1: C+E | 2: L+G`
 
 ## Balance Checker & Deck Analyzer (Go)
 

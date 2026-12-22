@@ -1,0 +1,34 @@
+{
+  "id": "act2-borrowed-workshop-1",
+  "title": "Working After Hours",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Tinker With Leftover Scraps",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Excitement of midnight experiments" },
+        { "layer": "status_pool", "target": "Body", "delta": -1, "reason": "Running on very little sleep" },
+        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Invents clever workarounds" },
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Fine, quiet craftsmanship" },
+        { "layer": "skill", "target": "Tinkering", "delta": 1, "reason": "Builds from spare odds and ends" },
+        { "layer": "skill", "target": "Arcana", "delta": 1, "reason": "Tests strange unmarked notes" }
+      ],
+      "character_hook": "Slipped into a quiet workspace after dark to teach yourself a craft using scraps no one would miss."
+    },
+    {
+      "name": "Finish a Friend's Late Order",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Steady push through exhaustion" },
+        { "layer": "status_pool", "target": "Emotion", "delta": -1, "reason": "Worried about letting a friend down" },
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Works straight through the night" },
+        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Keeps heavy work moving" },
+        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Pushes past sore hands" },
+        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Fights off heavy fatigue" }
+      ],
+      "character_hook": "Stayed up silently to finish a struggling friend's overdue task so they wouldn't lose their livelihood."
+    }
+  ]
+}

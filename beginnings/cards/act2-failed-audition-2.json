@@ -1,0 +1,30 @@
+{
+  "id": "act2-failed-audition-2",
+  "title": "Turned Away at the Door",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Start Your Own Way",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Unfazed, grinning defiance" },
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Keeps going on scrap resources" },
+        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Hauls own gear everywhere" },
+        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Finds informal backers" }
+      ],
+      "character_hook": "Laughed off a closed door and began offering your skills directly to anyone willing to take a chance."
+    },
+    {
+      "name": "Coach Another Hopeful",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Knows how rejection stings" },
+        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Warm, encouraging tone" },
+        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Steadies nervous peers" },
+        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Spots another's hidden strength" }
+      ],
+      "character_hook": "Turned your own disappointment into kindness, helping another hopeful prepare so they succeeded where you didn't."
+    }
+  ]
+}

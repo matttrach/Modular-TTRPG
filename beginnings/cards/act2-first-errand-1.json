@@ -1,0 +1,34 @@
+{
+  "id": "act2-first-errand-1",
+  "title": "A Humble First Job",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Deliver on Time, Every Time",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Organized, dependable routine" },
+        { "layer": "status_pool", "target": "Emotion", "delta": -1, "reason": "Feels unappreciated doing small work" },
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Never misses a scheduled run" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Maps the fastest safe routes" },
+        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Catches small address errors" },
+        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Keeps track of every parcel" }
+      ],
+      "character_hook": "Treated a small, thankless errand like a vital oath and built a quiet name for total reliability."
+    },
+    {
+      "name": "Go the Extra Mile for Someone",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Warm pride helping a stranger" },
+        { "layer": "status_pool", "target": "Mind", "delta": -1, "reason": "Fretting over unexpected delays" },
+        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Notices when someone needs kindness" },
+        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Carries extra load willingly" },
+        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Climbs extra flights without pause" },
+        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Hears what a hurried note left out" }
+      ],
+      "character_hook": "Went out of your way on a humble errand to check on someone lonely, earning a lifelong friend."
+    }
+  ]
+}

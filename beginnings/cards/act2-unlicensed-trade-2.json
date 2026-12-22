@@ -1,0 +1,30 @@
+{
+  "id": "act2-unlicensed-trade-2",
+  "title": "Selling Without a Permit",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Earn a Proper Stamp",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Keeps tidy sales ledgers" },
+        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Waits patiently through red tape" },
+        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Checks fair weights and prices" },
+        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Stays polite during inspections" }
+      ],
+      "character_hook": "Put aside fast street coins to save up fees, keep honest books, and earn a legitimate right to trade."
+    },
+    {
+      "name": "Share Surplus With Neighbors",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Sees who truly needs supplies" },
+        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Builds warm local trust" },
+        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Knows when to cut a fair break" },
+        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Organizes honest neighbor trades" }
+      ],
+      "character_hook": "Traded fairly with struggling households and gave unsold essentials away rather than let them go to waste."
+    }
+  ]
+}
