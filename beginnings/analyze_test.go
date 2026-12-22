@@ -12,7 +12,7 @@ func TestLoadCardFile_And_Errors(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadCardFile failed: %v", err)
 	}
-	if card.Title != "Human Oath & Kindness" || card.Act != ActI || len(card.Paths) != 2 {
+	if card.Title != "Child of a River Town" || card.Act != ActI || len(card.Paths) != 2 {
 		t.Fatalf("unexpected card loaded: %+v", card)
 	}
 

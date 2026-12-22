@@ -27,6 +27,17 @@ All card text and default hooks are written for a **young-teen / under-16** audi
   - **Forbidden pairs:** `Law + Chaos`, `Good + Evil`, and identical pairs (`Law + Law`, etc.).
 - **Enforced by Code:** The Go validator (`beginnings/checker.go`) rejects any 2-path card with opposite or identical alignments.
 
+### Alignment Definitions
+
+- **Chaotic:** Resists structure and authority, dislikes following rules, and values freedom.
+- **Lawful:** Seeks structure and authority; often uncomfortable not knowing what to do next or facing situations they can't predict or control.
+- **Good:** Values improving the lives of others and feels uncomfortable with violence; often struggles with the reality of hurting others to protect the people they care about in harsh environments.
+- **Evil:** Enjoys despicable, depraved, or selfish behavior; feels uncomfortable allowing others to get the better of them (as they see it) or passing up any possible advantage they can take. *(Card text still stays under-16 safe—no graphic depravity, gore, sex, or murder.)*
+
+### Neutral Circumstance Card Titles
+
+Every Story Hook card across the deck must have a **unique title** (enforced as a hard error by `checkhooks`) that names a **neutral circumstance or moment**—never summarizing, pairing, or telegraphing the two choices (avoid `"X & Y"` path-splitting titles).
+
 ### Evil vs. Chaos Rubric
 
 Do **not** label merely unlawful, mischievous, blunt, or moody behavior as `Evil`.
