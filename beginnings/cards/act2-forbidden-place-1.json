@@ -1,0 +1,35 @@
+{
+  "id": "act2-forbidden-place-1",
+  "title": "Trespassing Off-Limits",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Dare the Threshold",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Adrenaline-fueled climb" },
+        { "layer": "status_pool", "target": "Emotion", "delta": -1, "reason": "Rattled nerves in the dark" },
+        { "layer": "attribute", "target": "Dexterity", "delta": 2, "reason": "Squeezes past locked bars" },
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Outruns sudden trouble" },
+        { "layer": "attribute", "target": "Intellect", "delta": -1, "reason": "Ignored every warning sign" },
+        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Scales a steep wall" },
+        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Scans dimly lit shadows" }
+      ],
+      "character_hook": "Crept past a warning marker on a dare and saw something no youth was meant to witness."
+    },
+    {
+      "name": "Pull a Friend Back",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Relief at saving a friend" },
+        { "layer": "status_pool", "target": "Body", "delta": -1, "reason": "Took a hard tumble pulling free" },
+        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Hauls a companion clear" },
+        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Senses rising panic" },
+        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Judges when fear takes over" },
+        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Shakes off scrapes and bruises" }
+      ],
+      "character_hook": "Followed a reckless friend into a restricted place only to drag them back to safety."
+    }
+  ]
+}

@@ -8,10 +8,30 @@
       "name": "Devoted Pupil",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "attribute", "target": "Intellect", "delta": 2, "reason": "Careful, structured lessons" },
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Patient dedication" },
-        { "layer": "attribute", "target": "Strength", "delta": -1, "reason": "Long hours studying" },
-        { "layer": "skill", "target": "Arcana", "delta": 1, "reason": "Learned ancient principles" }
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 2,
+          "reason": "Careful, structured lessons"
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1,
+          "reason": "Patient dedication"
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": -1,
+          "reason": "Long hours studying"
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1,
+          "reason": "Learned ancient principles"
+        }
       ],
       "character_hook": "Absorbed every careful lesson from a patient elder and still measures decisions against those teachings."
     },
@@ -19,12 +39,32 @@
       "name": "Cunning Protege",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "attribute", "target": "Wits", "delta": 2, "reason": "Spotted unspoken shortcuts" },
-        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Quick strategic mind" },
-        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Outgrew gentle advice" },
-        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Reads motives beneath words" }
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 2,
+          "reason": "Spotted unspoken shortcuts"
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1,
+          "reason": "Quick strategic mind"
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": -1,
+          "reason": "Outgrew gentle advice"
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1,
+          "reason": "Reads motives beneath words"
+        }
       ],
-      "character_hook": "Learned every useful lesson quickly, then quietly set aside the elder's restraint to pursue personal leverage."
+      "character_hook": "Twisted your elder's hard-earned teachings to exploit trusting learners and strip away their confidence for your own gain."
     }
   ]
 }

@@ -1,0 +1,70 @@
+{
+  "id": "act2-forbidden-place-2",
+  "title": "Trespassing Off-Limits",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Study the Seals",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1,
+          "reason": "Reads old boundary marks"
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1,
+          "reason": "Holds steady while inspecting"
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1,
+          "reason": "Recognizes protective wards"
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1,
+          "reason": "Works out why it was sealed"
+        }
+      ],
+      "character_hook": "Stopped at the edge to map the warnings and left with sharp curiosity about why the place was closed."
+    },
+    {
+      "name": "Slip Inside for Treasure",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1,
+          "reason": "Watches patrol rhythms"
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1,
+          "reason": "Quiet, deft hands"
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1,
+          "reason": "Forces a stubborn latch"
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1,
+          "reason": "Hides what was taken"
+        }
+      ],
+      "character_hook": "Broke the barrier protecting others from harm and roughed up an unarmed caretaker just to grab a valuable keepsake."
+    }
+  ]
+}

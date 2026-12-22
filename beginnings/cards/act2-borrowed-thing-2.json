@@ -1,0 +1,64 @@
+{
+  "id": "act2-borrowed-thing-2",
+  "title": "Something Borrowed, Something Lost",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Replace It Quietly",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1,
+          "reason": "Scrambles for a substitute"
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1,
+          "reason": "Fast, improvised swap"
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1,
+          "reason": "Tracks down a close match"
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1,
+          "reason": "Snags a hard-to-reach spare"
+        }
+      ],
+      "character_hook": "Pulled off a frantic secret swap that barely fooled the owner\u2014and still wonders if anyone noticed."
+    },
+    {
+      "name": "Blame Someone Else",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1,
+          "reason": "Cool, unshakable denial"
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1,
+          "reason": "Sounds completely convincing"
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 2,
+          "reason": "Smooth, layered excuse"
+        }
+      ],
+      "character_hook": "Framed an innocent, vulnerable peer with planted proof and watched them face exile and lasting ruin so you stayed clean."
+    }
+  ]
+}

@@ -18,6 +18,7 @@ All card text and default hooks are written for a **young-teen / under-16** audi
 
 - **Exclude:** Sex or sexual content, murder, gore, famine, suicide, or starving.
 - **Prefer:** Hard moral choices, exile, rivalry, ambition, secrecy, stubborn pride, duty, curiosity, quiet loss, and bittersweet departure.
+- **Writing Evil Without Breaking Under-16 Rules:** Instead of depicting murder, gore, or literal starvation/famine, convey real moral harm through taking someone's last tools, savings, or shelter; beating down someone who can't fight back; framing an innocent to lose everything; leaving someone trapped or blamed; or cruel intimidation.
 
 ## Alignment & Card Structure Rules
 
@@ -25,4 +26,19 @@ All card text and default hooks are written for a **young-teen / under-16** audi
   - **Allowed pairs:** `Law + Good`, `Law + Evil`, `Chaos + Good`, `Chaos + Evil`.
   - **Forbidden pairs:** `Law + Chaos`, `Good + Evil`, and identical pairs (`Law + Law`, etc.).
 - **Enforced by Code:** The Go validator (`beginnings/checker.go`) rejects any 2-path card with opposite or identical alignments.
-- **Act I Race Hooks:** Classic generic fantasy ancestries (`Human`, `Elf`, `Dwarf`, `Halfling`, `Gnome`, `Orc`), each with 2 orthogonal-alignment paths obeying the locked Act I budget (`Status Max Net 0`, `Ability Net +2`, `Skill Rank Net +1`, `±2` max per stat/skill/pool per path).
+
+### Evil vs. Chaos Rubric
+
+Do **not** label merely unlawful, mischievous, blunt, or moody behavior as `Evil`.
+
+- **Chaos** is about **breaking rules, defying authority, and acting impulsively or unorthodoxly** (e.g., sneaking past curfew, taking a wild gamble, bending a rigid schedule, or outsmarting a wealthy bully).
+- **Evil** causes **real, lasting harm to others for selfish ends**, including:
+  - Exploiting or taking from vulnerable people who cannot afford the loss (e.g., stripping a struggling family's last tools or savings rather than tricking someone wealthy).
+  - Using violence, cruelty, or intimidation **when not protecting anyone** (e.g., hurting someone who already yielded or beating down someone weaker).
+  - Framing an innocent person so they suffer harsh, lasting ruin (exile, crippling debt, or loss of livelihood).
+  - Sabotaging what others depend on, or knowingly handing a dangerous item to someone who will use it to hurt others, purely for profit.
+
+## Act I & II Card Decks
+
+- **Act I — Child (`36` cards, 3 pillars):** Nature (`act1-born-*`, 12), Environment/Socioeconomic (`act1-upbringing-*`, 12), and Nurture (`act1-nurture-*`, 12).
+- **Act II — Adolescent (`12` cards):** High-risk, high-reward teenage trouble and overconfidence (`act2-*`).

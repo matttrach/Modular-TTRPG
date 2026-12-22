@@ -8,9 +8,24 @@
       "name": "Drifter",
       "alignment": "Chaos",
       "modifiers": [
-        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Light on their feet" },
-        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Reads unfamiliar crowds" },
-        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Knows how to get by" }
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1,
+          "reason": "Light on their feet"
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1,
+          "reason": "Reads unfamiliar crowds"
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1,
+          "reason": "Knows how to get by"
+        }
       ],
       "character_hook": "Moved between unfamiliar crowds early on, learning which alleys and faces to avoid."
     },
@@ -18,12 +33,32 @@
       "name": "Opportunist",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "attribute", "target": "Charisma", "delta": 2, "reason": "Easy charm" },
-        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Confident bearing" },
-        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Self-interest first" },
-        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Smooth half-truths" }
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 2,
+          "reason": "Easy charm"
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1,
+          "reason": "Confident bearing"
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": -1,
+          "reason": "Self-interest first"
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1,
+          "reason": "Smooth half-truths"
+        }
       ],
-      "character_hook": "Learned to smile through broken promises and steer conversations toward personal gain."
+      "character_hook": "Sold false assurances to desperate people, taking their hard-earned savings and walking away when their plans collapsed."
     }
   ]
 }

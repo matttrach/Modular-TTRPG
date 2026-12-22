@@ -1,0 +1,70 @@
+{
+  "id": "act2-after-curfew-2",
+  "title": "Caught After Curfew",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Serve the Penalty Quietly",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1,
+          "reason": "Accepts long chores"
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1,
+          "reason": "No excuses offered"
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1,
+          "reason": "Endures cold early mornings"
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1,
+          "reason": "Works through strict tasks"
+        }
+      ],
+      "character_hook": "Got caught breaking curfew and took the extra duty calmly, earning back lost trust step by step."
+    },
+    {
+      "name": "Trade Someone's Name",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1,
+          "reason": "Stays cold under questioning"
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1,
+          "reason": "Calculates who takes the fall"
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1,
+          "reason": "Keeps witnesses silent"
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1,
+          "reason": "Leverages small favors"
+        }
+      ],
+      "character_hook": "Sold out an innocent bystander and cornered a weaker witness into silence so someone else took the harsh penalty for your mistake."
+    }
+  ]
+}

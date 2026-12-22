@@ -1,0 +1,106 @@
+{
+  "id": "act2-bad-wager-1",
+  "title": "A Reckless Wager",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Double or Nothing",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1,
+          "reason": "Thrill of raising the stakes"
+        },
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": -1,
+          "reason": "Ignores the odds"
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 2,
+          "reason": "Quick sleight and timing"
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1,
+          "reason": "Reads the crowd's mood"
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": -1,
+          "reason": "Impulsive streak"
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1,
+          "reason": "Bluffs with a grin"
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1,
+          "reason": "Dashes clear if things turn"
+        }
+      ],
+      "character_hook": "Pushed a boast too far and doubled the wager before anyone could call it off."
+    },
+    {
+      "name": "Rig the Odds",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1,
+          "reason": "Cool calculation under pressure"
+        },
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": -1,
+          "reason": "Guilty tension afterward"
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 2,
+          "reason": "Spots an unfair edge"
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1,
+          "reason": "Holds a steady gaze"
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": -1,
+          "reason": "Indifferent to who loses"
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1,
+          "reason": "Knows who cuts corners"
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1,
+          "reason": "Presses the winner's claim"
+        }
+      ],
+      "character_hook": "Cheated a struggling challenger who couldn't afford the loss and walked off with their family's last savings and tools."
+    }
+  ]
+}

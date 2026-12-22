@@ -25,6 +25,7 @@ See [`docs/story-guidelines.md`](../docs/story-guidelines.md) for full details:
 - **Tone:** Classic generic Tolkien/AD&D high fantasy (no Lord of the Rings IP names/trademarks). Somber, melancholy themes (loss, exile, duty, quiet grief) are welcome.
 - **Under-16 Audience:** **NO** sex, murder, gore, famine, suicide, or starving.
 - **Non-Opposite Alignment Rule (enforced in `checker.go`):** Every 2-path card must pair **orthogonal/adjacent** alignments (`Law+Good`, `Law+Evil`, `Chaos+Good`, or `Chaos+Evil`). Opposite pairs (`Law+Chaos`, `Good+Evil`) and duplicate alignments are rejected.
+- **Evil vs. Chaos Rubric:** `Chaos` breaks rules or defies authority; `Evil` causes real, lasting harm to others for selfish ends (exploiting the vulnerable, framing an innocent to face ruin, sabotaging livelihoods, or using cruelty/violence when not protecting someone).
 
 ## Terminology & Global Caps
 
@@ -66,33 +67,21 @@ See [`docs/story-guidelines.md`](../docs/story-guidelines.md) for full details:
 
 Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed with the card's Act in lowercase `kebab-case` (`act<N>-<slug>-<variant>.json` when multiple hooks share a title/theme, e.g., `act1-born-human-1.json` / `act1-born-human-2.json`).
 
-`beginnings/cards/` holds **36 Act I Hook cards** organized into **3 pillars** (12 cards / 24 paths each, 2 cards and all 4 alignments per theme), all validated with **0 rule issues**, balanced **18 Law / 18 Chaos / 18 Good / 18 Evil**, and covering **all 9 Attributes** and **all 18 Skills** (4 paths per Skill):
+`beginnings/cards/` holds **48 validated Hook cards** (**36 Act I + 12 Act II**), balanced **24 Law / 24 Chaos / 24 Good / 24 Evil**, with **0 rule issues** and full coverage across **all 3 Status Pools**, **all 9 Attributes**, and **all 18 Skills**:
 
+### Act I — Child (36 cards, 3 pillars)
 1. **Nature (`act1-born-*`, 12 cards):** Dwarf, Elf, Gnome, Halfling, Human, Orc
 2. **Environment / Socioeconomic (`act1-upbringing-*`, 12 cards):** Artisan, Laborer, Merchant, Noble, Traveler, Ward
 3. **Nurture (`act1-nurture-*`, 12 cards):** Independent, Mentor, Rivalry, Solitary, Strict, Warm
 
-```text
-beginnings/cards/
-├── act1-born-dwarf-{1,2}.json           # 1: L+G | 2: C+E
-├── act1-born-elf-{1,2}.json             # 1: L+E | 2: C+G
-├── act1-born-gnome-{1,2}.json           # 1: C+E | 2: L+G
-├── act1-born-halfling-{1,2}.json        # 1: C+G | 2: L+E
-├── act1-born-human-{1,2}.json           # 1: L+G | 2: C+E
-├── act1-born-orc-{1,2}.json             # 1: C+E | 2: L+G
-├── act1-upbringing-artisan-{1,2}.json   # 1: L+E | 2: C+G
-├── act1-upbringing-laborer-{1,2}.json   # 1: L+G | 2: C+E
-├── act1-upbringing-merchant-{1,2}.json  # 1: C+E | 2: L+G
-├── act1-upbringing-noble-{1,2}.json     # 1: L+G | 2: C+E
-├── act1-upbringing-traveler-{1,2}.json  # 1: C+G | 2: L+E
-├── act1-upbringing-ward-{1,2}.json      # 1: C+E | 2: L+G
-├── act1-nurture-independent-{1,2}.json  # 1: C+E | 2: L+G
-├── act1-nurture-mentor-{1,2}.json       # 1: L+E | 2: C+G
-├── act1-nurture-rivalry-{1,2}.json      # 1: C+E | 2: L+G
-├── act1-nurture-solitary-{1,2}.json     # 1: L+G | 2: C+E
-├── act1-nurture-strict-{1,2}.json       # 1: L+G | 2: C+E
-└── act1-nurture-warm-{1,2}.json         # 1: C+G | 2: L+E
-```
+### Act II — Adolescent (12 cards)
+High-risk, high-reward trouble and overconfidence themes (`act2-*.json`), including balanced `+1 / -1` Status Pool tradeoffs:
+- `act2-after-curfew-{1,2}.json` — `1: C+G | 2: L+E`
+- `act2-bad-wager-{1,2}.json` — `1: C+E | 2: L+G`
+- `act2-borrowed-thing-{1,2}.json` — `1: L+G | 2: C+E`
+- `act2-forbidden-place-{1,2}.json` — `1: C+G | 2: L+E`
+- `act2-found-secret-{1,2}.json` — `1: L+G | 2: C+E`
+- `act2-outmatched-contest-{1,2}.json` — `1: L+E | 2: C+G`
 
 ## Balance Checker & Deck Analyzer (Go)
 

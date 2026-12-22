@@ -1,0 +1,29 @@
+{
+  "id": "act2-outmatched-contest-2",
+  "title": "Out of Your League",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Improvise a Wild Gambit",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Unpredictable footwork" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Spots a weird angle" },
+        { "layer": "skill", "target": "Aim", "delta": 2, "reason": "Lucky long-shot gamble" }
+      ],
+      "character_hook": "Entered a test far above your rank and stunned onlookers with one outrageous, improvised shot."
+    },
+    {
+      "name": "Steady the Underdog",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Goes the full distance" },
+        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Rallies anxious peers" },
+        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Keeps teammates' spirits up" },
+        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Smiles through a tough loss" }
+      ],
+      "character_hook": "Lost the top prize against seasoned rivals, yet turned a harsh defeat into camaraderie for everyone watching."
+    }
+  ]
+}
