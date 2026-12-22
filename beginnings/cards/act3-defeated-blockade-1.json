@@ -1,6 +1,6 @@
 {
   "id": "act3-defeated-blockade-1",
-  "title": "Broke a Standoff or Defense",
+  "title": "Breaking the Standoff",
   "act": 3,
   "subtype": "EVENT",
   "paths": [

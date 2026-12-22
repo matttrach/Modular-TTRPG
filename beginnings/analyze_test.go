@@ -12,7 +12,7 @@ func TestLoadCardFile_And_Errors(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadCardFile failed: %v", err)
 	}
-	if card.Title != "Born a Human" || card.Act != ActI || len(card.Paths) != 2 {
+	if card.Title != "Human Oath & Kindness" || card.Act != ActI || len(card.Paths) != 2 {
 		t.Fatalf("unexpected card loaded: %+v", card)
 	}
 
@@ -264,5 +264,39 @@ func TestAnalyzeDeck_TopThreeDistinctCardsSelection(t *testing.T) {
 	}
 	if got := report.AttributeReach["Strength"].MaxPossible; got != 15 {
 		t.Errorf("expected Strength top-3 max 15 (10 + 2 + 2 + 1), got %d", got)
+	}
+}
+
+func TestAnalyzeDeck_RejectsDuplicateTitles(t *testing.T) {
+	makeCard := func(title string) HookCard {
+		return HookCard{
+			Title: title,
+			Act:   ActI,
+			Paths: []HookPath{
+				{Name: "A", Alignment: AlignLaw, Modifiers: []Modifier{
+					{Layer: LayerAttribute, Target: "Strength", Delta: 2},
+					{Layer: LayerSkill, Target: "Melee", Delta: 1},
+				}},
+				{Name: "B", Alignment: AlignGood, Modifiers: []Modifier{
+					{Layer: LayerAttribute, Target: "Dexterity", Delta: 2},
+					{Layer: LayerSkill, Target: "Aim", Delta: 1},
+				}},
+			},
+		}
+	}
+
+	report := AnalyzeDeck([]HookCard{
+		makeCard("Twin Title"),
+		makeCard("twin title"),
+		makeCard("Unique Title"),
+	})
+	found := false
+	for _, iss := range report.Issues {
+		if iss.Field == "duplicate_title" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("expected duplicate_title hard error, got: %v", report.Issues)
 	}
 }

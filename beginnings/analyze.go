@@ -67,7 +67,19 @@ func AnalyzeDeck(cards []HookCard) DeckReport {
 	}
 
 	cardsByAct := map[Act][]HookCard{}
+	seenTitles := make(map[string]int, len(cards))
 	for _, card := range cards {
+		normTitle := strings.ToLower(strings.TrimSpace(card.Title))
+		if normTitle != "" {
+			seenTitles[normTitle]++
+			if seenTitles[normTitle] > 1 {
+				report.Issues = append(report.Issues, Issue{
+					CardTitle: card.Title,
+					Field:     "duplicate_title",
+					Message:   fmt.Sprintf("duplicate card title %q (every card in a deck must have a unique title)", card.Title),
+				})
+			}
+		}
 		if _, ok := LockedActBudgets[card.Act]; ok {
 			report.ActCounts[card.Act]++
 			cardsByAct[card.Act] = append(cardsByAct[card.Act], card)
