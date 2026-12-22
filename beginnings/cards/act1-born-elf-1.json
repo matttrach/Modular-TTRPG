@@ -5,7 +5,7 @@
   "subtype": "ORIGIN",
   "paths": [
     {
-      "name": "Traditionalist",
+      "name": "High Elf",
       "alignment": "Law",
       "modifiers": [
         {
@@ -44,10 +44,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Holds onto customs or traditions that feel fragile or fading; let the GM and player define what is being preserved."
+      "character_hook": "Devoted to old canopy customs and orderly seasonal watches that keep the realm predictable."
     },
     {
-      "name": "Outcast",
+      "name": "Hill Dwarf",
       "alignment": "Evil",
       "modifiers": [
         {
@@ -86,7 +86,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Betrayed a trusted neighbor's livelihood and left them holding the blame just to protect your own ambition."
+      "character_hook": "Traded timber for stone and relished driving unfair bargains that squeezed desperate neighbors."
     }
   ]
 }

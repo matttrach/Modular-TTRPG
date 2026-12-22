@@ -5,7 +5,7 @@
   "subtype": "ORIGIN",
   "paths": [
     {
-      "name": "Duty-Bound",
+      "name": "Human",
       "alignment": "Law",
       "modifiers": [
         {
@@ -24,10 +24,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Feels bound by an expectation, oath, or role passed down from family or community (GM/player decide the details)."
+      "character_hook": "Grew up by the river locks learning town duties and relying on steady, written schedules."
     },
     {
-      "name": "Kind-Hearted",
+      "name": "Halfling",
       "alignment": "Good",
       "modifiers": [
         {
@@ -46,7 +46,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Stepped in to help someone who had few other allies; carries a lasting sense of care or concern for them."
+      "character_hook": "Spent youth ferrying neighbors across high currents and looking out for folks with nobody else."
     }
   ]
 }

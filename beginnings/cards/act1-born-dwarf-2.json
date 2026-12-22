@@ -5,7 +5,7 @@
   "subtype": "ORIGIN",
   "paths": [
     {
-      "name": "Stubborn Delver",
+      "name": "Mountain Dwarf",
       "alignment": "Chaos",
       "modifiers": [
         {
@@ -44,10 +44,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Prefers climbing unknown ground alone over waiting for permission or company."
+      "character_hook": "Strayed from rigid clan rosters to explore winding side-tunnels and answer to no overseer."
     },
     {
-      "name": "Grudge-Holder",
+      "name": "Dark Elf",
       "alignment": "Evil",
       "modifiers": [
         {
@@ -86,7 +86,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Held grudges fiercely and quietly sabotaged the tools or shelter of anyone who crossed you until they paid dearly."
+      "character_hook": "Turned deep, dark corridors to selfish advantage, claiming the best finds and pushing rivals aside."
     }
   ]
 }

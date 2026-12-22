@@ -5,7 +5,7 @@
   "subtype": "ORIGIN",
   "paths": [
     {
-      "name": "Disciplined Guard",
+      "name": "Half-Orc",
       "alignment": "Law",
       "modifiers": [
         {
@@ -34,10 +34,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Trains tirelessly with plain gear, trusting routine and duty to outlast hard seasons."
+      "character_hook": "Kept camp gear, watch rotations, and signal lanterns strictly ordered so nothing caught them off guard."
     },
     {
-      "name": "Steady Companion",
+      "name": "Human",
       "alignment": "Good",
       "modifiers": [
         {
@@ -66,7 +66,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Carries more than a fair share of the pack so weary travelers can keep moving."
+      "character_hook": "Stood calm watch on the camp perimeter, protecting weary travelers while avoiding needless fights."
     }
   ]
 }

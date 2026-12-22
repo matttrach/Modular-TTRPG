@@ -5,7 +5,7 @@
   "subtype": "ORIGIN",
   "paths": [
     {
-      "name": "Tinkerer",
+      "name": "Gnome",
       "alignment": "Chaos",
       "modifiers": [
         {
@@ -34,10 +34,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Chased an unusual idea or invention despite warnings from elders or peers."
+      "character_hook": "Raised among inventive tinkerers, tearing up blueprints to improvise wild contraptions on a whim."
     },
     {
-      "name": "Secret-Keeper",
+      "name": "Halfling",
       "alignment": "Evil",
       "modifiers": [
         {
@@ -66,7 +66,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Hoarded painful secrets about vulnerable neighbors and used the threat of ruin to force favors out of them."
+      "character_hook": "Hoarded clever spare parts and quietly sold faulty devices to desperate buyers for easy coin."
     }
   ]
 }

@@ -5,7 +5,7 @@
   "subtype": "ORIGIN",
   "paths": [
     {
-      "name": "Wanderer",
+      "name": "Wood Elf",
       "alignment": "Chaos",
       "modifiers": [
         {
@@ -34,10 +34,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Left a familiar home out of restlessness or curiosity; wonders what still waits down the road."
+      "character_hook": "Roamed open pastures far from walls or decrees, valuing freedom and unscheduled days above all."
     },
     {
-      "name": "Caretaker",
+      "name": "Hill Dwarf",
       "alignment": "Good",
       "modifiers": [
         {
@@ -56,7 +56,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Remembers people who were lost, absent, or overlooked, and tends to carry others' quiet grief."
+      "character_hook": "Tended small hillside terraces and shared harvests freely with travelers passing through."
     }
   ]
 }

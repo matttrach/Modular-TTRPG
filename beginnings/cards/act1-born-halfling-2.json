@@ -5,7 +5,7 @@
   "subtype": "ORIGIN",
   "paths": [
     {
-      "name": "Quiet Watch",
+      "name": "Half-Elf",
       "alignment": "Law",
       "modifiers": [
         {
@@ -34,10 +34,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Keeps careful track of small changes and unspoken rules so nothing catches home off guard."
+      "character_hook": "Memorized market hours, weight seals, and stall rules to earn a steady, respected place between worlds."
     },
     {
-      "name": "Clever Hoarder",
+      "name": "Orc",
       "alignment": "Evil",
       "modifiers": [
         {
@@ -66,7 +66,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Skimmed the last spare coins and supplies from struggling households who trusted you, leaving them with nothing to fall back on."
+      "character_hook": "Watched busy market lanes for easy marks, enjoying outsmarting trusting buyers for every unfair edge."
     }
   ]
 }

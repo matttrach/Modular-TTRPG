@@ -5,7 +5,7 @@
   "subtype": "ORIGIN",
   "paths": [
     {
-      "name": "Careful Archivist",
+      "name": "Gnome",
       "alignment": "Law",
       "modifiers": [
         {
@@ -34,10 +34,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Studies quietly for hours to keep fading records from slipping out of memory."
+      "character_hook": "Found comfort in quiet, ordered archive shelves where every volume had a fixed place and rule."
     },
     {
-      "name": "Gentle Mentor",
+      "name": "Dark Elf",
       "alignment": "Good",
       "modifiers": [
         {
@@ -56,7 +56,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Helps nervous apprentices find patience and steadiness when tasks go wrong."
+      "character_hook": "An outcast from the depths who found quiet purpose mending books and helping young readers without judgment."
     }
   ]
 }

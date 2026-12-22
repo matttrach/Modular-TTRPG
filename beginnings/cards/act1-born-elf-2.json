@@ -5,7 +5,7 @@
   "subtype": "ORIGIN",
   "paths": [
     {
-      "name": "Horizon-Seeker",
+      "name": "High Elf",
       "alignment": "Chaos",
       "modifiers": [
         {
@@ -34,10 +34,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Restless under familiar skies; watches distant horizons for what others miss."
+      "character_hook": "Slipped away from strict elder decrees to roam twilight ridges freely on their own terms."
     },
     {
-      "name": "Quiet Listener",
+      "name": "Wood Elf",
       "alignment": "Good",
       "modifiers": [
         {
@@ -66,7 +66,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Stays calm amid quiet sorrow, offering steadiness to companions who have lost their way."
+      "character_hook": "Kept gentle watch over travelers beneath dusk boughs, reluctant to strike unless someone was endangered."
     }
   ]
 }

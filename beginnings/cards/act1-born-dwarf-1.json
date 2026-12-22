@@ -5,7 +5,7 @@
   "subtype": "ORIGIN",
   "paths": [
     {
-      "name": "Artisan",
+      "name": "Mountain Dwarf",
       "alignment": "Law",
       "modifiers": [
         {
@@ -44,10 +44,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Trained in a demanding craft or trade and feels responsible for upholding its standards."
+      "character_hook": "Grew up honoring strict stonecraft traditions and predictable routines at the quarry hall."
     },
     {
-      "name": "Protector",
+      "name": "Orc",
       "alignment": "Good",
       "modifiers": [
         {
@@ -86,7 +86,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Took on a hard or lonely watch to keep others safe; carries quiet pride in that duty."
+      "character_hook": "Raised alongside heavy quarry crews, using their strength to spare weaker workers from harm."
     }
   ]
 }

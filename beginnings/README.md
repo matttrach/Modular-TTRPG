@@ -83,7 +83,7 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed wit
 `beginnings/cards/` holds the **complete 108-card validated *Beginnings* deck** (**36 Act I + 36 Act II + 36 Act III**, 216 paths), balanced **54 Law / 54 Chaos / 54 Good / 54 Evil**, with **0 errors** (strict zero-warning validation) and full symmetric coverage across **all 3 Status Pools**, **all 9 Attributes**, and **all 18 Skills**:
 
 ### Act I — Child (36 cards, 3 categories)
-1. **Nature (`act1-born-*`, 12 cards):** Dwarf, Elf, Gnome, Halfling, Human, Orc
+1. **Nature (`act1-born-*`, 12 cards):** Neutral birth circumstances with **2 distinct heritage paths per card** (`24` paths total: **Human** × `4` spanning `Law`/`Chaos`/`Good`/`Evil`, plus `10` heritages × `2` paths each pairing a classic lean with an unconventional twist — Dark Elf, Gnome, Half-Elf, Half-Orc, Halfling, High Elf, Hill Dwarf, Mountain Dwarf, Orc, Wood Elf)
 2. **Environment / Socioeconomic (`act1-upbringing-*`, 12 cards):** Artisan, Laborer, Merchant, Noble, Traveler, Ward
 3. **Nurture (`act1-nurture-*`, 12 cards):** Independent, Mentor, Rivalry, Solitary, Strict, Warm
 
@@ -177,6 +177,12 @@ Generate the ink-saving printable HTML sheet for all 108 cards (`12` US Letter p
 
 ```bash
 go run ./beginnings/cmd/printhooks -dir beginnings/cards -out beginnings/print/cards.html
+```
+
+To export `beginnings/print/cards.html` to a printable PDF (`beginnings/print/cards.pdf`) in Codespaces:
+
+```bash
+bash beginnings/print/make_pdf.sh
 ```
 
 Run all tests:

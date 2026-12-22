@@ -5,7 +5,7 @@
   "subtype": "ORIGIN",
   "paths": [
     {
-      "name": "Nomad",
+      "name": "Half-Orc",
       "alignment": "Chaos",
       "modifiers": [
         {
@@ -34,10 +34,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Grew up moving apart from settled communities; slow to trust unfamiliar faces."
+      "character_hook": "Roamed wide border grasslands untamed by camp rules or elders, valuing open skies over anyone's decree."
     },
     {
-      "name": "Enforcer",
+      "name": "Human",
       "alignment": "Evil",
       "modifiers": [
         {
@@ -66,7 +66,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Enforced your will through bullying and needless force against weaker youths who had no way to fight back."
+      "character_hook": "Saw the harsh steppe as a contest of leverage, taking pride in squeezing smaller camps for every advantage."
     }
   ]
 }
