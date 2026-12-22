@@ -1,0 +1,37 @@
+{
+  "id": "act2-join-the-thieves-guild",
+  "title": "Join the Thieves' Guild",
+  "act": 2,
+  "requirement": "Walked Chaotic path on Act I: Wrongfully Imprisoned",
+  "paths": [
+    {
+      "name": "Participate in a Heist",
+      "alignment": "Chaos",
+      "check": "Dexterity or Wits",
+      "dc": 15,
+      "modifiers": [
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Nimble hands" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Case the joint" },
+        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Guild Signet contacts" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Rooftop escape" }
+      ],
+      "character_hook": "Carries a Guild Signet and owes a favor to the heist crew."
+    },
+    {
+      "name": "Participate in a Murder",
+      "alignment": "Evil",
+      "check": "Melee or Deception",
+      "dc": 14,
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Hardened survivor" },
+        { "layer": "status_pool", "target": "Emotion", "delta": -1, "reason": "Blood-Stained Conscience" },
+        { "layer": "attribute", "target": "Presence", "delta": 2, "reason": "Cold aura" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Planned hit" },
+        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Numbed guilt" },
+        { "layer": "skill", "target": "Intimidation", "delta": 1, "reason": "Blood-Marked reputation" },
+        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Covering the alibi" }
+      ],
+      "character_hook": "Blood-Marked: a witness or rival knows who actually struck the blow."
+    }
+  ]
+}

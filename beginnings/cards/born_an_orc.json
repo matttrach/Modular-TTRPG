@@ -1,0 +1,30 @@
+{
+  "id": "act1-born-an-orc",
+  "title": "Born an Orc",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Warlike Clan",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "attribute", "target": "Strength", "delta": 2, "reason": "Always training" },
+        { "layer": "attribute", "target": "Endurance", "delta": 2, "reason": "Larger body" },
+        { "layer": "attribute", "target": "Empathy", "delta": -2, "reason": "Xenophobic" },
+        { "layer": "skill", "target": "Melee", "delta": 1, "reason": "Always ready to fight" }
+      ],
+      "character_hook": "Grew up in a harsh society; maybe ashamed of their upbringing."
+    },
+    {
+      "name": "Peaceful Clan",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "attribute", "target": "Endurance", "delta": 2, "reason": "Larger body" },
+        { "layer": "attribute", "target": "Empathy", "delta": 2, "reason": "Community focus" },
+        { "layer": "attribute", "target": "Intellect", "delta": -2, "reason": "Poor education" },
+        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Hard work is venerated" }
+      ],
+      "character_hook": "Slow deliberate lifestyle and poor education make fast-paced city life feel overwhelming."
+    }
+  ]
+}

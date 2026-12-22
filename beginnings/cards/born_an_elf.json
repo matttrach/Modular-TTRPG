@@ -1,0 +1,32 @@
+{
+  "id": "act1-born-an-elf",
+  "title": "Born an Elf",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "High Elf",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "attribute", "target": "Intellect", "delta": 2, "reason": "Scholarly upbringing" },
+        { "layer": "attribute", "target": "Empathy", "delta": 2, "reason": "Refined etiquette" },
+        { "layer": "attribute", "target": "Strength", "delta": -1, "reason": "Slight build" },
+        { "layer": "attribute", "target": "Endurance", "delta": -1, "reason": "Delicate constitution" },
+        { "layer": "skill", "target": "Arcana", "delta": 1, "reason": "Early arcane study" }
+      ],
+      "character_hook": "Raised among elven courts; expects tradition and order."
+    },
+    {
+      "name": "Wood/Forest Elf",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "attribute", "target": "Wits", "delta": 2, "reason": "Wilderness instincts" },
+        { "layer": "attribute", "target": "Empathy", "delta": 2, "reason": "Harmony with kin" },
+        { "layer": "attribute", "target": "Strength", "delta": -1, "reason": "Slight build" },
+        { "layer": "attribute", "target": "Endurance", "delta": -1, "reason": "Delicate constitution" },
+        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Bow-trained from youth" }
+      ],
+      "character_hook": "Chafes under city walls; still feels tethered to the deep woods."
+    }
+  ]
+}
