@@ -20,7 +20,7 @@ func TestRenderPrintableHTML_FullDeck(t *testing.T) {
 	if got := strings.Count(html, `<article class="card">`); got != 108 {
 		t.Errorf("expected 108 rendered card articles, got %d", got)
 	}
-	if got := strings.Count(html, `<section class="sheet">`); got != 12 {
+	if got := strings.Count(html, `<section class="sheet`); got != 12 {
 		t.Errorf("expected 12 US Letter pages (108 / 9), got %d", got)
 	}
 	for _, needle := range []string{

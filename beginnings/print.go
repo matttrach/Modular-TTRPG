@@ -56,7 +56,7 @@ type printPage struct {
 	Number int
 	Total  int
 	ActTag string
-	Cards  []printCard
+	Rows   [][]printCard // 3 rows x 3 cols
 }
 
 type printData struct {
@@ -66,7 +66,8 @@ type printData struct {
 }
 
 // RenderPrintableHTML renders a clean, ink-saving, US Letter 3x3 printable HTML
-// sheet for all supplied HookCards, matching docs/character-sheet.png's visual style.
+// sheet for all supplied HookCards using classic HTML tables so both browsers
+// and WeasyPrint 61+ render it quickly and faithfully without CSS Grid warnings.
 func RenderPrintableHTML(w io.Writer, cards []HookCard) error {
 	sorted := make([]HookCard, len(cards))
 	copy(sorted, cards)
@@ -80,7 +81,10 @@ func RenderPrintableHTML(w io.Writer, cards []HookCard) error {
 		return sorted[i].Title < sorted[j].Title
 	})
 
-	const perPage = 9
+	const perRow = 3
+	const rowsPerPage = 3
+	const perPage = perRow * rowsPerPage
+
 	var pcs []printCard
 	for _, c := range sorted {
 		actLabel := "ACT I"
@@ -145,11 +149,23 @@ func RenderPrintableHTML(w io.Writer, cards []HookCard) error {
 		if firstAct != lastAct {
 			actTag = firstAct + " – " + lastAct
 		}
+		var rows [][]printCard
+		for r := 0; r < rowsPerPage; r++ {
+			start := r * perRow
+			if start >= len(slice) {
+				break
+			}
+			rEnd := start + perRow
+			if rEnd > len(slice) {
+				rEnd = len(slice)
+			}
+			rows = append(rows, slice[start:rEnd])
+		}
 		pages = append(pages, printPage{
 			Number: len(pages) + 1,
 			Total:  totalPages,
 			ActTag: actTag,
-			Cards:  slice,
+			Rows:   rows,
 		})
 	}
 
@@ -167,24 +183,6 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
 <meta charset="utf-8">
 <title>Beginnings — Printable Story Hook Cards ({{.CardCount}} Cards)</title>
 <style>
-  :root {
-    --ink: #222222;
-    --charcoal: #585858;
-    --muted: #666666;
-    --banner-bg: #eceae4;
-    --cut-line: #bbbbbb;
-    /* Character sheet palette: Crimson (Physical), Slate Blue (Mental), Gold (Emotional) */
-    --phys-border: #9e3c3a;
-    --phys-bg: #fdf5f5;
-    --phys-text: #6b2321;
-    --ment-border: #4a6b8a;
-    --ment-bg: #f3f7fa;
-    --ment-text: #274159;
-    --emot-border: #c48a34;
-    --emot-bg: #fdf8ed;
-    --emot-text: #7a5010;
-  }
-
   * {
     box-sizing: border-box;
     margin: 0;
@@ -192,266 +190,263 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   }
 
   body {
-    font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: "Trebuchet MS", "Liberation Sans", "DejaVu Sans", sans-serif;
     background: #f4f3ef;
-    color: var(--ink);
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+    color: #222222;
   }
 
   .toolbar {
-    max-width: 8.5in;
-    margin: 16px auto 12px;
+    width: 8.5in;
+    margin: 14px auto 10px;
     padding: 10px 14px;
     background: #ffffff;
     border: 1px solid #d4d1c9;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 13px;
+    font-size: 12px;
+  }
+
+  .toolbar table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .toolbar td {
+    vertical-align: middle;
   }
 
   .toolbar strong {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .toolbar .legend {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    font-size: 11px;
-    color: var(--muted);
+    text-align: center;
+    font-size: 10px;
+    color: #666666;
+  }
+
+  .toolbar .legend .mod {
+    margin-right: 4px;
+  }
+
+  .toolbar .btn-cell {
+    text-align: right;
+    width: 110px;
   }
 
   .toolbar button {
     background: #2b2b2b;
-    color: #fff;
+    color: #ffffff;
     border: none;
-    border-radius: 4px;
     padding: 6px 14px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     cursor: pointer;
     letter-spacing: 0.03em;
   }
 
-  .toolbar button:hover {
-    background: #444;
-  }
-
   .sheet {
     width: 8.5in;
     height: 11in;
-    margin: 0 auto 20px;
-    padding: 0.28in 0.35in 0.25in;
+    margin: 0 auto 18px;
+    padding: 0.25in 0.30in 0.20in;
     background: #ffffff;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    display: flex;
-    flex-direction: column;
     page-break-after: always;
     break-after: page;
   }
 
-  .sheet:last-of-type {
+  .sheet.last {
     page-break-after: auto;
     break-after: auto;
   }
 
   .sheet-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 7.5pt;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    width: 100%;
+    border-collapse: collapse;
     border-bottom: 0.75pt solid #d8d6d0;
-    padding-bottom: 3pt;
-    margin-bottom: 5pt;
+    margin-bottom: 4pt;
+    font-size: 7pt;
+    color: #666666;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
 
-  .grid {
-    flex: 1;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3, 1fr);
-    gap: 0;
+  .sheet-head td {
+    padding-bottom: 2.5pt;
   }
 
-  .cut-cell {
-    border: 0.5pt dashed var(--cut-line);
+  .sheet-head .mid {
+    text-align: center;
+  }
+
+  .sheet-head .right {
+    text-align: right;
+  }
+
+  table.card-grid {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  td.cut-cell {
+    width: 33.333%;
+    height: 3.36in;
+    border: 0.5pt dashed #bbbbbb;
     padding: 4pt;
-    display: flex;
+    vertical-align: top;
   }
 
-  /* Notched double-line charcoal frame echoing Core Modular Character Sheet */
-  .card {
-    position: relative;
-    flex: 1;
+  /* Double-line charcoal frame echoing Core Modular Character Sheet */
+  article.card {
+    height: 3.24in;
+    border: 1.1pt solid #585858;
+    padding: 2pt;
     background: #ffffff;
-    border: 1.1pt solid var(--charcoal);
-    outline: 0.45pt solid #999999;
-    outline-offset: -2.5pt;
-    padding: 5.5pt 6.5pt 4.5pt;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    clip-path: polygon(
-      6pt 0, calc(100% - 6pt) 0, 100% 6pt,
-      100% calc(100% - 6pt), calc(100% - 6pt) 100%,
-      6pt 100%, 0 calc(100% - 6pt), 0 6pt
-    );
   }
 
-  .card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 3pt;
+  .card-inner {
+    height: 100%;
+    border: 0.45pt solid #999999;
+    padding: 4.5pt 5.5pt 3.5pt;
+    position: relative;
+    background: #ffffff;
+  }
+
+  table.card-top {
+    width: 100%;
+    border-collapse: collapse;
     margin-bottom: 2.5pt;
   }
 
-  .meta-pill {
-    font-size: 6pt;
-    font-weight: 700;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    background: var(--banner-bg);
-    color: var(--ink);
-    border: 0.6pt solid var(--charcoal);
-    padding: 0.8pt 4pt;
-    border-radius: 2pt;
-    white-space: nowrap;
-  }
-
-  .subtype-text {
+  table.card-top td.subtype-cell {
+    text-align: right;
     font-size: 5.8pt;
     font-weight: 700;
-    letter-spacing: 0.07em;
-    color: var(--muted);
+    color: #666666;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
+  }
+
+  .meta-pill {
+    display: inline-block;
+    font-size: 5.8pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: #eceae4;
+    color: #222222;
+    border: 0.6pt solid #585858;
+    padding: 0.8pt 3.5pt;
   }
 
   .card-title {
-    font-size: 9.2pt;
+    font-size: 9pt;
     font-weight: 800;
-    line-height: 1.12;
-    color: var(--ink);
+    line-height: 1.15;
+    color: #222222;
     text-align: center;
-    background: var(--banner-bg);
-    border-top: 0.75pt solid var(--charcoal);
-    border-bottom: 0.75pt solid var(--charcoal);
+    background: #eceae4;
+    border-top: 0.75pt solid #585858;
+    border-bottom: 0.75pt solid #585858;
     padding: 2.5pt 3pt;
-    margin: 0 0 2.5pt;
+    margin-bottom: 3pt;
   }
 
   .req-line {
-    font-size: 5.8pt;
+    font-size: 5.6pt;
     font-style: italic;
-    color: var(--muted);
+    color: #666666;
     text-align: center;
     margin-bottom: 2pt;
   }
 
-  .paths {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 3.5pt;
-  }
-
   .path {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
     border: 0.6pt solid #cccccc;
-    border-radius: 2.5pt;
-    padding: 3.5pt 4.5pt;
+    padding: 3.2pt 4pt;
+    margin-bottom: 3.5pt;
     background: #ffffff;
+    min-height: 1.12in;
   }
 
-  .path-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 3pt;
-    margin-bottom: 2pt;
+  table.path-head {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.8pt;
+  }
+
+  table.path-head td {
+    vertical-align: top;
+  }
+
+  table.path-head td.align-cell {
+    text-align: right;
+    width: 42pt;
   }
 
   .path-name {
     font-size: 7.4pt;
     font-weight: 800;
     line-height: 1.15;
-    color: var(--ink);
+    color: #222222;
   }
 
   .align-tag {
-    font-size: 5.6pt;
+    display: inline-block;
+    font-size: 5.4pt;
     font-weight: 800;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    padding: 0.8pt 3.5pt;
-    border: 0.75pt solid var(--charcoal);
-    border-radius: 2pt;
+    padding: 0.8pt 3pt;
+    border: 0.7pt solid #585858;
     background: #ffffff;
-    color: var(--ink);
-    white-space: nowrap;
-    flex-shrink: 0;
+    color: #222222;
   }
 
   .check-line {
-    font-size: 5.8pt;
+    font-size: 5.6pt;
     font-weight: 700;
-    color: var(--muted);
+    color: #666666;
     margin-bottom: 1.5pt;
   }
 
   .hook-text {
-    font-size: 6.35pt;
+    font-size: 6.2pt;
     line-height: 1.24;
     color: #2f2f2f;
-    flex: 1;
     margin-bottom: 3pt;
   }
 
   .mods {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2pt;
-    margin-top: auto;
+    line-height: 1.45;
   }
 
   .mod {
-    font-size: 5.85pt;
+    display: inline-block;
+    font-size: 5.6pt;
     font-weight: 700;
-    line-height: 1.1;
-    padding: 1pt 3.2pt;
-    border-radius: 2pt;
-    border: 0.65pt solid var(--charcoal);
+    line-height: 1.15;
+    padding: 0.8pt 2.8pt;
+    margin: 0 2pt 2pt 0;
+    border: 0.65pt solid #585858;
     background: #f5f5f5;
-    color: var(--ink);
-    white-space: nowrap;
+    color: #222222;
   }
 
   .mod.phys {
-    border-color: var(--phys-border);
-    background: var(--phys-bg);
-    color: var(--phys-text);
+    border-color: #9e3c3a;
+    background: #fdf5f5;
+    color: #6b2321;
   }
 
   .mod.ment {
-    border-color: var(--ment-border);
-    background: var(--ment-bg);
-    color: var(--ment-text);
+    border-color: #4a6b8a;
+    background: #f3f7fa;
+    color: #274159;
   }
 
   .mod.emot {
-    border-color: var(--emot-border);
-    background: var(--emot-bg);
-    color: var(--emot-text);
+    border-color: #c48a34;
+    background: #fdf8ed;
+    color: #7a5010;
   }
 
   .mod.neg {
@@ -459,9 +454,10 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   }
 
   .card-foot {
-    margin-top: 2pt;
-    text-align: right;
-    font-size: 5pt;
+    position: absolute;
+    right: 5pt;
+    bottom: 2.5pt;
+    font-size: 4.8pt;
     color: #888888;
     letter-spacing: 0.03em;
   }
@@ -480,63 +476,78 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     }
     .sheet {
       margin: 0;
-      box-shadow: none;
     }
   }
 </style>
 </head>
 <body>
   <div class="toolbar">
-    <div>
-      <strong>Beginnings — Printable Hook Cards</strong>
-      <span style="color:#666;margin-left:6px;">{{.CardCount}} cards · {{.PageCount}} US Letter pages (3×3)</span>
-    </div>
-    <div class="legend">
-      <span class="mod phys">Physical</span>
-      <span class="mod ment">Mental</span>
-      <span class="mod emot">Emotional</span>
-      <span class="mod neg">-1 Bane (dashed)</span>
-    </div>
-    <button type="button" onclick="window.print()">Print Cards</button>
+    <table>
+      <tr>
+        <td>
+          <strong>Beginnings — Printable Hook Cards</strong>
+          <span style="color:#666666;margin-left:6px;">{{.CardCount}} cards · {{.PageCount}} US Letter pages (3×3)</span>
+        </td>
+        <td class="legend">
+          <span class="mod phys">Physical</span>
+          <span class="mod ment">Mental</span>
+          <span class="mod emot">Emotional</span>
+          <span class="mod neg">-1 Bane (dashed)</span>
+        </td>
+        <td class="btn-cell">
+          <button type="button" onclick="window.print()">Print Cards</button>
+        </td>
+      </tr>
+    </table>
   </div>
 
   {{range .Pages}}
-  <section class="sheet">
-    <div class="sheet-head">
-      <span>Beginnings Story Hook Deck · {{.ActTag}}</span>
-      <span>Cut on dashed lines · Ink-saving prototype</span>
-      <span>Page {{.Number}} / {{.Total}}</span>
-    </div>
-    <div class="grid">
-      {{range .Cards}}
-      <div class="cut-cell">
-        <article class="card">
-          <div class="card-top">
-            <span class="meta-pill">{{.ActBadge}}</span>
-            {{if .Subtype}}<span class="subtype-text">{{.Subtype}}</span>{{end}}
-          </div>
-          <h2 class="card-title">{{.Title}}</h2>
-          {{if .Requirement}}<div class="req-line">Requires: {{.Requirement}}</div>{{end}}
-          <div class="paths">
-            {{range .Paths}}
-            <div class="path">
-              <div class="path-head">
-                <span class="path-name">{{.Name}}</span>
-                <span class="align-tag">{{.Alignment}}</span>
+  <section class="sheet{{if eq .Number .Total}} last{{end}}">
+    <table class="sheet-head">
+      <tr>
+        <td>Beginnings Story Hook Deck · {{.ActTag}}</td>
+        <td class="mid">Cut on dashed lines · Ink-saving prototype</td>
+        <td class="right">Page {{.Number}} / {{.Total}}</td>
+      </tr>
+    </table>
+    <table class="card-grid">
+      {{range .Rows}}
+      <tr>
+        {{range .}}
+        <td class="cut-cell">
+          <article class="card">
+            <div class="card-inner">
+              <table class="card-top">
+                <tr>
+                  <td><span class="meta-pill">{{.ActBadge}}</span></td>
+                  <td class="subtype-cell">{{if .Subtype}}{{.Subtype}}{{end}}</td>
+                </tr>
+              </table>
+              <h2 class="card-title">{{.Title}}</h2>
+              {{if .Requirement}}<div class="req-line">Requires: {{.Requirement}}</div>{{end}}
+              {{range .Paths}}
+              <div class="path">
+                <table class="path-head">
+                  <tr>
+                    <td><span class="path-name">{{.Name}}</span></td>
+                    <td class="align-cell"><span class="align-tag">{{.Alignment}}</span></td>
+                  </tr>
+                </table>
+                {{if .CheckLine}}<div class="check-line">Check: {{.CheckLine}}</div>{{end}}
+                {{if .CharacterHook}}<p class="hook-text">{{.CharacterHook}}</p>{{end}}
+                <div class="mods">
+                  {{range .Modifiers}}<span class="mod {{.Category}}{{if .IsNeg}} neg{{end}}">{{.Label}}</span>{{end}}
+                </div>
               </div>
-              {{if .CheckLine}}<div class="check-line">Check: {{.CheckLine}}</div>{{end}}
-              {{if .CharacterHook}}<p class="hook-text">{{.CharacterHook}}</p>{{end}}
-              <div class="mods">
-                {{range .Modifiers}}<span class="mod {{.Category}}{{if .IsNeg}} neg{{end}}">{{.Label}}</span>{{end}}
-              </div>
+              {{end}}
+              {{if .ID}}<div class="card-foot">{{.ID}}</div>{{end}}
             </div>
-            {{end}}
-          </div>
-          {{if .ID}}<div class="card-foot">{{.ID}}</div>{{end}}
-        </article>
-      </div>
+          </article>
+        </td>
+        {{end}}
+      </tr>
       {{end}}
-    </div>
+    </table>
   </section>
   {{end}}
 </body>
