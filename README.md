@@ -8,7 +8,7 @@ Each game/mode lives in its own top-level directory, like modules in a workspace
 
 | Directory | Role | Status |
 | --- | --- | --- |
-| [`beginnings/`](beginnings/) | Solo or co-op backstory & character-creation game (`3 Acts × 3 Hooks`) + Go balance checker | Rules & budgets locked; 12 Act I race cards validated |
+| [`beginnings/`](beginnings/) | Solo or co-op backstory & character-creation game (`3 Acts × 3 Hooks`) + Go balance checker | Rules & budgets locked; 24 Act I cards validated (12 race + 12 upbringing) |
 | [`clash/`](clash/) | Tactical combat & multi-phase boss encounters | Concept & bridge notes only |
 | [`delve/`](delve/) | Dungeon crawling, ruins, and overland travel/survival | Concept & bridge notes only |
 | [`shadowbound/`](shadowbound/) | Stealth, heists, and chases | Concept & bridge notes only |

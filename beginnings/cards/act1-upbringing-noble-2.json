@@ -1,0 +1,30 @@
+{
+  "id": "act1-upbringing-noble-2",
+  "title": "Raised in Wealth",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Wayward Scion",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "attribute", "target": "Dexterity", "delta": 2, "reason": "Quick footing and balance" },
+        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Easy charm" },
+        { "layer": "attribute", "target": "Endurance", "delta": -1, "reason": "Avoided dull routines" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Slipped past watchful eyes" }
+      ],
+      "character_hook": "Grew bored with stiff formality and slipped out of lessons to chase thrill and freedom."
+    },
+    {
+      "name": "Spoiled Heir",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "attribute", "target": "Presence", "delta": 2, "reason": "Commands immediate notice" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Quick with excuses" },
+        { "layer": "attribute", "target": "Intellect", "delta": -1, "reason": "Neglected hard study" },
+        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Bends facts smoothly" }
+      ],
+      "character_hook": "Learned how easily rank silences objections and grew comfortable bending facts to keep an edge."
+    }
+  ]
+}

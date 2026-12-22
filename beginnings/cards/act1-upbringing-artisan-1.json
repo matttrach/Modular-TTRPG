@@ -1,0 +1,70 @@
+{
+  "id": "act1-upbringing-artisan-1",
+  "title": "Raised Among Artisans",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Strict Apprentice",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 2,
+          "reason": "Learned craft theory"
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1,
+          "reason": "Careful precision"
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": -1,
+          "reason": "Long quiet hours"
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1,
+          "reason": "Trained with fine tools"
+        }
+      ],
+      "character_hook": "Held to exacting standards in a demanding workshop where mistakes were never lightly forgiven."
+    },
+    {
+      "name": "Bitter Rival",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 2,
+          "reason": "Watches competitors closely"
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1,
+          "reason": "Sharp, guarded pride"
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": -1,
+          "reason": "Treats peers as rivals"
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1,
+          "reason": "Spots flaws in others' work"
+        }
+      ],
+      "character_hook": "Guarded trade techniques closely and took quiet satisfaction when rivals fell behind."
+    }
+  ]
+}

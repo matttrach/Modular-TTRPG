@@ -1,0 +1,64 @@
+{
+  "id": "act1-upbringing-noble-1",
+  "title": "Raised in Wealth",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Heir to Duty",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 2,
+          "reason": "Trained in etiquette"
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1,
+          "reason": "Composure under scrutiny"
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": -1,
+          "reason": "Sheltered comfort"
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1,
+          "reason": "Expected to direct others"
+        }
+      ],
+      "character_hook": "Grew up surrounded by strict expectations and formal lessons, carrying the weight of a family name."
+    },
+    {
+      "name": "Quiet Patron",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1,
+          "reason": "Access to tutors"
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1,
+          "reason": "Concern for the overlooked"
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1,
+          "reason": "Studied rare texts"
+        }
+      ],
+      "character_hook": "Used privilege and quiet study to support others whose voices were rarely heard."
+    }
+  ]
+}

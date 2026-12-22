@@ -1,0 +1,64 @@
+{
+  "id": "act1-upbringing-ward-1",
+  "title": "Raised as a Ward",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Self-Reliant Youth",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1,
+          "reason": "Quick to adapt"
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1,
+          "reason": "Stands on own feet"
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1,
+          "reason": "Slips past trouble"
+        }
+      ],
+      "character_hook": "Learned to slip past awkward notice and rely on quick instincts after losing an early home."
+    },
+    {
+      "name": "Guarded Survivor",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 2,
+          "reason": "Always watching angles"
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1,
+          "reason": "Hard-to-read demeanor"
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": -1,
+          "reason": "Keeps others at distance"
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1,
+          "reason": "Knows who holds sway"
+        }
+      ],
+      "character_hook": "Kept feelings hidden and trusted only personal leverage after years of feeling overlooked."
+    }
+  ]
+}

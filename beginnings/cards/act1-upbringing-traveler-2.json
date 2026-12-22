@@ -1,0 +1,29 @@
+{
+  "id": "act1-upbringing-traveler-2",
+  "title": "Raised on the Road",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Disciplined Guide",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "attribute", "target": "Endurance", "delta": 2, "reason": "Steady daily march" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Tracks shifting routes" },
+        { "layer": "attribute", "target": "Charisma", "delta": -1, "reason": "Strict, brisk manner" },
+        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Keeps watch without drifting" }
+      ],
+      "character_hook": "Tracked miles, rations, and schedules strictly, keeping the group moving safely through changing seasons."
+    },
+    {
+      "name": "Shrewd Drifter",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Hard to intimidate" },
+        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Self-sufficient grit" },
+        { "layer": "skill", "target": "Intimidation", "delta": 1, "reason": "Warns strangers off" }
+      ],
+      "character_hook": "Viewed every camp as temporary and took whatever practical edge made the next stretch easier."
+    }
+  ]
+}

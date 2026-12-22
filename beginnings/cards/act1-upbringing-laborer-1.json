@@ -1,0 +1,64 @@
+{
+  "id": "act1-upbringing-laborer-1",
+  "title": "Raised as a Laborer",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Steady Hand",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 2,
+          "reason": "Long daily labor"
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1,
+          "reason": "Unwavering routine"
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": -1,
+          "reason": "Little time for study"
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1,
+          "reason": "Paces heavy work"
+        }
+      ],
+      "character_hook": "Grew up keeping long daily routines and honoring hard-earned promises to family or neighbors."
+    },
+    {
+      "name": "Neighborly Helper",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1,
+          "reason": "Practical muscle"
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1,
+          "reason": "Shared community load"
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1,
+          "reason": "Lifting, hauling, and climbing"
+        }
+      ],
+      "character_hook": "Pitched in on tough chores for households that needed an extra pair of hands."
+    }
+  ]
+}

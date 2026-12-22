@@ -1,0 +1,64 @@
+{
+  "id": "act1-upbringing-traveler-1",
+  "title": "Raised on the Road",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Restless Scout",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 2,
+          "reason": "Nimble over open ground"
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1,
+          "reason": "Reads changing weather"
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": -1,
+          "reason": "Light, quick packing"
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1,
+          "reason": "Keen distance eye"
+        }
+      ],
+      "character_hook": "Always watching the horizon from camp to camp; rarely stayed in one place long enough to settle."
+    },
+    {
+      "name": "Warm Wayfarer",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1,
+          "reason": "Welcomes strangers"
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1,
+          "reason": "Used to long days"
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1,
+          "reason": "Judges character quickly"
+        }
+      ],
+      "character_hook": "Grew up trading stories and kindness with strangers met along long, winding journeys."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "act1-upbringing-merchant-1",
+  "title": "Raised by Merchants",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Clever Trader",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1,
+          "reason": "Easy banter"
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1,
+          "reason": "Quick mental math"
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1,
+          "reason": "Negotiates shifting terms"
+        }
+      ],
+      "character_hook": "Learned to read crowds, improvise deals, and adapt quickly when plans shifted overnight."
+    },
+    {
+      "name": "Debt-Collector",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 2,
+          "reason": "Unflinching stare"
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1,
+          "reason": "Ignores excuses"
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": -1,
+          "reason": "Detached from hardship"
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1,
+          "reason": "Presses unpaid obligations"
+        }
+      ],
+      "character_hook": "Saw how unpaid debts shape people and learned to press hard when an advantage opened up."
+    }
+  ]
+}
