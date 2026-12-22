@@ -18,7 +18,7 @@ The earlier summary line wrote *"Status Max: +1 net total"* (forgetting to multi
 
 ## 2. [RESOLVED for Starter Examples] Legacy Card Examples Rebalanced
 
-The 4 starter example cards in `beginnings/cards/` (`born_an_orc.json`, `born_an_elf.json`, `join_the_thieves_guild.json`, `the_first_real_contract.json`) and `beginnings/data/sample_hooks_draft.json` have been rebalanced to strictly match the finalized Fixed Per-Card Budgets, exact tuple menus, `±2` per-stat cap, and canonical Character Sheet names (`Aim`, `Intellect`, `Fortitude`, `Exertion`).
+The 4 starter example cards in `beginnings/cards/` (`act1-born-orc.json`, `act1-born-elf.json`, `act2-join-thieves-guild.json`, `act3-first-real-contract.json`) and `beginnings/data/sample_hooks_draft.json` have been rebalanced to strictly match the finalized Fixed Per-Card Budgets, exact tuple menus, `±2` per-stat cap, and canonical Character Sheet names (`Aim`, `Intellect`, `Fortitude`, `Exertion`).
 
 - There is still **no complete full deck** yet—only these 4 validated starter cards (`2` Act I, `1` Act II, `1` Act III).
 - Older un-ported chat examples (`Temple Ward`, `Dockside Urchin`, `Oath of the Silver Order`, `Cursed Reliquary`, `Rival's Duel`, `Siege at Redwater`, `The Whispering Archive`, `The Apprentice's Theft`, `The Border Skirmish`, `The Syndicate Debt`) remain unmigrated draft ideas from earlier `2d6`/`d20` iterations.

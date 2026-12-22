@@ -55,14 +55,14 @@ Solo or cooperative backstory/character-creation module inspired by a simplified
 
 ## Card Directory Convention (`beginnings/cards/`)
 
-Store one Story Hook card per JSON file inside `beginnings/cards/`, using lowercase `snake_case` filenames derived from the card title:
+Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed with the card's Act in lowercase `kebab-case` (`act<N>-<slug>.json`, e.g., `act1-born-orc.json`):
 
 ```text
 beginnings/cards/
-├── born_an_orc.json
-├── born_an_elf.json
-├── join_the_thieves_guild.json
-└── the_first_real_contract.json
+├── act1-born-orc.json
+├── act1-born-elf.json
+├── act2-join-thieves-guild.json
+└── act3-first-real-contract.json
 ```
 
 All 4 starter cards are rebalanced and validated with **0 rule issues** against the locked Act budgets. Each file is a single JSON `HookCard` object. `beginnings/data/sample_hooks_draft.json` is kept in sync as a combined array copy for `-file` testing.
@@ -82,7 +82,7 @@ All 4 starter cards are rebalanced and validated with **0 rule issues** against 
 Validate a single card file:
 
 ```bash
-go run ./beginnings/cmd/checkhooks -card beginnings/cards/born_an_orc.json
+go run ./beginnings/cmd/checkhooks -card beginnings/cards/act1-born-orc.json
 ```
 
 Validate and analyze an entire directory of cards:

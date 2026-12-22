@@ -8,7 +8,7 @@ import (
 )
 
 func TestLoadCardFile_And_Errors(t *testing.T) {
-	card, err := LoadCardFile(filepath.Join("cards", "born_an_orc.json"))
+	card, err := LoadCardFile(filepath.Join("cards", "act1-born-orc.json"))
 	if err != nil {
 		t.Fatalf("LoadCardFile failed: %v", err)
 	}
