@@ -1,0 +1,32 @@
+{
+  "id": "act3-own-practice-1",
+  "title": "Opening Your Own Practice",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Run a Mobile, Independent Trade",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Hardy life moving where needed" },
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Quick setup anywhere" },
+        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Hauls pack and gear tirelessly" },
+        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Keen eye on unfamiliar roads" },
+        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Finds work without a storefront" }
+      ],
+      "character_hook": "Skipped the fixed lease and built a thriving independent name moving wherever curiosity and coin led."
+    },
+    {
+      "name": "Build a Trusted Neighborhood Haven",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Belonging built through service" },
+        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Welcoming, reassuring presence" },
+        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Calms worried visitors" },
+        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Understands unspoken needs" },
+        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Spots trouble at the door early" }
+      ],
+      "character_hook": "Opened your doors with fair prices and an open hearth, becoming the first stop neighbors trust in hard times."
+    }
+  ]
+}

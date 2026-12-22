@@ -1,0 +1,32 @@
+{
+  "id": "act3-scholar-initiate-2",
+  "title": "Formal Scholarly Standing",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Test Unproven Theories",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Agile, unconventional curiosity" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Quickly pivots when experiments spark" },
+        { "layer": "skill", "target": "Arcana", "delta": 1, "reason": "Explores fringe lore" },
+        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Catches unexpected reactions" },
+        { "layer": "skill", "target": "Tinkering", "delta": 1, "reason": "Rigs daring field tests" }
+      ],
+      "character_hook": "Earned formal standing and immediately pushed past approved texts, running wild field experiments of your own."
+    },
+    {
+      "name": "Teach Those Kept Outside",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Joy watching learners flourish" },
+        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Patient, welcoming teacher" },
+        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Tailors lessons to each mind" },
+        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Opens doors for overlooked pupils" },
+        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Guides a humble study circle" }
+      ],
+      "character_hook": "Shared guarded lessons quietly with eager learners who could never afford formal tuition."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "act3-own-practice-2",
+  "title": "Opening Your Own Practice",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Keep Ironclad Books and Hours",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Orderly, dependable routine" },
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Steady daily stamina" },
+        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Consistent output every day" },
+        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Weathers slow seasons calmly" },
+        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Zero wasted coin or effort" }
+      ],
+      "character_hook": "Built a rock-solid practice through exact accounts, fair contracts, and unwavering daily discipline."
+    },
+    {
+      "name": "Corner the Market Through Ruin",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Driven, aggressive ambition" },
+        { "layer": "attribute", "target": "Presence", "delta": 2, "reason": "Bulldozing local competition" },
+        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Indifferent to closed doors" },
+        { "layer": "skill", "target": "Intimidation", "delta": 1, "reason": "Pressures suppliers to cut rivals off" },
+        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Finds every rival's weak spot" },
+        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Spreads damaging rumors" }
+      ],
+      "character_hook": "Drove honest small competitors out of business through intimidation and cutthroat rumor until yours was the only door left."
+    }
+  ]
+}

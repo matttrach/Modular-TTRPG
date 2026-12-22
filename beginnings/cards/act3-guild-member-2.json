@@ -1,0 +1,32 @@
+{
+  "id": "act3-guild-member-2",
+  "title": "Admitted to a Guild",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Flout Stuffy Tradition",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Restless energy in formal halls" },
+        { "layer": "attribute", "target": "Charisma", "delta": 2, "reason": "Magnetic, irreverent wit" },
+        { "layer": "attribute", "target": "Resolve", "delta": -1, "reason": "Hates slow bureaucracy" },
+        { "layer": "skill", "target": "Streetwise", "delta": 2, "reason": "Works outside formal channels" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Slips past rigid ceremonies" }
+      ],
+      "character_hook": "Accepted the badge mostly for access, quietly bypassing stuffy guild red tape to get real work done."
+    },
+    {
+      "name": "Extort Struggling Dues-Payers",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 2, "reason": "Smug sense of control" },
+        { "layer": "status_pool", "target": "Mind", "delta": -1, "reason": "Paranoid about rivals returning the favor" },
+        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Heavy, threatening authority" },
+        { "layer": "skill", "target": "Intimidation", "delta": 2, "reason": "Forces silence from smaller shops" },
+        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Cooks the penalty ledgers" }
+      ],
+      "character_hook": "Abused guild enforcement rights to squeeze extra fees from struggling members who couldn't afford to fight back."
+    }
+  ]
+}
