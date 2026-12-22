@@ -11,26 +11,27 @@
         {
           "layer": "attribute",
           "target": "Dexterity",
-          "delta": 2,
-          "reason": "Light, agile step"
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Wits",
-          "delta": 1,
-          "reason": "Quick eye for opportunities"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Strength",
-          "delta": -1,
-          "reason": "Small stature"
+          "target": "Resolve",
+          "delta": -1
         },
         {
           "layer": "skill",
           "target": "Acrobatics",
-          "delta": 1,
-          "reason": "Nimble around obstacles"
+          "delta": 1
         }
       ],
       "character_hook": "Left a familiar home out of restlessness or curiosity; wonders what still waits down the road."
@@ -41,21 +42,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Charisma",
-          "delta": 1,
-          "reason": "Warm, reassuring manner"
+          "target": "Dexterity",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Empathy",
-          "delta": 1,
-          "reason": "Notices unspoken feelings"
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Insight",
-          "delta": 1,
-          "reason": "Good listener"
+          "target": "Acrobatics",
+          "delta": 1
         }
       ],
       "character_hook": "Remembers people who were lost, absent, or overlooked, and tends to carry others' quiet grief."

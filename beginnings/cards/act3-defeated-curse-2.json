@@ -8,11 +8,31 @@
       "name": "Shatter It With a Wild Gamble",
       "alignment": "Chaos",
       "modifiers": [
-        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Braved the backlash head-on" },
-        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Leaps clear as the seal cracks" },
-        { "layer": "skill", "target": "Tinkering", "delta": 1, "reason": "Jams the mechanism backward" },
-        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Spots the single fragile flaw" },
-        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Strikes it from across the room" }
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
       ],
       "character_hook": "Ignored careful warnings and shattered a creeping threat in one fearless, improvised stroke."
     },
@@ -20,10 +40,31 @@
       "name": "Take the Sting to Spare Another",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Hardened stepping into danger" },
-        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Absorbs the brunt without buckling" },
-        { "layer": "skill", "target": "Fortitude", "delta": 2, "reason": "Shrugs off lingering chill" },
-        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Drags the cursed weight away" }
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
       ],
       "character_hook": "Stepped forward to end a spreading threat yourself so vulnerable neighbors would never have to face it."
     }

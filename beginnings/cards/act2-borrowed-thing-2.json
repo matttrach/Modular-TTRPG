@@ -10,30 +10,26 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Wits",
-          "delta": 1,
-          "reason": "Scrambles for a substitute"
+          "target": "Charisma",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Dexterity",
-          "delta": 1,
-          "reason": "Fast, improvised swap"
-        },
-        {
-          "layer": "skill",
-          "target": "Streetwise",
-          "delta": 1,
-          "reason": "Tracks down a close match"
+          "target": "Presence",
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Aim",
-          "delta": 1,
-          "reason": "Snags a hard-to-reach spare"
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
         }
       ],
-      "character_hook": "Pulled off a frantic secret swap that barely fooled the owner\u2014and still wonders if anyone noticed."
+      "character_hook": "Pulled off a frantic secret swap that barely fooled the owner—and still wonders if anyone noticed."
     },
     {
       "name": "Blame Someone Else",
@@ -41,21 +37,23 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Presence",
-          "delta": 1,
-          "reason": "Cool, unshakable denial"
+          "target": "Charisma",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Charisma",
-          "delta": 1,
-          "reason": "Sounds completely convincing"
+          "target": "Presence",
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Deception",
-          "delta": 2,
-          "reason": "Smooth, layered excuse"
+          "target": "Aim",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
         }
       ],
       "character_hook": "Framed an innocent, vulnerable peer with planted proof and watched them face exile and lasting ruin so you stayed clean."

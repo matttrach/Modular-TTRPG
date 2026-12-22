@@ -9,34 +9,39 @@
       "alignment": "Law",
       "modifiers": [
         {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": -1
+        },
+        {
           "layer": "attribute",
-          "target": "Intellect",
-          "delta": 2,
-          "reason": "Long study and memory"
+          "target": "Dexterity",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Empathy",
-          "delta": 2,
-          "reason": "Attuned to quiet loss"
-        },
-        {
-          "layer": "attribute",
-          "target": "Strength",
-          "delta": -1,
-          "reason": "Slender build"
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Endurance",
-          "delta": -1,
-          "reason": "Delicate constitution"
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": -1
         },
         {
           "layer": "skill",
           "target": "Arcana",
-          "delta": 1,
-          "reason": "Preserved old lore"
+          "delta": 1
         }
       ],
       "character_hook": "Holds onto customs or traditions that feel fragile or fading; let the GM and player define what is being preserved."
@@ -46,28 +51,39 @@
       "alignment": "Evil",
       "modifiers": [
         {
-          "layer": "attribute",
-          "target": "Dexterity",
-          "delta": 2,
-          "reason": "Quick, self-reliant footing"
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": -1
         },
         {
           "layer": "attribute",
-          "target": "Presence",
-          "delta": 1,
-          "reason": "Guarded composure"
+          "target": "Dexterity",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Empathy",
-          "delta": -1,
-          "reason": "Distanced from others"
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Deception",
-          "delta": 1,
-          "reason": "Hides true motives"
+          "target": "Arcana",
+          "delta": 1
         }
       ],
       "character_hook": "Betrayed a trusted neighbor's livelihood and left them holding the blame just to protect your own ambition."

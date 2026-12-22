@@ -11,26 +11,17 @@
         {
           "layer": "attribute",
           "target": "Endurance",
-          "delta": 2,
-          "reason": "Steady daily march"
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Wits",
-          "delta": 1,
-          "reason": "Tracks shifting routes"
-        },
-        {
-          "layer": "attribute",
-          "target": "Charisma",
-          "delta": -1,
-          "reason": "Strict, brisk manner"
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Focus",
-          "delta": 1,
-          "reason": "Keeps watch without drifting"
+          "target": "Melee",
+          "delta": 1
         }
       ],
       "character_hook": "Tracked miles, rations, and schedules strictly, keeping the group moving safely through changing seasons."
@@ -41,21 +32,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Presence",
-          "delta": 1,
-          "reason": "Hard to intimidate"
+          "target": "Endurance",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Strength",
-          "delta": 1,
-          "reason": "Self-sufficient grit"
+          "target": "Wits",
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Intimidation",
-          "delta": 1,
-          "reason": "Warns strangers off"
+          "target": "Melee",
+          "delta": 1
         }
       ],
       "character_hook": "Accepted shelter from welcoming hosts only to slip out at dawn with the irreplaceable gear they relied on to get by."

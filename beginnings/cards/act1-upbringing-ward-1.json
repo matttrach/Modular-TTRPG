@@ -10,21 +10,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Dexterity",
-          "delta": 1,
-          "reason": "Quick to adapt"
+          "target": "Wits",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Resolve",
-          "delta": 1,
-          "reason": "Stands on own feet"
+          "target": "Dexterity",
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Acrobatics",
-          "delta": 1,
-          "reason": "Slips past trouble"
+          "target": "Streetwise",
+          "delta": 1
         }
       ],
       "character_hook": "Learned to slip past awkward notice and rely on quick instincts after losing an early home."
@@ -36,26 +33,17 @@
         {
           "layer": "attribute",
           "target": "Wits",
-          "delta": 2,
-          "reason": "Always watching angles"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Presence",
-          "delta": 1,
-          "reason": "Hard-to-read demeanor"
-        },
-        {
-          "layer": "attribute",
-          "target": "Charisma",
-          "delta": -1,
-          "reason": "Keeps others at distance"
+          "target": "Dexterity",
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Streetwise",
-          "delta": 1,
-          "reason": "Knows who holds sway"
+          "delta": 1
         }
       ],
       "character_hook": "Cornered weaker youths and forced them to surrender what little they had, proving you would never be the helpless one again."

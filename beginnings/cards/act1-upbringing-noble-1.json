@@ -10,27 +10,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Charisma",
-          "delta": 2,
-          "reason": "Trained in etiquette"
+          "target": "Empathy",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Resolve",
-          "delta": 1,
-          "reason": "Composure under scrutiny"
-        },
-        {
-          "layer": "attribute",
-          "target": "Strength",
-          "delta": -1,
-          "reason": "Sheltered comfort"
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Leadership",
-          "delta": 1,
-          "reason": "Expected to direct others"
+          "target": "Acrobatics",
+          "delta": 1
         }
       ],
       "character_hook": "Grew up surrounded by strict expectations and formal lessons, carrying the weight of a family name."
@@ -41,21 +32,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Intellect",
-          "delta": 1,
-          "reason": "Access to tutors"
+          "target": "Empathy",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Empathy",
-          "delta": 1,
-          "reason": "Concern for the overlooked"
+          "target": "Resolve",
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Arcana",
-          "delta": 1,
-          "reason": "Studied rare texts"
+          "target": "Acrobatics",
+          "delta": 1
         }
       ],
       "character_hook": "Used privilege and quiet study to support others whose voices were rarely heard."

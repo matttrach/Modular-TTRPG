@@ -11,26 +11,27 @@
         {
           "layer": "attribute",
           "target": "Strength",
-          "delta": 2,
-          "reason": "Rough, self-sufficient living"
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Endurance",
-          "delta": 2,
-          "reason": "Used to long travel"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Empathy",
-          "delta": -2,
-          "reason": "Solitary mistrust"
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": -1
         },
         {
           "layer": "skill",
           "target": "Aim",
-          "delta": 1,
-          "reason": "Keen ranging eye"
+          "delta": 1
         }
       ],
       "character_hook": "Grew up moving apart from settled communities; slow to trust unfamiliar faces."
@@ -42,26 +43,27 @@
         {
           "layer": "attribute",
           "target": "Strength",
-          "delta": 2,
-          "reason": "Physical training"
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Presence",
-          "delta": 2,
-          "reason": "Stern, imposing bearing"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Intellect",
-          "delta": -2,
-          "reason": "Little patience for study"
+          "target": "Dexterity",
+          "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Intimidation",
-          "delta": 1,
-          "reason": "Commands through fear"
+          "target": "Aim",
+          "delta": 1
         }
       ],
       "character_hook": "Enforced your will through bullying and needless force against weaker youths who had no way to fight back."

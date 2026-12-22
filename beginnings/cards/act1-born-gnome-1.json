@@ -11,26 +11,27 @@
         {
           "layer": "attribute",
           "target": "Intellect",
-          "delta": 2,
-          "reason": "Inventive curiosity"
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Wits",
-          "delta": 1,
-          "reason": "Quick improvisation"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Endurance",
-          "delta": -1,
-          "reason": "Long, tiring experiments"
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Tinkering",
-          "delta": 1,
-          "reason": "Handy with small tools"
+          "target": "Deduction",
+          "delta": 1
         }
       ],
       "character_hook": "Chased an unusual idea or invention despite warnings from elders or peers."
@@ -42,26 +43,27 @@
         {
           "layer": "attribute",
           "target": "Intellect",
-          "delta": 2,
-          "reason": "Sharp pattern memory"
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Presence",
-          "delta": 1,
-          "reason": "Guarded, knowing poise"
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Empathy",
-          "delta": -1,
-          "reason": "Values leverage over trust"
+          "delta": -1
         },
         {
           "layer": "skill",
           "target": "Deduction",
-          "delta": 1,
-          "reason": "Spots hidden details"
+          "delta": 1
         }
       ],
       "character_hook": "Hoarded painful secrets about vulnerable neighbors and used the threat of ruin to force favors out of them."

@@ -8,11 +8,31 @@
       "name": "Fight Outside the Ranks",
       "alignment": "Chaos",
       "modifiers": [
-        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Lean, agile skirmisher conditioning" },
-        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Fluid, unpredictable footwork" },
-        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Vaults and rolls clear of trouble" },
-        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Quick ranged strikes on the move" },
-        { "layer": "skill", "target": "Melee", "delta": 1, "reason": "Improvised, unorthodox bouts" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        }
       ],
       "character_hook": "Won martial standing through dazzling skill, then promptly broke formation to fight on your own terms."
     },
@@ -20,11 +40,41 @@
       "name": "Enforce Fear Over Peace",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Cold pride when crowds step aside" },
-        { "layer": "attribute", "target": "Strength", "delta": 2, "reason": "Overwhelming brute force" },
-        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Numb to the fear you leave behind" },
-        { "layer": "skill", "target": "Intimidation", "delta": 2, "reason": "Rules streets through dread" },
-        { "layer": "skill", "target": "Melee", "delta": 1, "reason": "Crushes unarmed dissent" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        }
       ],
       "character_hook": "Used armored authority to rough up ordinary folk who couldn't fight back, treating cruelty as a perk of the title."
     }

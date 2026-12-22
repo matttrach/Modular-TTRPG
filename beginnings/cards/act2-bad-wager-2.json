@@ -8,10 +8,26 @@
       "name": "Pay the Debt in Full",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Works off the loss steadily" },
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Honors a foolish promise" },
-        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Long extra hours to repay" },
-        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Faces the embarrassment calmly" }
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        }
       ],
       "character_hook": "Lost a boastful wager and earned grudging respect by refusing to duck the terms."
     },
@@ -19,10 +35,26 @@
       "name": "Take the Blame for All",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Earnest apology wins grace" },
-        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Spares friends the penalty" },
-        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Talks the stakes down" },
-        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Stands in front of the group" }
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        }
       ],
       "character_hook": "Stepped forward to own the whole dare so younger companions wouldn't face the fallout."
     }

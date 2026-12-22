@@ -8,10 +8,26 @@
       "name": "Outwork Every Veteran",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Last one still standing" },
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Never complains about dirty work" },
-        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Pushes steadily past fatigue" },
-        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Shrugs off aches and blisters" }
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
       ],
       "character_hook": "Kept your head down, followed every strict order, and quietly outlasted skeptics until they respected your grit."
     },
@@ -19,10 +35,26 @@
       "name": "Crush a Rival Recruit",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Uses brutal excess force" },
-        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Enjoys making peers flinch" },
-        { "layer": "skill", "target": "Intimidation", "delta": 1, "reason": "Forces weaker rivals out" },
-        { "layer": "skill", "target": "Melee", "delta": 1, "reason": "Hits hard after the bell" }
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
       ],
       "character_hook": "Beat down an outmatched recruit during trials just to impress the toughest members and claim their spot."
     }

@@ -298,7 +298,7 @@ func TestCheckBuild_BalancedNineCardRunPasses(t *testing.T) {
 		t.Errorf("expected Strength 14, got %d", char.Attributes["Strength"])
 	}
 	if char.SkillRanks["Melee"] != 3 {
-		t.Errorf("expected Melee rank 3 (at cap), got %d", char.SkillRanks["Melee"])
+		t.Errorf("expected Melee rank 3, got %d", char.SkillRanks["Melee"])
 	}
 }
 

@@ -10,21 +10,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Resolve",
-          "delta": 1,
-          "reason": "Steady, comforting presence"
+          "target": "Charisma",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Endurance",
-          "delta": 1,
-          "reason": "Reliable through long days"
+          "target": "Resolve",
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Composure",
-          "delta": 1,
-          "reason": "Calms tense moments smoothly"
+          "delta": 1
         }
       ],
       "character_hook": "Valued harmony and tradition so much that keeping the peace became a quiet personal duty."
@@ -36,26 +33,17 @@
         {
           "layer": "attribute",
           "target": "Charisma",
-          "delta": 2,
-          "reason": "Practiced getting own way"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Wits",
-          "delta": 1,
-          "reason": "Quick with charming excuses"
-        },
-        {
-          "layer": "attribute",
-          "target": "Strength",
-          "delta": -1,
-          "reason": "Spared difficult chores"
+          "target": "Resolve",
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Deception",
-          "delta": 1,
-          "reason": "Steers blame away gently"
+          "target": "Composure",
+          "delta": 1
         }
       ],
       "character_hook": "Let loyal friends take harsh blame for your cruel pranks, hiding behind affection while others lost their standing."

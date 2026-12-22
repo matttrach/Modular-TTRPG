@@ -10,21 +10,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Resolve",
-          "delta": 1,
-          "reason": "Steadfast discipline"
+          "target": "Empathy",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Charisma",
-          "delta": 1,
-          "reason": "Dependable presence"
+          "target": "Endurance",
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Leadership",
-          "delta": 1,
-          "reason": "Takes responsibility for others"
+          "delta": 1
         }
       ],
       "character_hook": "Feels bound by an expectation, oath, or role passed down from family or community (GM/player decide the details)."
@@ -36,20 +33,17 @@
         {
           "layer": "attribute",
           "target": "Empathy",
-          "delta": 1,
-          "reason": "Attentive to others"
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Endurance",
-          "delta": 1,
-          "reason": "Quiet resilience"
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Persuasion",
-          "delta": 1,
-          "reason": "Calming, helpful voice"
+          "target": "Leadership",
+          "delta": 1
         }
       ],
       "character_hook": "Stepped in to help someone who had few other allies; carries a lasting sense of care or concern for them."

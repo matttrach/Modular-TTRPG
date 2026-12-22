@@ -10,27 +10,18 @@
       "modifiers": [
         {
           "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
           "target": "Dexterity",
-          "delta": 2,
-          "reason": "Quick footing and balance"
-        },
-        {
-          "layer": "attribute",
-          "target": "Charisma",
-          "delta": 1,
-          "reason": "Easy charm"
-        },
-        {
-          "layer": "attribute",
-          "target": "Endurance",
-          "delta": -1,
-          "reason": "Avoided dull routines"
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Acrobatics",
-          "delta": 1,
-          "reason": "Slipped past watchful eyes"
+          "target": "Deception",
+          "delta": 1
         }
       ],
       "character_hook": "Grew bored with stiff formality and slipped out of lessons to chase thrill and freedom."
@@ -42,26 +33,17 @@
         {
           "layer": "attribute",
           "target": "Presence",
-          "delta": 2,
-          "reason": "Commands immediate notice"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Wits",
-          "delta": 1,
-          "reason": "Quick with excuses"
-        },
-        {
-          "layer": "attribute",
-          "target": "Intellect",
-          "delta": -1,
-          "reason": "Neglected hard study"
+          "target": "Dexterity",
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Deception",
-          "delta": 1,
-          "reason": "Bends facts smoothly"
+          "delta": 1
         }
       ],
       "character_hook": "Used family rank to crush honest complaints and have poorer neighbors driven off whenever they stood in your way."

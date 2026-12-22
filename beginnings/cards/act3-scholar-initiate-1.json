@@ -8,11 +8,41 @@
       "name": "Preserve Forgotten Knowledge",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 2, "reason": "Deeply trained memory" },
-        { "layer": "status_pool", "target": "Body", "delta": -1, "reason": "Long years indoors over texts" },
-        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Disciplined academic rigor" },
-        { "layer": "skill", "target": "Arcana", "delta": 2, "reason": "Catalogs rare principles" },
-        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Hours of unbroken study" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
       ],
       "character_hook": "Earned formal standing by carefully indexing fragile records so vital knowledge would survive another generation."
     },
@@ -20,11 +50,31 @@
       "name": "Bury a Rival's Career",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Sharp, vindictive scheming" },
-        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Weaponizes obscure rulings" },
-        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Plants forged footnotes" },
-        { "layer": "skill", "target": "Intimidation", "delta": 1, "reason": "Silences junior witnesses" },
-        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Turns tiny errors into ruin" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
       ],
       "character_hook": "Falsified a rival scholar's findings to have them cast out in disgrace and claim their seat for yourself."
     }

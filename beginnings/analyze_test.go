@@ -104,7 +104,7 @@ func TestAnalyzeDeck_CardsValidAndBalanced(t *testing.T) {
 	}
 
 	out := report.FormatText()
-	if !strings.Contains(out, "Validation: OK (0 rule issues across 108 card(s))") {
+	if !strings.Contains(out, "Validation: OK (0 errors across 108 card(s))") {
 		t.Errorf("FormatText missing OK validation summary:\n%s", out)
 	}
 }
@@ -128,9 +128,10 @@ func TestAnalyzeDeck_RejectsBrokenInlineDeck(t *testing.T) {
 	}
 
 	report := AnalyzeDeck(broken)
-	// Expected: opposite alignment pair, attr net +1, unknown Archery, skill net 0.
-	if len(report.Issues) != 4 {
-		t.Fatalf("expected 4 issues, got %d: %v", len(report.Issues), report.Issues)
+	// Expected: opposite alignment pair, attr net +1, unknown Archery, skill net 0,
+	// plus 3 strict act_count errors (Act I has 1 < 3, Act II has 0 < 3, Act III has 0 < 3).
+	if len(report.Issues) != 7 {
+		t.Fatalf("expected 7 strict errors, got %d: %v", len(report.Issues), report.Issues)
 	}
 }
 
@@ -197,8 +198,11 @@ func TestAnalyzeDeck_NineCardCapAndFloorDetection(t *testing.T) {
 	}
 
 	report := AnalyzeDeck(cards)
-	if len(report.Issues) != 0 {
-		t.Fatalf("expected 0 per-card rule issues, got %v", report.Issues)
+	if len(report.Issues) == 0 {
+		t.Fatal("expected strict deck-wide cap/floor errors in report.Issues, got none")
+	}
+	if out := report.FormatText(); !strings.Contains(out, "Validation: FAILED (") {
+		t.Errorf("expected FormatText to report FAILED, got:\n%s", out)
 	}
 
 	if got := report.AttributeReach["Strength"]; got.MaxPossible != 28 || !got.ExceedsCeil {
@@ -253,8 +257,10 @@ func TestAnalyzeDeck_TopThreeDistinctCardsSelection(t *testing.T) {
 	}
 
 	report := AnalyzeDeck(cards)
-	if len(report.Issues) != 0 {
-		t.Fatalf("unexpected issues: %v", report.Issues)
+	for _, iss := range report.Issues {
+		if iss.Field != "act_count" {
+			t.Fatalf("unexpected non-act_count issue: %v", iss)
+		}
 	}
 	if got := report.AttributeReach["Strength"].MaxPossible; got != 15 {
 		t.Errorf("expected Strength top-3 max 15 (10 + 2 + 2 + 1), got %d", got)

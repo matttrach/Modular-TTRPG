@@ -8,10 +8,26 @@
       "name": "Push Straight Through",
       "alignment": "Chaos",
       "modifiers": [
-        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Marches stubbornly on" },
-        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Trusts sudden gut hunches" },
-        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Shrugs off stinging sleet" },
-        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Locks eyes on the next ridge" }
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        }
       ],
       "character_hook": "Defied the blinding wind and kept marching on pure grit until a lucky glimpse of light cut through the storm."
     },
@@ -19,10 +35,26 @@
       "name": "Take the Only Lantern",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Plans a quiet departure" },
-        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Unbothered by betrayal" },
-        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Slips away while others rest" },
-        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Spots the faint trail out" }
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        }
       ],
       "character_hook": "Snatched the only working lantern and warm cloak while a weary companion slept, leaving them alone in the howling dark."
     }

@@ -8,13 +8,46 @@
       "name": "Run the Rooftops",
       "alignment": "Chaos",
       "modifiers": [
-        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Breathless midnight sprint" },
-        { "layer": "status_pool", "target": "Emotion", "delta": -1, "reason": "Heart pounding from close calls" },
-        { "layer": "attribute", "target": "Dexterity", "delta": 2, "reason": "Leaps gaps cleanly" },
-        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Keeps running past fatigue" },
-        { "layer": "attribute", "target": "Resolve", "delta": -1, "reason": "Acts before thinking" },
-        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Tumbles into shadow" },
-        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Vaults low walls" }
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        }
       ],
       "character_hook": "Turned a late-night chase into a laughing dash across dark eaves, barely slipping home unnoticed."
     },
@@ -22,12 +55,36 @@
       "name": "Draw the Watch Away",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Proud to shield a friend" },
-        { "layer": "status_pool", "target": "Body", "delta": -1, "reason": "Cornered and chilled outdoors" },
-        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Protects a panicked companion" },
-        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Holds attention naturally" },
-        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Stalls questions politely" },
-        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Reads when to yield ground" }
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        }
       ],
       "character_hook": "Stepped into the lantern light on purpose so a friend could slip away untouched."
     }

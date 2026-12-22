@@ -8,11 +8,31 @@
       "name": "Judge Every Case Evenly",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Measured clarity under scrutiny" },
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Unmoved by bribes or pressure" },
-        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Steady voice in tense rooms" },
-        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Weighs evidence fairly" },
-        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Misses no small clause" }
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
       ],
       "character_hook": "Earned a quiet name for fairness by holding powerful neighbors to the exact same rules as modest ones."
     },
@@ -20,10 +40,31 @@
       "name": "Champion the Forgotten",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Heartened by grateful voices" },
-        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Remembers who goes unheard" },
-        { "layer": "skill", "target": "Leadership", "delta": 2, "reason": "Unites neighbors for common good" },
-        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Spots quiet hardship behind pride" }
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
       ],
       "character_hook": "Used every ounce of public standing to put shelter, tools, and fair hearings within reach of those who had none."
     }

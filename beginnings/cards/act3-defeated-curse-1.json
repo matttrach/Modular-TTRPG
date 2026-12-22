@@ -8,10 +8,31 @@
       "name": "Unravel the Ward by Rule",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Clear mastery of old safeguards" },
-        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Follows every counter-step precisely" },
-        { "layer": "skill", "target": "Arcana", "delta": 2, "reason": "Dismantles harmful magic safely" },
-        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Steady concentration under strain" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        }
       ],
       "character_hook": "Carefully broke a lingering curse or hazard without letting a spark of it harm anyone nearby."
     },
@@ -19,10 +40,31 @@
       "name": "Shove the Burden Onto an Innocent",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Cold detachment escaping cost" },
-        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Spots an unwitting target" },
-        { "layer": "skill", "target": "Deception", "delta": 2, "reason": "Tricks someone into taking the mark" },
-        { "layer": "skill", "target": "Arcana", "delta": 1, "reason": "Redirects the hex cleanly" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        }
       ],
       "character_hook": "Freed yourself from a terrible burden by tricking an innocent bystander into carrying it in your place."
     }

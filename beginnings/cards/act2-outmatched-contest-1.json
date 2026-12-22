@@ -9,40 +9,24 @@
       "alignment": "Law",
       "modifiers": [
         {
-          "layer": "status_pool",
-          "target": "Mind",
-          "delta": 1,
-          "reason": "Sharp tactical discipline"
-        },
-        {
-          "layer": "status_pool",
-          "target": "Body",
-          "delta": -1,
-          "reason": "Bruised facing a stronger foe"
-        },
-        {
           "layer": "attribute",
           "target": "Strength",
-          "delta": 1,
-          "reason": "Holds a firm stance"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Resolve",
-          "delta": 1,
-          "reason": "Refuses to break form"
+          "target": "Presence",
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Melee",
-          "delta": 1,
-          "reason": "Clean, disciplined parries"
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Focus",
-          "delta": 1,
-          "reason": "Tracks every opening"
+          "target": "Intimidation",
+          "delta": 1
         }
       ],
       "character_hook": "Stepped into a contest against older, seasoned challengers and refused to abandon honest form."
@@ -52,46 +36,34 @@
       "alignment": "Evil",
       "modifiers": [
         {
-          "layer": "status_pool",
-          "target": "Body",
-          "delta": 1,
-          "reason": "Raw, fierce momentum"
-        },
-        {
-          "layer": "status_pool",
-          "target": "Mind",
-          "delta": -1,
-          "reason": "Clouded by stubborn pride"
-        },
-        {
           "layer": "attribute",
           "target": "Strength",
-          "delta": 2,
-          "reason": "All-out aggressive push"
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Presence",
-          "delta": 1,
-          "reason": "Startles veteran opponents"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Empathy",
-          "delta": -1,
-          "reason": "Ignores the spirit of the match"
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": -1
         },
         {
           "layer": "skill",
           "target": "Melee",
-          "delta": 1,
-          "reason": "Dirty, effective feint"
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Intimidation",
-          "delta": 1,
-          "reason": "Unnerves the favorite"
+          "delta": 1
         }
       ],
       "character_hook": "Kept striking a bruised opponent after they had already yielded, using cruel, needless violence just to frighten everyone watching."

@@ -33,9 +33,9 @@ See [`docs/story-guidelines.md`](../docs/story-guidelines.md) for full details:
 - **Boons & Banes:** **Boons** are any `+` modifiers; **Banes** are any `-` modifiers. During *Beginnings*, they may apply to Status Max, Attributes (Abilities), or Skills. After *Beginnings*, only **Skills** take Boons/Banes in play.
 - **Per-Card Single-Stat Cap:** Max `±2` to any single Status Pool, Attribute, or Skill on one path.
 - **End-of-Beginnings Caps:**
-  - **Status Max (`Body`, `Mind`, `Emotion`):** `7–13` (base `10`)
-  - **Attributes (9):** `6–18` (base `10`)
-  - **Skill Ranks (18):** max `+3` rank (base `0`)
+  - **Status Max (`Body`, `Mind`, `Emotion`):** `0–15` (base `10`)
+  - **Attributes (9):** `4–18` (base `10`)
+  - **Skill Ranks (18):** `0–8` rank (base `0`)
 
 ## Fixed Per-Card Budgets (Every Card in the Act)
 
@@ -46,9 +46,9 @@ See [`docs/story-guidelines.md`](../docs/story-guidelines.md) for full details:
 | **Act III: Young Adult** | `+1` | `+1` | `+3` |
 
 **Locked 9-Card Totals (3 cards per Act):**
-- **Status Max:** **`+3` net total** across 3 Act III cards (`0 + 0 + 3×1`), bounded by the `7–13` cap per pool. (Confirmed: status maximums are allowed to fluctuate up to that cap.)
-- **Abilities:** `+15` net total (`6 + 6 + 3`, base 90 → 105, average `11.67`), bounded `6–18`.
-- **Skill Ranks:** `+18` total ranks (`3 + 6 + 9`), capped `+3` per skill.
+- **Status Max:** **`+3` net total** across 3 Act III cards (`0 + 0 + 3×1`), bounded by the `0–15` cap per pool. (Confirmed: status maximums are allowed to fluctuate up to that cap.)
+- **Abilities:** `+15` net total (`6 + 6 + 3`, base 90 → 105, average `11.67`), bounded `4–18`.
+- **Skill Ranks:** `+18` total ranks (`3 + 6 + 9`), bounded `0–8` per skill.
 
 ### Exact Legal Tuple Menus (Max `±2` per Stat/Pool/Skill)
 
@@ -69,7 +69,7 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed wit
 
 **Deck-Size Norm:** Each Act targets **36 cards** (3 categories × 12 cards each, 6 themes × 2 opposite-orthogonal cards per theme).
 
-`beginnings/cards/` holds the **complete 108-card validated *Beginnings* deck** (**36 Act I + 36 Act II + 36 Act III**, 216 paths), balanced **54 Law / 54 Chaos / 54 Good / 54 Evil**, with **0 rule issues** and full symmetric coverage across **all 3 Status Pools**, **all 9 Attributes**, and **all 18 Skills**:
+`beginnings/cards/` holds the **complete 108-card validated *Beginnings* deck** (**36 Act I + 36 Act II + 36 Act III**, 216 paths), balanced **54 Law / 54 Chaos / 54 Good / 54 Evil**, with **0 errors** (strict zero-warning validation) and full symmetric coverage across **all 3 Status Pools**, **all 9 Attributes**, and **all 18 Skills**:
 
 ### Act I — Child (36 cards, 3 categories)
 1. **Nature (`act1-born-*`, 12 cards):** Dwarf, Elf, Gnome, Halfling, Human, Orc

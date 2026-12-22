@@ -8,10 +8,31 @@
       "name": "Perfect Every Single Line",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Quiet clarity of finished craft" },
-        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Exacting precision" },
-        { "layer": "skill", "target": "Tinkering", "delta": 2, "reason": "Flawless joins and balance" },
-        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Unbroken craftsmanship" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        }
       ],
       "character_hook": "Finished a first true masterwork worthy of lasting pride, meeting every strict standard without shortcuts."
     },
@@ -19,11 +40,41 @@
       "name": "Claim Another's Labor as Yours",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 2, "reason": "Sharp, calculating nerve" },
-        { "layer": "status_pool", "target": "Body", "delta": -1, "reason": "Restless looking over your shoulder" },
-        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Covers the theft seamlessly" },
-        { "layer": "skill", "target": "Deception", "delta": 2, "reason": "Rewrites who deserves praise" },
-        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Finds backers who won't pry" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        }
       ],
       "character_hook": "Stamped your own name on an apprentice's masterpiece and had them cast out penniless when they protested."
     }

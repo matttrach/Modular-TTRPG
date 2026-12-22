@@ -8,10 +8,26 @@
       "name": "Hold Still and Outwait It",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Controls every breath" },
-        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Reads the creature's stance" },
-        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Refuses to panic" },
-        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Tracks each subtle twitch" }
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
       ],
       "character_hook": "Froze calmly behind cover, matched steady breathing to the quiet, and slipped back once the beast lost interest."
     },
@@ -19,10 +35,26 @@
       "name": "Leave a Distraction Behind",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Calculates a cruel trade" },
-        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Shoves free and bolts" },
-        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Spots an easy way out" },
-        { "layer": "skill", "target": "Melee", "delta": 1, "reason": "Lashes out blindly at whoever is closest" }
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
       ],
       "character_hook": "Shoved a stumbling stranger straight into the creature's path and bolted cleanly while they screamed for help."
     }

@@ -8,11 +8,31 @@
       "name": "Secure the Peace Cleanly",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Poise earned in hard-fought victory" },
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Steady discipline to the end" },
-        { "layer": "skill", "target": "Melee", "delta": 1, "reason": "Clean, measured technique" },
-        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Accepts victory without gloating" },
-        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Never lets guard drop early" }
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
       ],
       "character_hook": "Won your first serious contest through calm discipline and ended it the moment peace was secured."
     },
@@ -20,10 +40,31 @@
       "name": "Spare Your Rival and Lift Them Up",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Respect earned through mercy" },
-        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Sees the person behind the defeat" },
-        { "layer": "skill", "target": "Leadership", "delta": 2, "reason": "Turns tension into shared respect" },
-        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Knows when mercy heals old anger" }
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
       ],
       "character_hook": "Extended a hand to a beaten opponent instead of rubbing it in, turning a bitter rival into a steady ally."
     }

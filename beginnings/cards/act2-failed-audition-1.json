@@ -8,12 +8,26 @@
       "name": "Prepare Until They Cannot Refuse",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Focused determination" },
-        { "layer": "status_pool", "target": "Body", "delta": -1, "reason": "Late nights draining stamina" },
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Refuses to stay discouraged" },
-        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Studies every critique closely" },
-        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Practices relentlessly" },
-        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Returns with steady pride" }
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1
+        }
       ],
       "character_hook": "Took a sharp rejection quietly, spent months sharpening every weak spot, and returned ready to pass cleanly."
     },
@@ -21,13 +35,36 @@
       "name": "Ruin the Chosen Candidate",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Bitter, restless energy" },
-        { "layer": "status_pool", "target": "Mind", "delta": -1, "reason": "Consumed by spite" },
-        { "layer": "attribute", "target": "Presence", "delta": 2, "reason": "Cold, envious glare" },
-        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Times a cruel setback" },
-        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Destroys a peer's dream" },
-        { "layer": "skill", "target": "Intimidation", "delta": 1, "reason": "Pressures witnesses to stay quiet" },
-        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Plants blame on the winner" }
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1
+        }
       ],
       "character_hook": "Sabotaged the work of the candidate picked over you, ruining their chance just so the seat would open again."
     }

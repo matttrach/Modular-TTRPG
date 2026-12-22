@@ -8,10 +8,31 @@
       "name": "Shake Up Old Bureaucracy",
       "alignment": "Chaos",
       "modifiers": [
-        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Energy from bold reform" },
-        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Inspires restless citizens" },
-        { "layer": "skill", "target": "Persuasion", "delta": 2, "reason": "Rallies backing past old habits" },
-        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Cuts straight to real problems" }
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        }
       ],
       "character_hook": "Stepped into office and tossed aside dusty procedures to fix long-ignored problems directly."
     },
@@ -19,11 +40,41 @@
       "name": "Drain the Public Coffers",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Cold satisfaction hoarding privilege" },
-        { "layer": "attribute", "target": "Wits", "delta": 2, "reason": "Hides skimming in plain sight" },
-        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Indifferent to crumbling services" },
-        { "layer": "skill", "target": "Deception", "delta": 2, "reason": "Falsifies accounts smoothly" },
-        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Covers every paper trail" }
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        }
       ],
       "character_hook": "Used public trust to siphon funds meant for repairs and aid, leaving ordinary households worse off."
     }

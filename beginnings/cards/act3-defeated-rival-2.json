@@ -8,11 +8,31 @@
       "name": "Win Fairly in Full View",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Clear pride in an honest win" },
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Unshaken by mind games" },
-        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Steady throughout the match" },
-        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Anticipates every tactic" },
-        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Keeps eyes purely on the goal" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
       ],
       "character_hook": "Defeated a fierce rival strictly within the rules, leaving no doubt or bitterness over who earned the victory."
     },
@@ -20,10 +40,31 @@
       "name": "End the Feud and Walk Away",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Warm relief setting anger down" },
-        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Calm, dignified restraint" },
-        { "layer": "skill", "target": "Leadership", "delta": 2, "reason": "Sets an example both sides follow" },
-        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Recognizes the hurt fueling the feud" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
       ],
       "character_hook": "Won the decisive contest and immediately offered peace, choosing reconciliation over humiliation."
     }

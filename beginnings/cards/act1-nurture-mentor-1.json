@@ -11,26 +11,17 @@
         {
           "layer": "attribute",
           "target": "Intellect",
-          "delta": 2,
-          "reason": "Careful, structured lessons"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Resolve",
-          "delta": 1,
-          "reason": "Patient dedication"
-        },
-        {
-          "layer": "attribute",
-          "target": "Strength",
-          "delta": -1,
-          "reason": "Long hours studying"
+          "target": "Wits",
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Arcana",
-          "delta": 1,
-          "reason": "Learned ancient principles"
+          "delta": 1
         }
       ],
       "character_hook": "Absorbed every careful lesson from a patient elder and still measures decisions against those teachings."
@@ -41,27 +32,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Wits",
-          "delta": 2,
-          "reason": "Spotted unspoken shortcuts"
-        },
-        {
-          "layer": "attribute",
           "target": "Intellect",
-          "delta": 1,
-          "reason": "Quick strategic mind"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Empathy",
-          "delta": -1,
-          "reason": "Outgrew gentle advice"
+          "target": "Wits",
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Deduction",
-          "delta": 1,
-          "reason": "Reads motives beneath words"
+          "target": "Arcana",
+          "delta": 1
         }
       ],
       "character_hook": "Twisted your elder's hard-earned teachings to exploit trusting learners and strip away their confidence for your own gain."

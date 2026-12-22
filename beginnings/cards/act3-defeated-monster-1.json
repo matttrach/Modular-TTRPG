@@ -8,10 +8,31 @@
       "name": "Drive Back a Threatening Beast",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Steady courage facing peril" },
-        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Firm stance against a charge" },
-        { "layer": "skill", "target": "Melee", "delta": 2, "reason": "Disciplined defensive strikes" },
-        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Reads every lunge calmly" }
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
       ],
       "character_hook": "Stood your ground and drove a dangerous creature far from settled paths so travelers could pass safely."
     },
@@ -19,10 +40,31 @@
       "name": "Spare the Creature and Guide It Home",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Peace found in gentle resolve" },
-        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Senses fear behind aggression" },
-        { "layer": "skill", "target": "Insight", "delta": 2, "reason": "Understands why it lashed out" },
-        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Unthreatening, steady breath" }
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
       ],
       "character_hook": "Subdued a frightened creature without cruelty and steered it back toward its own quiet territory."
     }

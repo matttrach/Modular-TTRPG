@@ -8,9 +8,21 @@
       "name": "Dutiful Foster",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Quiet self-discipline" },
-        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Does not complain" },
-        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Steady under scrutiny" }
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        }
       ],
       "character_hook": "Repaid shelter with steady obedience and quiet discipline, rarely complaining when expectations felt heavy."
     },
@@ -18,9 +30,21 @@
       "name": "Hopeful Helper",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Helps with heavy chores" },
-        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Kind, earnest spirit" },
-        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Works cheerfully past fatigue" }
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        }
       ],
       "character_hook": "Held onto warmth despite an uncertain start, always offering to carry a share of the household burden."
     }

@@ -11,26 +11,27 @@
         {
           "layer": "attribute",
           "target": "Wits",
-          "delta": 2,
-          "reason": "Noticed small shifts"
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Resolve",
-          "delta": 1,
-          "reason": "Dependable nerves"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Strength",
-          "delta": -1,
-          "reason": "Small frame"
+          "target": "Intellect",
+          "delta": -1
         },
         {
           "layer": "skill",
           "target": "Perception",
-          "delta": 1,
-          "reason": "Attentive sentry"
+          "delta": 1
         }
       ],
       "character_hook": "Keeps careful track of small changes and unspoken rules so nothing catches home off guard."
@@ -41,27 +42,28 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Dexterity",
-          "delta": 2,
-          "reason": "Quick pockets"
+          "target": "Wits",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Intellect",
-          "delta": 1,
-          "reason": "Counts every favor"
+          "target": "Dexterity",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Empathy",
-          "delta": -1,
-          "reason": "Self-protective"
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Streetwise",
-          "delta": 1,
-          "reason": "Trades quiet rumors"
+          "target": "Perception",
+          "delta": 1
         }
       ],
       "character_hook": "Skimmed the last spare coins and supplies from struggling households who trusted you, leaving them with nothing to fall back on."

@@ -11,26 +11,17 @@
         {
           "layer": "attribute",
           "target": "Dexterity",
-          "delta": 2,
-          "reason": "Nimble over open ground"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Wits",
-          "delta": 1,
-          "reason": "Reads changing weather"
-        },
-        {
-          "layer": "attribute",
-          "target": "Endurance",
-          "delta": -1,
-          "reason": "Light, quick packing"
+          "target": "Empathy",
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Aim",
-          "delta": 1,
-          "reason": "Keen distance eye"
+          "target": "Insight",
+          "delta": 1
         }
       ],
       "character_hook": "Always watching the horizon from camp to camp; rarely stayed in one place long enough to settle."
@@ -41,21 +32,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Empathy",
-          "delta": 1,
-          "reason": "Welcomes strangers"
+          "target": "Dexterity",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Endurance",
-          "delta": 1,
-          "reason": "Used to long days"
+          "target": "Empathy",
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Insight",
-          "delta": 1,
-          "reason": "Judges character quickly"
+          "delta": 1
         }
       ],
       "character_hook": "Grew up trading stories and kindness with strangers met along long, winding journeys."

@@ -8,12 +8,26 @@
       "name": "Leap the Burning Line",
       "alignment": "Chaos",
       "modifiers": [
-        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Hard-won speed through heat" },
-        { "layer": "status_pool", "target": "Mind", "delta": -1, "reason": "Dizzy from swirling smoke" },
-        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Times the flaring wind" },
-        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Holds breath past cinders" },
-        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Clears burning brush" },
-        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Vaults charred debris" }
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
       ],
       "character_hook": "Charged straight through a gap in the flames with singed cloak and watering eyes when the wind shifted."
     },
@@ -21,12 +35,26 @@
       "name": "Lead Others Through Smoke",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Stays oriented in whiteout smoke" },
-        { "layer": "status_pool", "target": "Body", "delta": -1, "reason": "Hoarse throat and aching lungs" },
-        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Keeps coughing peers moving" },
-        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Reads the coolest air low down" },
-        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Pushes through blistering heat" },
-        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Finds a clear path beneath haze" }
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
       ],
       "character_hook": "Soaked a scrap of cloth and guided frightened neighbors low beneath the smoke until everyone reached open air."
     }

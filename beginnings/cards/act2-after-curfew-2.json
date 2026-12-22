@@ -11,26 +11,22 @@
         {
           "layer": "attribute",
           "target": "Endurance",
-          "delta": 1,
-          "reason": "Accepts long chores"
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Resolve",
-          "delta": 1,
-          "reason": "No excuses offered"
-        },
-        {
-          "layer": "skill",
-          "target": "Fortitude",
-          "delta": 1,
-          "reason": "Endures cold early mornings"
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Exertion",
-          "delta": 1,
-          "reason": "Works through strict tasks"
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
         }
       ],
       "character_hook": "Got caught breaking curfew and took the extra duty calmly, earning back lost trust step by step."
@@ -41,27 +37,23 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Presence",
-          "delta": 1,
-          "reason": "Stays cold under questioning"
+          "target": "Endurance",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Wits",
-          "delta": 1,
-          "reason": "Calculates who takes the fall"
+          "target": "Resolve",
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Intimidation",
-          "delta": 1,
-          "reason": "Keeps witnesses silent"
+          "target": "Exertion",
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Streetwise",
-          "delta": 1,
-          "reason": "Leverages small favors"
+          "target": "Fortitude",
+          "delta": 1
         }
       ],
       "character_hook": "Sold out an innocent bystander and cornered a weaker witness into silence so someone else took the harsh penalty for your mistake."

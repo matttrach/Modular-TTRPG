@@ -8,11 +8,31 @@
       "name": "Outshine Them With Bold Style",
       "alignment": "Chaos",
       "modifiers": [
-        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Exhilaration of an upset win" },
-        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Playful, dazzling flair" },
-        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Wins over skeptical onlookers" },
-        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Spots an unorthodox opening" },
-        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Turns tension into spectacle" }
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        }
       ],
       "character_hook": "Beat a longtime rival not through grudge, but with a daring, unexpected move that left the crowd cheering."
     },
@@ -20,12 +40,51 @@
       "name": "Betray a Trusting Friend",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "status_pool", "target": "Emotion", "delta": 2, "reason": "Cold triumph standing alone" },
-        { "layer": "status_pool", "target": "Body", "delta": -1, "reason": "Tight nerves expecting payback" },
-        { "layer": "attribute", "target": "Wits", "delta": 2, "reason": "Exploits private trust" },
-        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Shatters a loyal bond" },
-        { "layer": "skill", "target": "Deception", "delta": 2, "reason": "Turns shared secrets into weapons" },
-        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Leaves them standing empty-handed" }
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        }
       ],
       "character_hook": "Defeated the rival who mattered most—a trusting friend—by turning their private fears against them to take their place."
     }

@@ -26,7 +26,10 @@ type StatReach struct {
 	Uncovered     bool
 }
 
-// DeckReport holds per-card validation issues plus cross-card balance metrics.
+// DeckReport holds strict per-card and deck-wide validation errors plus
+// cross-card balance metrics. There is no separate warnings tier: every
+// missing-Act count and theoretical 9-card cap/floor breach is a hard error
+// in Issues.
 type DeckReport struct {
 	CardCount       int
 	ActCounts       map[Act]int
@@ -35,13 +38,14 @@ type DeckReport struct {
 	AttributeReach  map[string]StatReach
 	SkillReach      map[string]StatReach
 	ZeroCoverage    []string
-	Warnings        []string
 	Issues          []Issue
 }
 
-// AnalyzeDeck runs per-card rule validation and computes cross-card Act counts,
-// alignment path distribution, modifier frequency, zero-coverage stats, and
-// exact min/max reachable totals across up to 3 distinct cards per Act.
+// AnalyzeDeck runs strict per-card and deck-wide validation and computes
+// Act counts, alignment path distribution, modifier frequency, zero-coverage
+// stats, and exact min/max reachable totals across up to 3 distinct cards per Act.
+// Missing/underfilled Acts (< 3 cards) and theoretical 9-card bounds outside
+// global caps are recorded as hard errors in report.Issues.
 func AnalyzeDeck(cards []HookCard) DeckReport {
 	report := DeckReport{
 		CardCount: len(cards),
@@ -78,10 +82,10 @@ func AnalyzeDeck(cards []HookCard) DeckReport {
 	for _, act := range []Act{ActI, ActII, ActIII} {
 		n := report.ActCounts[act]
 		if n < HooksPerAct {
-			report.Warnings = append(report.Warnings, fmt.Sprintf(
-				"%s has %d card(s); need at least %d for full 9-card reachability (bounds use available cards only)",
-				act, n, HooksPerAct,
-			))
+			report.Issues = append(report.Issues, Issue{
+				Field:   "act_count",
+				Message: fmt.Sprintf("%s has %d card(s); need at least %d for full 9-card reachability", act, n, HooksPerAct),
+			})
 		}
 	}
 
@@ -190,16 +194,16 @@ func analyzeLayer(
 			report.ZeroCoverage = append(report.ZeroCoverage, fmt.Sprintf("%s:%s", layer, target))
 		}
 		if sr.ExceedsFloor {
-			report.Warnings = append(report.Warnings, fmt.Sprintf(
-				"%s %s min possible %d drops below floor %d",
-				layer, target, sr.MinPossible, floorCap,
-			))
+			report.Issues = append(report.Issues, Issue{
+				Field:   fmt.Sprintf("%s_floor", layer),
+				Message: fmt.Sprintf("%s %s min possible %d drops below floor %d", layer, target, sr.MinPossible, floorCap),
+			})
 		}
 		if sr.ExceedsCeil {
-			report.Warnings = append(report.Warnings, fmt.Sprintf(
-				"%s %s max possible %d exceeds cap %d",
-				layer, target, sr.MaxPossible, ceilCap,
-			))
+			report.Issues = append(report.Issues, Issue{
+				Field:   fmt.Sprintf("%s_cap", layer),
+				Message: fmt.Sprintf("%s %s max possible %d exceeds cap %d", layer, target, sr.MaxPossible, ceilCap),
+			})
 		}
 
 		out[target] = sr
@@ -216,7 +220,7 @@ func sumTargetDelta(p HookPath, layer Layer, target string) int {
 	return sum
 }
 
-// FormatText returns a human-readable deck balance summary suitable for CLI output.
+// FormatText returns a human-readable strict deck validation and balance report.
 func (r DeckReport) FormatText() string {
 	var b strings.Builder
 
@@ -260,17 +264,10 @@ func (r DeckReport) FormatText() string {
 	writeLayerSection("Attributes", ValidAttributes, r.AttributeReach)
 	writeLayerSection("Skills", ValidSkills, r.SkillReach)
 
-	if len(r.Warnings) > 0 {
-		fmt.Fprintf(&b, "\nWarnings (%d):\n", len(r.Warnings))
-		for _, w := range r.Warnings {
-			fmt.Fprintf(&b, "  - %s\n", w)
-		}
-	}
-
 	if len(r.Issues) == 0 {
-		fmt.Fprintf(&b, "\nValidation: OK (0 rule issues across %d card(s))\n", r.CardCount)
+		fmt.Fprintf(&b, "\nValidation: OK (0 errors across %d card(s))\n", r.CardCount)
 	} else {
-		fmt.Fprintf(&b, "\nValidation: FOUND %d issue(s) across %d card(s):\n", len(r.Issues), r.CardCount)
+		fmt.Fprintf(&b, "\nValidation: FAILED (%d error(s) across %d card(s)):\n", len(r.Issues), r.CardCount)
 		for _, issue := range r.Issues {
 			fmt.Fprintf(&b, "  - %s\n", issue)
 		}

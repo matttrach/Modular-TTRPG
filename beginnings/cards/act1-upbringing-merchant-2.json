@@ -8,10 +8,21 @@
       "name": "Ledger Keeper",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "attribute", "target": "Intellect", "delta": 2, "reason": "Precise tallies and sums" },
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Patient focus on detail" },
-        { "layer": "attribute", "target": "Strength", "delta": -1, "reason": "Spent hours at desks" },
-        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Catches small discrepancies" }
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
       ],
       "character_hook": "Kept tidy records and honest weights, trusting order and fair measure to build lasting respect."
     },
@@ -19,9 +30,21 @@
       "name": "Fair Broker",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Warm, trustworthy tone" },
-        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Calm assurance" },
-        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Builds lasting agreements" }
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
       ],
       "character_hook": "Tried to ensure every trade left both sides better off, valuing goodwill over a quick profit."
     }

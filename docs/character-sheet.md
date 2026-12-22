@@ -7,7 +7,7 @@ The centralized Character Sheet is inspired by the D&D 3.5 layout structure (wit
 Each Status Pool represents cross-game condition/reserve without tying the sheet to fantasy terms like HP or Mana.
 
 - **Formula:** `Total = 10 + Boons - Banes` (no gauge on the sheet)
-- **Beginnings Cap:** `7–13` (base `10`)
+- **Beginnings Cap:** `0–15` (base `10`)
 
 | Pool | Represents | Fantasy Skin | Sci-Fi / Noir Skin |
 | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Each Status Pool represents cross-game condition/reserve without tying the sheet
 ## 2. Attributes (9)
 
 - **Scale:** `1–20` (`10` = average human NPC)
-- **Beginnings Cap / Floor:** `6–18` (base `10`)
+- **Beginnings Cap / Floor:** `4–18` (base `10`)
 - **Mutability:** Modified **only** during *Beginnings*. Locked permanently once main play starts.
 
 | Category | Attributes |
@@ -43,7 +43,7 @@ Each Status Pool represents cross-game condition/reserve without tying the sheet
 ## 3. Skills (18 — 2 per Attribute)
 
 - **Formula:** `Total = Base Attribute + Rank + Boons - Banes`
-- **Beginnings Cap:** Max `+3` Rank in any single skill (base rank `0`).
+- **Beginnings Cap:** `0–8` Rank in any single skill (base rank `0`).
 - **Post-Beginnings Mutability:** Only Skills receive Boons and Banes in play after *Beginnings*.
 - **Design Note:** Skills are era-agnostic and have no fixed "home" game; modules may invoke cross-wired checks. `Fortitude` = passive resistance/shock; `Exertion` = active output/stamina.
 

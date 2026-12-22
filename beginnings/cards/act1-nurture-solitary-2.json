@@ -10,21 +10,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Dexterity",
-          "delta": 1,
-          "reason": "Roaming quiet trails"
+          "target": "Resolve",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Endurance",
-          "delta": 1,
-          "reason": "Unbothered by long walks"
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Aim",
-          "delta": 1,
-          "reason": "Patient solitary practice"
+          "delta": 1
         }
       ],
       "character_hook": "Filled silent afternoons with wandering daydreams and restless curiosity about what lay beyond sight."
@@ -36,26 +33,17 @@
         {
           "layer": "attribute",
           "target": "Resolve",
-          "delta": 2,
-          "reason": "Unmoved by loneliness"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Presence",
-          "delta": 1,
-          "reason": "Cool, unreadable stillness"
-        },
-        {
-          "layer": "attribute",
-          "target": "Empathy",
-          "delta": -1,
-          "reason": "Distant from others' feelings"
+          "target": "Endurance",
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Fortitude",
-          "delta": 1,
-          "reason": "Hardened against discomfort"
+          "target": "Aim",
+          "delta": 1
         }
       ],
       "character_hook": "Treated other people's losses as weakness and left hurting neighbors without aid simply because helping felt inconvenient."

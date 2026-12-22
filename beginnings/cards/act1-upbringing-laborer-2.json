@@ -10,21 +10,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Dexterity",
-          "delta": 1,
-          "reason": "Agile over rough ground"
+          "target": "Endurance",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Endurance",
-          "delta": 1,
-          "reason": "Stamina for long days"
+          "target": "Resolve",
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Fortitude",
-          "delta": 1,
-          "reason": "Shrugs off minor strain"
+          "delta": 1
         }
       ],
       "character_hook": "Always slipped away from strict chores as soon as work allowed, preferring open ground and unplanned days."
@@ -35,27 +32,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Strength",
-          "delta": 2,
-          "reason": "Heavy daily hauling"
+          "target": "Endurance",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Resolve",
-          "delta": 1,
-          "reason": "Stubborn persistence"
-        },
-        {
-          "layer": "attribute",
-          "target": "Charisma",
-          "delta": -1,
-          "reason": "Blunt, tired manner"
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Melee",
-          "delta": 1,
-          "reason": "Swings heavy tools easily"
+          "target": "Fortitude",
+          "delta": 1
         }
       ],
       "character_hook": "Dumped the heaviest, most dangerous work onto younger laborers and pocketed their share of the wages."

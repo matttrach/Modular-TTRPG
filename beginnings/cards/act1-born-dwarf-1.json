@@ -9,28 +9,39 @@
       "alignment": "Law",
       "modifiers": [
         {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": -1
+        },
+        {
           "layer": "attribute",
           "target": "Endurance",
-          "delta": 2,
-          "reason": "Patient, sturdy stamina"
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Resolve",
-          "delta": 1,
-          "reason": "Methodical focus"
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Dexterity",
-          "delta": -1,
-          "reason": "Deliberate pace"
+          "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Fortitude",
-          "delta": 1,
-          "reason": "Weathers harsh working conditions"
+          "target": "Exertion",
+          "delta": 1
         }
       ],
       "character_hook": "Trained in a demanding craft or trade and feels responsible for upholding its standards."
@@ -40,28 +51,39 @@
       "alignment": "Good",
       "modifiers": [
         {
-          "layer": "attribute",
-          "target": "Strength",
-          "delta": 2,
-          "reason": "Heavy lifting and labor"
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": -1
         },
         {
           "layer": "attribute",
           "target": "Endurance",
-          "delta": 2,
-          "reason": "Built to endure"
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Charisma",
-          "delta": -2,
-          "reason": "Blunt, reserved manner"
+          "delta": -1
         },
         {
           "layer": "skill",
           "target": "Exertion",
-          "delta": 1,
-          "reason": "Tireless steady effort"
+          "delta": 1
         }
       ],
       "character_hook": "Took on a hard or lonely watch to keep others safe; carries quiet pride in that duty."

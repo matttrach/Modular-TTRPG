@@ -10,27 +10,18 @@
       "modifiers": [
         {
           "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
           "target": "Dexterity",
-          "delta": 2,
-          "reason": "Slipped past watchful eyes"
-        },
-        {
-          "layer": "attribute",
-          "target": "Wits",
-          "delta": 1,
-          "reason": "Fast with clever alternatives"
-        },
-        {
-          "layer": "attribute",
-          "target": "Endurance",
-          "delta": -1,
-          "reason": "Avoided tedious drills"
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Acrobatics",
-          "delta": 1,
-          "reason": "Light, unseen footing"
+          "target": "Intimidation",
+          "delta": 1
         }
       ],
       "character_hook": "Chafed under constant oversight and learned to bend rigid schedules whenever no one was looking."
@@ -42,26 +33,17 @@
         {
           "layer": "attribute",
           "target": "Presence",
-          "delta": 2,
-          "reason": "Sharp, demanding gaze"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Resolve",
-          "delta": 1,
-          "reason": "Unbending standards"
-        },
-        {
-          "layer": "attribute",
-          "target": "Empathy",
-          "delta": -1,
-          "reason": "Little patience for mistakes"
+          "target": "Dexterity",
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Intimidation",
-          "delta": 1,
-          "reason": "Calls out every flaw bluntly"
+          "delta": 1
         }
       ],
       "character_hook": "Took out harsh demands on younger, weaker peers, humiliating them over tiny flaws until they feared making a sound."

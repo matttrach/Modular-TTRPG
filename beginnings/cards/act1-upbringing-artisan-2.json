@@ -8,9 +8,21 @@
       "name": "Imaginative Maker",
       "alignment": "Chaos",
       "modifiers": [
-        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Clever problem-solving" },
-        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Nimble hands" },
-        { "layer": "skill", "target": "Tinkering", "delta": 1, "reason": "Improvised repairs" }
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        }
       ],
       "character_hook": "Disliked rigid instructions and loved bending scrap parts into clever, unexpected fixes."
     },
@@ -18,9 +30,21 @@
       "name": "Generous Mender",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Patient late hours" },
-        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Cares for neighbors' needs" },
-        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Spots subtle wear and cracks" }
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        }
       ],
       "character_hook": "Spent quiet evenings repairing worn tools and keepsakes for neighbors without asking for pay."
     }

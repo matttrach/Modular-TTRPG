@@ -8,10 +8,26 @@
       "name": "Hold the Narrow Pass",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Firm defensive stance" },
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Refuses to scatter" },
-        { "layer": "skill", "target": "Melee", "delta": 1, "reason": "Keeps raiders at reach" },
-        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Watches both flanks" }
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        }
       ],
       "character_hook": "Set your back to a narrow gap and held the line steady until the ambushers decided you were too much trouble."
     },
@@ -19,10 +35,26 @@
       "name": "Signal a Safe Retreat",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Calms terrified travelers" },
-        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Points out a quiet detour" },
-        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Moves the group together" },
-        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Spots shadows shifting ahead" }
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        }
       ],
       "character_hook": "Caught the ambush a heartbeat early and quietly led every traveler around the trap before a blow fell."
     }

@@ -8,10 +8,31 @@
       "name": "Disciplined Guard",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "attribute", "target": "Strength", "delta": 2, "reason": "Daily drill" },
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Steady routine" },
-        { "layer": "attribute", "target": "Charisma", "delta": -1, "reason": "Stern brevity" },
-        { "layer": "skill", "target": "Melee", "delta": 1, "reason": "Reliable footwork" }
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        }
       ],
       "character_hook": "Trains tirelessly with plain gear, trusting routine and duty to outlast hard seasons."
     },
@@ -19,10 +40,31 @@
       "name": "Steady Companion",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "attribute", "target": "Endurance", "delta": 2, "reason": "Strong stamina" },
-        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Watches over allies" },
-        { "layer": "attribute", "target": "Intellect", "delta": -1, "reason": "Practical outlook" },
-        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Shares the heavy load" }
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        }
       ],
       "character_hook": "Carries more than a fair share of the pack so weary travelers can keep moving."
     }

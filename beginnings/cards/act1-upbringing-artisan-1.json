@@ -10,27 +10,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Intellect",
-          "delta": 2,
-          "reason": "Learned craft theory"
+          "target": "Wits",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Dexterity",
-          "delta": 1,
-          "reason": "Careful precision"
-        },
-        {
-          "layer": "attribute",
-          "target": "Charisma",
-          "delta": -1,
-          "reason": "Long quiet hours"
+          "target": "Presence",
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Tinkering",
-          "delta": 1,
-          "reason": "Trained with fine tools"
+          "delta": 1
         }
       ],
       "character_hook": "Held to exacting standards in a demanding workshop where mistakes were never lightly forgiven."
@@ -42,26 +33,17 @@
         {
           "layer": "attribute",
           "target": "Wits",
-          "delta": 2,
-          "reason": "Watches competitors closely"
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Presence",
-          "delta": 1,
-          "reason": "Sharp, guarded pride"
-        },
-        {
-          "layer": "attribute",
-          "target": "Empathy",
-          "delta": -1,
-          "reason": "Treats peers as rivals"
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Deduction",
-          "delta": 1,
-          "reason": "Spots flaws in others' work"
+          "target": "Tinkering",
+          "delta": 1
         }
       ],
       "character_hook": "Ruined a struggling rival's finished work on purpose so their household lost the payment it depended on."

@@ -8,9 +8,21 @@
       "name": "Inquisitive Student",
       "alignment": "Chaos",
       "modifiers": [
-        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Hands-on experimenting" },
-        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Curious questioning" },
-        { "layer": "skill", "target": "Tinkering", "delta": 1, "reason": "Tests ideas directly" }
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
       ],
       "character_hook": "Constantly interrupted careful explanations to ask why, eager to test every idea firsthand."
     },
@@ -18,9 +30,21 @@
       "name": "Compassionate Heir",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Valued kindness over pride" },
-        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Gentle, steady manner" },
-        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Notices quiet worries" }
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
       ],
       "character_hook": "Remembered an elder's quiet kindness most of all and tries to pass that same patience on to others."
     }

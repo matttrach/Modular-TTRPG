@@ -10,21 +10,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Dexterity",
-          "delta": 1,
-          "reason": "Sure-footed exploring"
+          "target": "Wits",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Wits",
-          "delta": 1,
-          "reason": "Solves surprises alone"
+          "target": "Presence",
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Aim",
-          "delta": 1,
-          "reason": "Steady self-taught eye"
+          "target": "Streetwise",
+          "delta": 1
         }
       ],
       "character_hook": "Given broad freedom and few rules, learning to trust personal instincts from an early age."
@@ -36,26 +33,27 @@
         {
           "layer": "attribute",
           "target": "Wits",
-          "delta": 2,
-          "reason": "Plans ahead for self-reliance"
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Presence",
-          "delta": 1,
-          "reason": "Unbothered by disapproval"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Charisma",
-          "delta": -1,
-          "reason": "Keeps others at arm's length"
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": -1
         },
         {
           "layer": "skill",
           "target": "Streetwise",
-          "delta": 1,
-          "reason": "Reads who can be trusted"
+          "delta": 1
         }
       ],
       "character_hook": "Used anyone softer as a stepping stone, abandoning companions in real trouble the moment helping them stopped paying off."

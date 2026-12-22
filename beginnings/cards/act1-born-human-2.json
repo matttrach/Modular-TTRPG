@@ -10,21 +10,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Dexterity",
-          "delta": 1,
-          "reason": "Light on their feet"
+          "target": "Charisma",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Wits",
-          "delta": 1,
-          "reason": "Reads unfamiliar crowds"
+          "target": "Presence",
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Streetwise",
-          "delta": 1,
-          "reason": "Knows how to get by"
+          "target": "Deception",
+          "delta": 1
         }
       ],
       "character_hook": "Moved between unfamiliar crowds early on, learning which alleys and faces to avoid."
@@ -36,26 +33,27 @@
         {
           "layer": "attribute",
           "target": "Charisma",
-          "delta": 2,
-          "reason": "Easy charm"
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Presence",
-          "delta": 1,
-          "reason": "Confident bearing"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Empathy",
-          "delta": -1,
-          "reason": "Self-interest first"
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": -1
         },
         {
           "layer": "skill",
           "target": "Deception",
-          "delta": 1,
-          "reason": "Smooth half-truths"
+          "delta": 1
         }
       ],
       "character_hook": "Sold false assurances to desperate people, taking their hard-earned savings and walking away when their plans collapsed."

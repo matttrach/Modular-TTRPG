@@ -3,16 +3,16 @@ package beginnings
 // Global baseline and cap constants from "Beginnings Ruleset & Fixed Act Budgets".
 const (
 	BaseStatusPool = 10
-	MinStatusPool  = 7
-	MaxStatusPool  = 13
+	MinStatusPool  = 0
+	MaxStatusPool  = 15
 
 	BaseAttribute = 10
-	MinAttribute  = 6
+	MinAttribute  = 4
 	MaxAttribute  = 18
 
 	BaseSkillRank = 0
 	MinSkillRank  = 0
-	MaxSkillRank  = 3
+	MaxSkillRank  = 8
 
 	MaxSingleStatDelta = 2 // Max ±2 per stat/pool/skill on any single card path.
 

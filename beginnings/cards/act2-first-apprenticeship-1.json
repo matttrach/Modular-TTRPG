@@ -8,12 +8,26 @@
       "name": "Master the Fundamentals",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Sharp, ordered habits" },
-        { "layer": "status_pool", "target": "Emotion", "delta": -1, "reason": "Rarely paused for play" },
-        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Absorbs classic methods" },
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Patient repetition" },
-        { "layer": "skill", "target": "Arcana", "delta": 1, "reason": "Learns foundational craft theory" },
-        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Works accurately under supervision" }
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
       ],
       "character_hook": "Earned a mentor's quiet pride by memorizing every basic rule and practicing until the work felt effortless."
     },
@@ -21,12 +35,26 @@
       "name": "Care for an Aging Teacher",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Deep gratitude and warmth" },
-        { "layer": "status_pool", "target": "Mind", "delta": -1, "reason": "Gave up personal study time" },
-        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Attentive to a mentor's decline" },
-        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Handles both chores and lessons" },
-        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Reads unspoken needs" },
-        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Keeps the workspace safe" }
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
       ],
       "character_hook": "Stayed loyal through an aging mentor's hardest season, keeping their workshop running with gentle care."
     }

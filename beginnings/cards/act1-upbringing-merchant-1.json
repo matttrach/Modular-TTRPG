@@ -10,21 +10,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Charisma",
-          "delta": 1,
-          "reason": "Easy banter"
+          "target": "Presence",
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Wits",
-          "delta": 1,
-          "reason": "Quick mental math"
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Persuasion",
-          "delta": 1,
-          "reason": "Negotiates shifting terms"
+          "target": "Intimidation",
+          "delta": 1
         }
       ],
       "character_hook": "Learned to read crowds, improvise deals, and adapt quickly when plans shifted overnight."
@@ -36,26 +33,17 @@
         {
           "layer": "attribute",
           "target": "Presence",
-          "delta": 2,
-          "reason": "Unflinching stare"
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Resolve",
-          "delta": 1,
-          "reason": "Ignores excuses"
-        },
-        {
-          "layer": "attribute",
-          "target": "Empathy",
-          "delta": -1,
-          "reason": "Detached from hardship"
+          "target": "Wits",
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Intimidation",
-          "delta": 1,
-          "reason": "Presses unpaid obligations"
+          "delta": 1
         }
       ],
       "character_hook": "Trapped struggling households in harsh terms and seized the last tools they needed to earn a living."

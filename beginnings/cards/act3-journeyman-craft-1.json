@@ -8,10 +8,31 @@
       "name": "Set a Strict Quality Mark",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Deep mastery of craft rules" },
-        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Exacting standards" },
-        { "layer": "skill", "target": "Tinkering", "delta": 2, "reason": "Fine, dependable workmanship" },
-        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Spots hairline flaws instantly" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
       ],
       "character_hook": "Stamped every finished piece with pride, earning a reputation for work that outlasted its makers."
     },
@@ -19,10 +40,31 @@
       "name": "Sabotage a Peer's Masterwork",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Cold focus on tearing others down" },
-        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Times the sabotage cleanly" },
-        { "layer": "skill", "target": "Deception", "delta": 2, "reason": "Blames sloppy material" },
-        { "layer": "skill", "target": "Tinkering", "delta": 1, "reason": "Knows the exact weak joint" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
       ],
       "character_hook": "Secretly weakened a rival journeyman's showcase work so they lost their license and livelihood."
     }

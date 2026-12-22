@@ -8,10 +8,21 @@
       "name": "Obedient Learner",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "attribute", "target": "Resolve", "delta": 2, "reason": "Trained to endure pressure" },
-        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Studied every lesson carefully" },
-        { "layer": "attribute", "target": "Charisma", "delta": -1, "reason": "Reserved, formal speech" },
-        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Sustained quiet concentration" }
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        }
       ],
       "character_hook": "Grew up meeting high household standards through steady discipline and rarely spoke out of turn."
     },
@@ -19,9 +30,21 @@
       "name": "Protector of Younger Kin",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Shielded others from harshness" },
-        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Calm, reassuring poise" },
-        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Guided peers gently through rules" }
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        }
       ],
       "character_hook": "Took on responsibility for others early, smoothing over strict demands so younger ones felt safe."
     }

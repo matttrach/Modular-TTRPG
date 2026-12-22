@@ -8,10 +8,31 @@
       "name": "Seal a Fair, Binding Truce",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Sharp command of every term" },
-        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Balances complex terms cleanly" },
-        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Spots loopholes early" },
-        { "layer": "skill", "target": "Composure", "delta": 2, "reason": "Calm across a tense table" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        }
       ],
       "character_hook": "Brokered your first major truce with clear terms both sides respected long after the ink dried."
     },
@@ -19,11 +40,41 @@
       "name": "Rig the Terms to Ruin Them",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Predatory cleverness" },
-        { "layer": "attribute", "target": "Wits", "delta": 2, "reason": "Hides ruinous traps in fine print" },
-        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Delights in a crushing default" },
-        { "layer": "skill", "target": "Deception", "delta": 2, "reason": "Masks cruel clauses as favors" },
-        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Talks a trusting party into signing" }
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        }
       ],
       "character_hook": "Smiled across the table while slipping ruinous penalties into the agreement, stripping a trusting partner of everything."
     }

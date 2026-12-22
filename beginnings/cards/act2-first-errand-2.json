@@ -8,10 +8,26 @@
       "name": "Take a Wild Shortcut",
       "alignment": "Chaos",
       "modifiers": [
-        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Quick hops over fences and roofs" },
-        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Confident arrival with a grin" },
-        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Clears crowded lanes cleanly" },
-        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Tosses a message straight to hand" }
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
       ],
       "character_hook": "Cut the delivery time in half by dashing over back alleys and low walls, arriving breathless and beaming."
     },
@@ -19,10 +35,26 @@
       "name": "Pocket the Payment and Walk",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Judges who can't chase you" },
-        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Stalls angry questions smoothly" },
-        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Disappears into busy crowds" },
-        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Spots anyone following early" }
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
       ],
       "character_hook": "Took an urgent packet and advance pay from a desperate household, then dumped the errand and kept every coin."
     }

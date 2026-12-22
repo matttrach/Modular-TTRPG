@@ -8,10 +8,31 @@
       "name": "Swear to the Code",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Tempered through formal drills" },
-        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Heavy armor and shield work" },
-        { "layer": "skill", "target": "Melee", "delta": 2, "reason": "Crisp, disciplined forms" },
-        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Calm under challenge" }
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
       ],
       "character_hook": "Knelt to take a lifelong martial oath and stood up determined never to bend duty for convenience."
     },
@@ -19,11 +40,31 @@
       "name": "Shield Those Who Cannot Fight",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Steadfast protector's stamina" },
-        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Stands watch without complaint" },
-        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Moves fast to intercept danger" },
-        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Absorbs blows meant for others" },
-        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Steadies frightened bystanders" }
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
       ],
       "character_hook": "Defined your oath not by banners or rank, but by putting yourself between danger and the helpless."
     }

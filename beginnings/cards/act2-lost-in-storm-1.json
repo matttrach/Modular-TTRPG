@@ -8,12 +8,26 @@
       "name": "Navigate by Careful Signs",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Sharp focus through howling wind" },
-        { "layer": "status_pool", "target": "Emotion", "delta": -1, "reason": "Numbed silence during the wait" },
-        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Tracks slope and wind angle" },
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Refuses to wander blindly" },
-        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Pieces landmarks together" },
-        { "layer": "skill", "target": "Arcana", "delta": 1, "reason": "Reads subtle sky-shifts" }
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
       ],
       "character_hook": "Mapped every turn by slope and wind while others panicked, guiding a steady return once the gusts eased."
     },
@@ -21,12 +35,26 @@
       "name": "Share Warmth and Wait It Out",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Quiet comfort sticking together" },
-        { "layer": "status_pool", "target": "Mind", "delta": -1, "reason": "Drifting exhaustion overnight" },
-        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Lends spare cloak without asking" },
-        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Tells stories to keep spirits up" },
-        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Notices when someone fades" },
-        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Keeps everyone awake and talking" }
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
       ],
       "character_hook": "Huddled under one tattered cloak through a freezing night, keeping a shivering companion awake until morning."
     }

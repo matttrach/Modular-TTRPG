@@ -1,6 +1,6 @@
 // Command checkhooks validates Beginnings HookCard JSON files:
 //   - -card <file.json>: validate a single Hook card file
-//   - -dir <dir>:        validate every .json card in a directory and print a deck balance report
+//   - -dir <dir>:        strictly validate every .json card in a directory and print a deck balance report
 //   - -file <file.json>: legacy flag supporting a JSON card array or single card object
 package main
 
@@ -14,7 +14,7 @@ import (
 
 func main() {
 	cardPath := flag.String("card", "", "path to a single HookCard JSON file")
-	dirPath := flag.String("dir", "", "path to directory of HookCard JSON files for deck-wide analysis")
+	dirPath := flag.String("dir", "", "path to directory of HookCard JSON files for strict deck-wide validation")
 	filePath := flag.String("file", "", "path to JSON file containing a HookCard array or single card")
 	flag.Parse()
 
@@ -41,10 +41,10 @@ func main() {
 		}
 		issues := beginnings.CheckCard(card)
 		if len(issues) == 0 {
-			fmt.Printf("OK: %q (%s) validated with 0 issues.\n", card.Title, card.Act)
+			fmt.Printf("OK: %q (%s) validated with 0 errors.\n", card.Title, card.Act)
 			return
 		}
-		fmt.Printf("FOUND %d issue(s) in %q (%s):\n", len(issues), card.Title, card.Act)
+		fmt.Printf("FAILED: %d error(s) in %q (%s):\n", len(issues), card.Title, card.Act)
 		for _, issue := range issues {
 			fmt.Printf("  - %s\n", issue)
 		}

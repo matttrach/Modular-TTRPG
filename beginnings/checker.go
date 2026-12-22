@@ -275,8 +275,8 @@ type SelectedPick struct {
 }
 
 // CheckBuild applies up to 9 picked paths to a blank Character and checks both
-// per-card Act budgets and end-of-Beginnings global caps (Status Max 7–13,
-// Attributes 6–18, Skill Ranks 0–3).
+// per-card Act budgets and end-of-Beginnings global caps (Status Max 0–15,
+// Attributes 4–18, Skill Ranks 0–8).
 func CheckBuild(picks []SelectedPick) (*Character, []Issue) {
 	c := NewBlankCharacter()
 	var issues []Issue

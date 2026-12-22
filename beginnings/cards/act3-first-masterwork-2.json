@@ -8,10 +8,31 @@
       "name": "Break Every Rule to Make It Sing",
       "alignment": "Chaos",
       "modifiers": [
-        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Pure creative exhilaration" },
-        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Inspired, fluid hands" },
-        { "layer": "skill", "target": "Tinkering", "delta": 1, "reason": "Unexpected materials combined" },
-        { "layer": "skill", "target": "Arcana", "delta": 2, "reason": "Bold blend of old and new lore" }
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        }
       ],
       "character_hook": "Tore up the safe blueprint and poured wild originality into a piece nobody else could have imagined."
     },
@@ -19,11 +40,31 @@
       "name": "Gift It Where It's Needed Most",
       "alignment": "Good",
       "modifiers": [
-        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Purposeful toil well spent" },
-        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Built to endure real hardship" },
-        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Tireless finishing touches" },
-        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Pushes past sore hands" },
-        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Rallies others to share what they make" }
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        }
       ],
       "character_hook": "Turned down a steep buyout so your finest work could go free to a struggling community that depended on it."
     }

@@ -8,10 +8,26 @@
       "name": "Ask Permission First",
       "alignment": "Law",
       "modifiers": [
-        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Respects boundaries strictly" },
-        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Honest, earnest request" },
-        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Earns trust to borrow tools" },
-        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Leaves every bench spotless" }
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
       ],
       "character_hook": "Offered extra cleanup chores in exchange for supervised evening access and never misplaced a single tool."
     },
@@ -19,10 +35,26 @@
       "name": "Strip the Tools and Frame the Junior",
       "alignment": "Evil",
       "modifiers": [
-        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Quiet, practiced theft" },
-        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Leaves false clues behind" },
-        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Points blame at the newest hand" },
-        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Spots the priciest gear fast" }
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
       ],
       "character_hook": "Stole valuable tools after closing and pinned the loss on a younger helper, costing them their place and pay."
     }

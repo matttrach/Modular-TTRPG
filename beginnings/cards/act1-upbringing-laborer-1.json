@@ -11,26 +11,17 @@
         {
           "layer": "attribute",
           "target": "Endurance",
-          "delta": 2,
-          "reason": "Long daily labor"
+          "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Resolve",
-          "delta": 1,
-          "reason": "Unwavering routine"
-        },
-        {
-          "layer": "attribute",
-          "target": "Intellect",
-          "delta": -1,
-          "reason": "Little time for study"
+          "delta": 1
         },
         {
           "layer": "skill",
           "target": "Exertion",
-          "delta": 1,
-          "reason": "Paces heavy work"
+          "delta": 1
         }
       ],
       "character_hook": "Grew up keeping long daily routines and honoring hard-earned promises to family or neighbors."
@@ -41,21 +32,18 @@
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Strength",
-          "delta": 1,
-          "reason": "Practical muscle"
+          "target": "Endurance",
+          "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Empathy",
-          "delta": 1,
-          "reason": "Shared community load"
+          "target": "Resolve",
+          "delta": 1
         },
         {
           "layer": "skill",
-          "target": "Athletics",
-          "delta": 1,
-          "reason": "Lifting, hauling, and climbing"
+          "target": "Exertion",
+          "delta": 1
         }
       ],
       "character_hook": "Pitched in on tough chores for households that needed an extra pair of hands."
