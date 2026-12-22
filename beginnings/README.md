@@ -165,3 +165,10 @@ Run all tests:
 ```bash
 go test -v ./...
 ```
+
+## Optional GM Table Guidance (Not Core Rules)
+
+These are **campaign-tone options**, not codified rules or validator/simulator constraints:
+
+- **No Evil Characters (Optional):** For heroic tables, many GMs choose to disallow finishing *Beginnings* with an `Evil` alignment—and as `simhooks` shows, doing so also naturally tempers pure `Strength`-focused min-maxing (which leans `Evil`). It is intentionally left out of the core rules so anti-hero or darker tables remain supported.
+- **No Neutral / Tied Alignments (Optional):** Many GMs prefer characters to finish with a clear alignment rather than a tie (Neutral) so they enter play with strong convictions, while grittier campaigns may welcome Neutral characters to lean into morally gray stories.
