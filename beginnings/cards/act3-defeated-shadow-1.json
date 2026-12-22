@@ -1,0 +1,32 @@
+{
+  "id": "act3-defeated-shadow-1",
+  "title": "Conquered What Haunted You",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Face Old Doubts With Resolve",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Quiet steadiness reclaiming peace" },
+        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Refuses to flee hard memories" },
+        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Steady voice facing the past" },
+        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Leaves old distractions behind" },
+        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Separates truth from fear" }
+      ],
+      "character_hook": "Looked squarely at the mistake that haunted you for years, owned your part in it, and stepped forward clear-headed."
+    },
+    {
+      "name": "Silence the Truth-Teller",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Sharp, ruthless denial" },
+        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Cold glare shutting out counsel" },
+        { "layer": "skill", "target": "Intimidation", "delta": 1, "reason": "Drives a loyal voice away" },
+        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Rewrites the past to suit yourself" },
+        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Turns others against a former friend" }
+      ],
+      "character_hook": "Instead of facing a hard truth, you drove away the trusting friend—or parent—who spoke it, leaving them shunned and alone."
+    }
+  ]
+}

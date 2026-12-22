@@ -1,0 +1,32 @@
+{
+  "id": "act3-defeated-overseer-2",
+  "title": "Defeated a Local Overseer",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Expose a Corrupt Steward by Proof",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Rigorous, disciplined nerve" },
+        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Builds an airtight case" },
+        { "layer": "skill", "target": "Deduction", "delta": 2, "reason": "Follows every hidden ledger" },
+        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Catches forged tallies" }
+      ],
+      "character_hook": "Uncovered undeniable proof of skimming and formally had a corrupt local steward removed from the post."
+    },
+    {
+      "name": "Cast Out a Fair Caretaker",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 2, "reason": "Cold, calculating ambition" },
+        { "layer": "status_pool", "target": "Emotion", "delta": -1, "reason": "Empty post won by betrayal" },
+        { "layer": "attribute", "target": "Presence", "delta": 2, "reason": "Takes command ruthlessly" },
+        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Turns on those who sheltered you" },
+        { "layer": "skill", "target": "Intimidation", "delta": 2, "reason": "Silences loyal supporters" },
+        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Poisons trust with false tales" }
+      ],
+      "character_hook": "Ousted a fair, kindly local caretaker—or parent-like guardian—who stood in your way, just to claim their small seat of authority."
+    }
+  ]
+}

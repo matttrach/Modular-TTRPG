@@ -1,0 +1,33 @@
+{
+  "id": "act3-defeated-monster-2",
+  "title": "Defeated a Creature",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Outwit It With a Wild Trap",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Fast, daring scramble" },
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Springs a risky snare cleanly" },
+        { "layer": "skill", "target": "Tinkering", "delta": 1, "reason": "Builds an improvised trap" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Vaults clear at the last second" },
+        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Hits the release mark dead-on" }
+      ],
+      "character_hook": "Skipped brute force and sent a hulking foe tumbling into a clever, hastily rigged snare."
+    },
+    {
+      "name": "Overthrow a Gentle Guardian",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 2, "reason": "Relentless, pitiless drive" },
+        { "layer": "status_pool", "target": "Mind", "delta": -1, "reason": "Restless echo of its cry" },
+        { "layer": "attribute", "target": "Strength", "delta": 2, "reason": "Merciless overwhelming force" },
+        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Ignores the young it shielded" },
+        { "layer": "skill", "target": "Intimidation", "delta": 2, "reason": "Forces it into retreat" },
+        { "layer": "skill", "target": "Melee", "delta": 1, "reason": "Strikes even after it yields" }
+      ],
+      "character_hook": "Drove out a gentle creature defending its young just to claim the quiet den and prize it protected."
+    }
+  ]
+}

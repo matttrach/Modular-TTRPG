@@ -1,0 +1,32 @@
+{
+  "id": "act3-defeated-blockade-1",
+  "title": "Broke a Standoff or Defense",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Hold the Gate Until They Yield",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Unbreakable patience under strain" },
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Outlasts a grueling watch" },
+        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Stands firm through cold nights" },
+        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Keeps defenses tight tirelessly" },
+        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Never gives in to taunts" }
+      ],
+      "character_hook": "Outlasted a tense standoff with stubborn discipline until the opposing side lowered its arms and retreated."
+    },
+    {
+      "name": "Open a Safe Passage for Everyone",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Joy guiding trapped folk out" },
+        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Reassures frightened crowds" },
+        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Coordinates a safe crossing" },
+        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Convinces both sides to pause" },
+        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Guides around hidden hazards" }
+      ],
+      "character_hook": "Ended a bitter blockade by finding common ground and leading stranded families safely through."
+    }
+  ]
+}

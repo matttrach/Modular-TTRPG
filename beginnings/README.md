@@ -69,7 +69,7 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed wit
 
 **Deck-Size Norm:** Each Act targets **36 cards** (3 categories × 12 cards each, 6 themes × 2 opposite-orthogonal cards per theme).
 
-`beginnings/cards/` holds **96 validated Hook cards** (**36 Act I + 36 Act II + 24 Act III**), balanced **48 Law / 48 Chaos / 48 Good / 48 Evil**, with **0 rule issues** and full coverage across **all 3 Status Pools**, **all 9 Attributes**, and **all 18 Skills**:
+`beginnings/cards/` holds the **complete 108-card validated *Beginnings* deck** (**36 Act I + 36 Act II + 36 Act III**, 216 paths), balanced **54 Law / 54 Chaos / 54 Good / 54 Evil**, with **0 rule issues** and full symmetric coverage across **all 3 Status Pools**, **all 9 Attributes**, and **all 18 Skills**:
 
 ### Act I — Child (36 cards, 3 categories)
 1. **Nature (`act1-born-*`, 12 cards):** Dwarf, Elf, Gnome, Halfling, Human, Orc
@@ -99,7 +99,7 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed wit
    - `act2-prove-yourself-{1,2}.json` — `1: C+G | 2: L+E`
    - `act2-unlicensed-trade-{1,2}.json` — `1: C+E | 2: L+G`
 
-### Act III — Young Adult (24 cards, 2 of 3 categories)
+### Act III — Young Adult (36 cards, 3 categories)
 1. **Established Professions (12 cards):**
    - `act3-first-office-{1,2}.json` — `1: C+E | 2: L+G`
    - `act3-guild-member-{1,2}.json` — `1: L+G | 2: C+E`
@@ -114,6 +114,13 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed wit
    - `act3-first-masterwork-{1,2}.json` — `1: L+E | 2: C+G`
    - `act3-first-rescue-{1,2}.json` — `1: L+G | 2: C+E`
    - `act3-first-victory-{1,2}.json` — `1: L+G | 2: C+E`
+3. **Things Defeated (12 cards):**
+   - `act3-defeated-blockade-{1,2}.json` — `1: L+G | 2: C+E`
+   - `act3-defeated-curse-{1,2}.json` — `1: L+E | 2: C+G`
+   - `act3-defeated-monster-{1,2}.json` — `1: L+G | 2: C+E`
+   - `act3-defeated-rival-{1,2}.json` — `1: C+E | 2: L+G`
+   - `act3-defeated-overseer-{1,2}.json` — `1: C+G | 2: L+E`
+   - `act3-defeated-shadow-{1,2}.json` — `1: L+E | 2: C+G`
 
 ## Balance Checker & Deck Analyzer (Go)
 

@@ -1,0 +1,31 @@
+{
+  "id": "act3-defeated-shadow-2",
+  "title": "Conquered What Haunted You",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Leave the Past Behind Overnight",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Exhilarating lightness starting fresh" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Turns a page without looking back" },
+        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Sets out fast on open roads" },
+        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Eyes locked strictly ahead" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Leaves heavy burdens dropped" }
+      ],
+      "character_hook": "Stopped wrestling with yesterday, packed only what fit in one hand, and walked out toward a completely new chapter."
+    },
+    {
+      "name": "Forgive Yourself and Help Others Heal",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Gentle peace earned through grace" },
+        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Turns sorrow into quiet wisdom" },
+        { "layer": "skill", "target": "Insight", "delta": 2, "reason": "Comforts others carrying old grief" },
+        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Draws hurting friends back together" }
+      ],
+      "character_hook": "Made peace with old grief and used what it taught you to steady others struggling with shadows of their own."
+    }
+  ]
+}

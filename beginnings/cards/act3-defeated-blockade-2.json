@@ -1,0 +1,31 @@
+{
+  "id": "act3-defeated-blockade-2",
+  "title": "Broke a Standoff or Defense",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Slip Past and Unlock From Within",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Daring, quiet agility" },
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Threads tight shadow paths" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Scales past watchful guards" },
+        { "layer": "skill", "target": "Tinkering", "delta": 1, "reason": "Lifts a barred latch silently" },
+        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Clears the wall in one leap" }
+      ],
+      "character_hook": "Bypassed a stubborn blockade entirely by sneaking over the wall and swinging the gate open from the inside."
+    },
+    {
+      "name": "Shatter a Peaceful Sanctuary's Gate",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Brutal satisfaction breaking calm" },
+        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Battering down weak doors" },
+        { "layer": "skill", "target": "Melee", "delta": 2, "reason": "Overwhelms unarmed defenders" },
+        { "layer": "skill", "target": "Intimidation", "delta": 1, "reason": "Scatters sheltering families" }
+      ],
+      "character_hook": "Broke down the defenses of a peaceful refuge that posed no threat, scattering its protectors just to take what lay inside."
+    }
+  ]
+}

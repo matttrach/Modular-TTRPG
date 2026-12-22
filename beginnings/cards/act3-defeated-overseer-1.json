@@ -1,0 +1,31 @@
+{
+  "id": "act3-defeated-overseer-1",
+  "title": "Defeated a Local Overseer",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Outwit a Petty Warden",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Thrill outsmarting a petty bully" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Exposes pompous blunders" },
+        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Turns bad rules against themselves" },
+        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Rallies whispers behind the scenes" },
+        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Wins laughter instead of fear" }
+      ],
+      "character_hook": "Exposed a pompous local warden through sharp wit and public mockery until they stepped down in embarrassment."
+    },
+    {
+      "name": "Stand Up to an Unfair Boss",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Strength drawn from collective hope" },
+        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Inspires courage in the quiet" },
+        { "layer": "skill", "target": "Leadership", "delta": 2, "reason": "Unites neighbors peacefully" },
+        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Holds steady against threats" }
+      ],
+      "character_hook": "Stood up to a harsh local overseer on behalf of mistreated workers and drove them out of the post peacefully."
+    }
+  ]
+}
