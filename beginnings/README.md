@@ -132,7 +132,9 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed wit
 - `checker_test.go` / `analyze_test.go` — Unit tests for validation rules, alignment-pair rules, loaders, distribution metrics, and cap/floor reachability.
 - `sim.go` / `sim_test.go` — Monte Carlo simulator for 9-card *Beginnings* runs (`random` and `focus`/`min-max` strategies).
 - `cmd/checkhooks/` — CLI strict validator and deck analyzer.
+- `print.go` / `print_test.go` — Ink-saving US Letter (`3×3`) printable HTML card sheet generator matching `docs/character-sheet.png`.
 - `cmd/simhooks/` — CLI Monte Carlo simulation runner.
+- `cmd/printhooks/` — CLI printable HTML generator (writes `beginnings/print/cards.html`).
 
 ### CLI Usage
 
@@ -158,6 +160,12 @@ Run a focused optimization simulation (chasing a target Attribute, Skill, or Sta
 
 ```bash
 go run ./beginnings/cmd/simhooks -dir beginnings/cards -runs 10000 -seed 42 -strategy focus -target Strength
+```
+
+Generate the ink-saving printable HTML sheet for all 108 cards (`12` US Letter pages, `3×3`):
+
+```bash
+go run ./beginnings/cmd/printhooks -dir beginnings/cards -out beginnings/print/cards.html
 ```
 
 Run all tests:

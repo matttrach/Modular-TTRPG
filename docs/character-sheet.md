@@ -1,5 +1,7 @@
 # Character Sheet Specification
 
+Visual reference: [`docs/character-sheet.png`](character-sheet.png) (finalized single-page formula sheet with Crimson/Physical, Slate Blue/Mental, and Gold/Emotional color coding).
+
 The centralized Character Sheet is inspired by the D&D 3.5 layout structure (with formulas instead of gauges for Status Pools) and bridges all modules.
 
 ## 1. Status Pools (3)

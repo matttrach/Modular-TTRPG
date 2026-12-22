@@ -14,7 +14,7 @@ Each game/mode lives in its own top-level directory, like modules in a workspace
 | [`shadowbound/`](shadowbound/) | Stealth, heists, and chases | Concept & bridge notes only |
 | [`intrigue/`](intrigue/) | Social manipulation, negotiation, and mystery/investigation | Concept & bridge notes only |
 | [`cipher/`](cipher/) | Puzzles, riddles, codes, mechanical locks, and traps | Concept & bridge notes only |
-| [`docs/`](docs/) | System architecture, character sheet, story guidelines, and open questions | Distilled from design notebook |
+| [`docs/`](docs/) | System architecture, character sheet ([`character-sheet.png`](docs/character-sheet.png)), story guidelines, and open questions | Distilled from design notebook |
 
 ## Shared System Summary
 
@@ -53,6 +53,12 @@ Run a 10,000-run Monte Carlo simulation of random or focused 9-card builds:
 ```bash
 go run ./beginnings/cmd/simhooks -dir beginnings/cards -runs 10000 -seed 42
 go run ./beginnings/cmd/simhooks -dir beginnings/cards -runs 10000 -seed 42 -strategy focus -target Strength
+```
+
+Generate the ink-saving US Letter printable HTML card sheet (`beginnings/print/cards.html`, 12 pages):
+
+```bash
+go run ./beginnings/cmd/printhooks -dir beginnings/cards -out beginnings/print/cards.html
 ```
 
 See [`docs/story-guidelines.md`](docs/story-guidelines.md) for creative tone, under-16 content guardrails, and alignment-pairing rules, and [`docs/gaps-and-ambiguities.md`](docs/gaps-and-ambiguities.md) for resolved decisions and open design questions.
