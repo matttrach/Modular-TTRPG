@@ -1,0 +1,70 @@
+{
+  "id": "act1-born-orc-1",
+  "title": "Born an Orc",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Nomad",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 2,
+          "reason": "Rough, self-sufficient living"
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 2,
+          "reason": "Used to long travel"
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": -2,
+          "reason": "Solitary mistrust"
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1,
+          "reason": "Keen ranging eye"
+        }
+      ],
+      "character_hook": "Grew up moving apart from settled communities; slow to trust unfamiliar faces."
+    },
+    {
+      "name": "Enforcer",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 2,
+          "reason": "Physical training"
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 2,
+          "reason": "Stern, imposing bearing"
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": -2,
+          "reason": "Little patience for study"
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1,
+          "reason": "Commands through fear"
+        }
+      ],
+      "character_hook": "Learned to solve disputes with pressure and stern resolve; carries tension from a hard past."
+    }
+  ]
+}

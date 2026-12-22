@@ -8,7 +8,7 @@ Each game/mode lives in its own top-level directory, like modules in a workspace
 
 | Directory | Role | Status |
 | --- | --- | --- |
-| [`beginnings/`](beginnings/) | Solo or co-op backstory & character-creation game (`3 Acts × 3 Hooks`) + Go balance checker | Rules & budgets locked; 6 Act I race cards validated |
+| [`beginnings/`](beginnings/) | Solo or co-op backstory & character-creation game (`3 Acts × 3 Hooks`) + Go balance checker | Rules & budgets locked; 12 Act I race cards validated |
 | [`clash/`](clash/) | Tactical combat & multi-phase boss encounters | Concept & bridge notes only |
 | [`delve/`](delve/) | Dungeon crawling, ruins, and overland travel/survival | Concept & bridge notes only |
 | [`shadowbound/`](shadowbound/) | Stealth, heists, and chases | Concept & bridge notes only |
@@ -39,7 +39,7 @@ go test -v ./...
 Validate a single Hook card:
 
 ```bash
-go run ./beginnings/cmd/checkhooks -card beginnings/cards/act1-born-human.json
+go run ./beginnings/cmd/checkhooks -card beginnings/cards/act1-born-human-1.json
 ```
 
 Validate and analyze the entire `beginnings/cards/` directory:

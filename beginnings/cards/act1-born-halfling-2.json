@@ -1,0 +1,30 @@
+{
+  "id": "act1-born-halfling-2",
+  "title": "Born a Halfling",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Quiet Watch",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "attribute", "target": "Wits", "delta": 2, "reason": "Noticed small shifts" },
+        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Dependable nerves" },
+        { "layer": "attribute", "target": "Strength", "delta": -1, "reason": "Small frame" },
+        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Attentive sentry" }
+      ],
+      "character_hook": "Keeps careful track of small changes and unspoken rules so nothing catches home off guard."
+    },
+    {
+      "name": "Clever Hoarder",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "attribute", "target": "Dexterity", "delta": 2, "reason": "Quick pockets" },
+        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Counts every favor" },
+        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Self-protective" },
+        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Trades quiet rumors" }
+      ],
+      "character_hook": "Tucks away borrowed coins, favors, and rumors as insurance against uncertain days."
+    }
+  ]
+}

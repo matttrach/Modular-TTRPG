@@ -64,18 +64,24 @@ See [`docs/story-guidelines.md`](../docs/story-guidelines.md) for full details:
 
 ## Card Directory Convention (`beginnings/cards/`)
 
-Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed with the card's Act in lowercase `kebab-case` (`act<N>-<slug>.json`, e.g., `act1-born-human.json`).
+Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed with the card's Act in lowercase `kebab-case` (`act<N>-<slug>-<variant>.json` when multiple hooks share a title/race, e.g., `act1-born-human-1.json` / `act1-born-human-2.json`).
 
-The 4 old placeholder cards (and the obsolete `beginnings/data/sample_hooks_draft.json` bundle) have been retired. `beginnings/cards/` now holds **6 fresh Act I Race Hook cards**, all validated with **0 rule issues** and balanced across alignments (`Law=3`, `Chaos=3`, `Good=3`, `Evil=3`):
+`beginnings/cards/` holds **12 Act I Race Hook cards** (2 per race, 4 distinct archetypes per race), all validated with **0 rule issues**, balanced **6 Law / 6 Chaos / 6 Good / 6 Evil**, and covering **all 9 Attributes** and **all 18 Skills**:
 
 ```text
 beginnings/cards/
-├── act1-born-dwarf.json      # Law + Good
-├── act1-born-elf.json        # Law + Evil
-├── act1-born-gnome.json      # Chaos + Evil
-├── act1-born-halfling.json   # Chaos + Good
-├── act1-born-human.json      # Law + Good
-└── act1-born-orc.json        # Chaos + Evil
+├── act1-born-dwarf-1.json      # Law + Good
+├── act1-born-dwarf-2.json      # Chaos + Evil
+├── act1-born-elf-1.json        # Law + Evil
+├── act1-born-elf-2.json        # Chaos + Good
+├── act1-born-gnome-1.json      # Chaos + Evil
+├── act1-born-gnome-2.json      # Law + Good
+├── act1-born-halfling-1.json   # Chaos + Good
+├── act1-born-halfling-2.json   # Law + Evil
+├── act1-born-human-1.json      # Law + Good
+├── act1-born-human-2.json      # Chaos + Evil
+├── act1-born-orc-1.json        # Chaos + Evil
+└── act1-born-orc-2.json        # Law + Good
 ```
 
 ## Balance Checker & Deck Analyzer (Go)
@@ -93,7 +99,7 @@ beginnings/cards/
 Validate a single card file:
 
 ```bash
-go run ./beginnings/cmd/checkhooks -card beginnings/cards/act1-born-human.json
+go run ./beginnings/cmd/checkhooks -card beginnings/cards/act1-born-human-1.json
 ```
 
 Validate and analyze the entire `beginnings/cards/` directory:

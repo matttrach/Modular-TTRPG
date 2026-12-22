@@ -1,0 +1,29 @@
+{
+  "id": "act1-born-gnome-2",
+  "title": "Born a Gnome",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Careful Archivist",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "attribute", "target": "Intellect", "delta": 2, "reason": "Orderly memory" },
+        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Hours of quiet study" },
+        { "layer": "attribute", "target": "Strength", "delta": -1, "reason": "Indoors upbringing" },
+        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Unbroken concentration" }
+      ],
+      "character_hook": "Studies quietly for hours to keep fading records from slipping out of memory."
+    },
+    {
+      "name": "Gentle Mentor",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Thoughtful instruction" },
+        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Encouraging patience" },
+        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Calms nervous peers" }
+      ],
+      "character_hook": "Helps nervous apprentices find patience and steadiness when tasks go wrong."
+    }
+  ]
+}

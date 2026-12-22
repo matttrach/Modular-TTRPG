@@ -8,7 +8,7 @@ import (
 )
 
 func TestLoadCardFile_And_Errors(t *testing.T) {
-	card, err := LoadCardFile(filepath.Join("cards", "act1-born-human.json"))
+	card, err := LoadCardFile(filepath.Join("cards", "act1-born-human-1.json"))
 	if err != nil {
 		t.Fatalf("LoadCardFile failed: %v", err)
 	}
@@ -68,25 +68,31 @@ func TestAnalyzeDeck_ActIRaceCardsValidAndBalanced(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadCardsFromDir(cards) failed: %v", err)
 	}
-	if len(cards) != 6 {
-		t.Fatalf("expected 6 Act I race cards in beginnings/cards, got %d", len(cards))
+	if len(cards) != 12 {
+		t.Fatalf("expected 12 Act I race cards in beginnings/cards, got %d", len(cards))
 	}
 
 	report := AnalyzeDeck(cards)
-	if report.ActCounts[ActI] != 6 || report.ActCounts[ActII] != 0 || report.ActCounts[ActIII] != 0 {
+	if report.ActCounts[ActI] != 12 || report.ActCounts[ActII] != 0 || report.ActCounts[ActIII] != 0 {
 		t.Errorf("unexpected Act counts: %+v", report.ActCounts)
 	}
-	// Exact 3/3/3/3 balance across Law, Chaos, Good, Evil.
+	// Exact 6/6/6/6 balance across Law, Chaos, Good, Evil.
 	for _, align := range []Alignment{AlignLaw, AlignChaos, AlignGood, AlignEvil} {
-		if report.AlignmentCounts[align] != 3 {
-			t.Errorf("expected %s count 3, got %d", align, report.AlignmentCounts[align])
+		if report.AlignmentCounts[align] != 6 {
+			t.Errorf("expected %s count 6, got %d", align, report.AlignmentCounts[align])
 		}
 	}
 	if len(report.Issues) != 0 {
-		t.Fatalf("expected 0 validation issues across 6 Act I race cards, got %d: %v", len(report.Issues), report.Issues)
+		t.Fatalf("expected 0 validation issues across 12 Act I race cards, got %d: %v", len(report.Issues), report.Issues)
 	}
 
-	// All 9 Attributes should have coverage across the 6 race cards.
+	// All 9 Attributes and all 18 Skills should have coverage across the 12 race cards.
+	for _, skill := range ValidSkills {
+		if report.SkillReach[skill].Uncovered {
+			t.Errorf("expected Skill %s to be covered", skill)
+		}
+	}
+	// All 9 Attributes should have coverage across the 12 race cards.
 	for _, attr := range ValidAttributes {
 		if report.AttributeReach[attr].Uncovered {
 			t.Errorf("expected Attribute %s to be covered", attr)
@@ -94,7 +100,7 @@ func TestAnalyzeDeck_ActIRaceCardsValidAndBalanced(t *testing.T) {
 	}
 
 	out := report.FormatText()
-	if !strings.Contains(out, "Validation: OK (0 rule issues across 6 card(s))") {
+	if !strings.Contains(out, "Validation: OK (0 rule issues across 12 card(s))") {
 		t.Errorf("FormatText missing OK validation summary:\n%s", out)
 	}
 }

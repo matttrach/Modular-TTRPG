@@ -1,0 +1,70 @@
+{
+  "id": "act1-born-dwarf-1",
+  "title": "Born a Dwarf",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Artisan",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 2,
+          "reason": "Patient, sturdy stamina"
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1,
+          "reason": "Methodical focus"
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": -1,
+          "reason": "Deliberate pace"
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1,
+          "reason": "Weathers harsh working conditions"
+        }
+      ],
+      "character_hook": "Trained in a demanding craft or trade and feels responsible for upholding its standards."
+    },
+    {
+      "name": "Protector",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 2,
+          "reason": "Heavy lifting and labor"
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 2,
+          "reason": "Built to endure"
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": -2,
+          "reason": "Blunt, reserved manner"
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1,
+          "reason": "Tireless steady effort"
+        }
+      ],
+      "character_hook": "Took on a hard or lonely watch to keep others safe; carries quiet pride in that duty."
+    }
+  ]
+}

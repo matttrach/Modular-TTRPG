@@ -1,0 +1,30 @@
+{
+  "id": "act1-born-dwarf-2",
+  "title": "Born a Dwarf",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Stubborn Delver",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "attribute", "target": "Strength", "delta": 2, "reason": "Sturdy climber" },
+        { "layer": "attribute", "target": "Endurance", "delta": 1, "reason": "Tires slowly" },
+        { "layer": "attribute", "target": "Charisma", "delta": -1, "reason": "Blunt independence" },
+        { "layer": "skill", "target": "Athletics", "delta": 1, "reason": "Crosses rough ground" }
+      ],
+      "character_hook": "Prefers climbing unknown ground alone over waiting for permission or company."
+    },
+    {
+      "name": "Grudge-Holder",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "attribute", "target": "Endurance", "delta": 2, "reason": "Unforgiving grit" },
+        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Heavy silence" },
+        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Slow to forgive" },
+        { "layer": "skill", "target": "Melee", "delta": 1, "reason": "Hard close-in sparring" }
+      ],
+      "character_hook": "Remembers every slight long after others move on; lets hard silence do the talking."
+    }
+  ]
+}

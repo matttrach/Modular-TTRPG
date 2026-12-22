@@ -1,0 +1,58 @@
+{
+  "id": "act1-born-human-1",
+  "title": "Born a Human",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Duty-Bound",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1,
+          "reason": "Steadfast discipline"
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1,
+          "reason": "Dependable presence"
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1,
+          "reason": "Takes responsibility for others"
+        }
+      ],
+      "character_hook": "Feels bound by an expectation, oath, or role passed down from family or community (GM/player decide the details)."
+    },
+    {
+      "name": "Kind-Hearted",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1,
+          "reason": "Attentive to others"
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1,
+          "reason": "Quiet resilience"
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1,
+          "reason": "Calming, helpful voice"
+        }
+      ],
+      "character_hook": "Stepped in to help someone who had few other allies; carries a lasting sense of care or concern for them."
+    }
+  ]
+}

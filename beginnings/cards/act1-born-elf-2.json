@@ -1,0 +1,30 @@
+{
+  "id": "act1-born-elf-2",
+  "title": "Born an Elf",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Horizon-Seeker",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "attribute", "target": "Dexterity", "delta": 2, "reason": "Agile traveler" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Sharp awareness" },
+        { "layer": "attribute", "target": "Endurance", "delta": -1, "reason": "Restless energy" },
+        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Watches distant signs" }
+      ],
+      "character_hook": "Restless under familiar skies; watches distant horizons for what others miss."
+    },
+    {
+      "name": "Quiet Listener",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "attribute", "target": "Empathy", "delta": 2, "reason": "Patient compassion" },
+        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Calm under sorrow" },
+        { "layer": "attribute", "target": "Strength", "delta": -1, "reason": "Gentle frame" },
+        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Steady in hard moments" }
+      ],
+      "character_hook": "Stays calm amid quiet sorrow, offering steadiness to companions who have lost their way."
+    }
+  ]
+}
