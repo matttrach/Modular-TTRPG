@@ -1,0 +1,33 @@
+{
+  "id": "act3-first-rescue-2",
+  "title": "Leading a Difficult Rescue",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Improvise a Daring Extraction",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Bold, agile rescue run" },
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Sure footing on crumbling ledges" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Swings cleanly across a gap" },
+        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Throws a lifeline dead-on" },
+        { "layer": "skill", "target": "Tinkering", "delta": 1, "reason": "Rigs an instant pulley" }
+      ],
+      "character_hook": "Scrapped the slow rescue plan and pulled everyone out with a wild rope-and-counterweight gamble."
+    },
+    {
+      "name": "Save the Valuables, Leave the Trapped",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 2, "reason": "Cold detachment clutching the prize" },
+        { "layer": "status_pool", "target": "Mind", "delta": -1, "reason": "Haunted by abandoned voices" },
+        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Brushes off stunned accusations" },
+        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Hauls heavy loot fast" },
+        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Claims nobody else survived" },
+        { "layer": "skill", "target": "Intimidation", "delta": 1, "reason": "Silences witnesses" }
+      ],
+      "character_hook": "Walked out carrying precious cargo instead of helping a trapped companion, then lied that they were already lost."
+    }
+  ]
+}

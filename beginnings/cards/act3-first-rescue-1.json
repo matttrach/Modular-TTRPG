@@ -1,0 +1,31 @@
+{
+  "id": "act3-first-rescue-1",
+  "title": "Leading a Difficult Rescue",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Coordinate Every Step",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Stamina leading a long haul" },
+        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Steady voice in crisis" },
+        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Assigns clear roles fast" },
+        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Tracks everyone accounted for" },
+        { "layer": "skill", "target": "Exertion", "delta": 1, "reason": "Paces the carry out" }
+      ],
+      "character_hook": "Held a shaky rescue line together with clear orders and brought every single person home safely."
+    },
+    {
+      "name": "Carry the Last One Out Yourself",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Hard-won protector's grit" },
+        { "layer": "attribute", "target": "Strength", "delta": 1, "reason": "Lifts heavy weight past fatigue" },
+        { "layer": "skill", "target": "Athletics", "delta": 2, "reason": "Climbs clear carrying another" },
+        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Endures scrapes and chill" }
+      ],
+      "character_hook": "Went back in alone after everyone else stopped, dragging the last stranded soul out to safety."
+    }
+  ]
+}

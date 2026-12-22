@@ -1,0 +1,32 @@
+{
+  "id": "act3-first-acclaim-1",
+  "title": "Earning Your First Renown",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Slip Out of the Spotlight",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Light-footed freedom" },
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Vanishes before speeches begin" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 1, "reason": "Ducks out the back window" },
+        { "layer": "skill", "target": "Perception", "delta": 1, "reason": "Notices attention turning stale" },
+        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Leaves one playful calling mark" }
+      ],
+      "character_hook": "Your name began echoing through taverns—and you quietly slipped away before anyone could tie you down."
+    },
+    {
+      "name": "Share the Praise With Your Crew",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Warm belonging" },
+        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Generous, magnetic grace" },
+        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Lifts quiet teammates forward" },
+        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Turns acclaim into shared morale" },
+        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Knows whose effort mattered most" }
+      ],
+      "character_hook": "Refused to stand in the light alone, pulling every overlooked helper forward so the whole group earned renown."
+    }
+  ]
+}

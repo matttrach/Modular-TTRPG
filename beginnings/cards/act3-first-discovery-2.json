@@ -1,0 +1,31 @@
+{
+  "id": "act3-first-discovery-2",
+  "title": "Uncovering a Major Discovery",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Verify and Record Every Detail",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Methodical confidence" },
+        { "layer": "attribute", "target": "Intellect", "delta": 1, "reason": "Thorough cross-checking" },
+        { "layer": "skill", "target": "Deduction", "delta": 2, "reason": "Tests every link in the chain" },
+        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Presents facts calmly" }
+      ],
+      "character_hook": "Tested every angle twice and documented the find cleanly so nobody could doubt or misuse the proof."
+    },
+    {
+      "name": "Sell Dangerous Secrets for Profit",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Cold profit-driven calculation" },
+        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Commands steep secret prices" },
+        { "layer": "skill", "target": "Deception", "delta": 1, "reason": "Covers where the knowledge went" },
+        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Knows who will pay most" },
+        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Reaches unscrupulous buyers" }
+      ],
+      "character_hook": "Knowingly sold a hazardous discovery to a ruthless buyer eager to exploit innocent people, purely for the gold."
+    }
+  ]
+}

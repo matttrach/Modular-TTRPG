@@ -69,7 +69,7 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed wit
 
 **Deck-Size Norm:** Each Act targets **36 cards** (3 categories × 12 cards each, 6 themes × 2 opposite-orthogonal cards per theme).
 
-`beginnings/cards/` holds **84 validated Hook cards** (**36 Act I + 36 Act II + 12 Act III**), balanced **42 Law / 42 Chaos / 42 Good / 42 Evil**, with **0 rule issues** and full coverage across **all 3 Status Pools**, **all 9 Attributes**, and **all 18 Skills**:
+`beginnings/cards/` holds **96 validated Hook cards** (**36 Act I + 36 Act II + 24 Act III**), balanced **48 Law / 48 Chaos / 48 Good / 48 Evil**, with **0 rule issues** and full coverage across **all 3 Status Pools**, **all 9 Attributes**, and **all 18 Skills**:
 
 ### Act I — Child (36 cards, 3 categories)
 1. **Nature (`act1-born-*`, 12 cards):** Dwarf, Elf, Gnome, Halfling, Human, Orc
@@ -99,7 +99,7 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed wit
    - `act2-prove-yourself-{1,2}.json` — `1: C+G | 2: L+E`
    - `act2-unlicensed-trade-{1,2}.json` — `1: C+E | 2: L+G`
 
-### Act III — Young Adult (12 cards, 1 of 3 categories)
+### Act III — Young Adult (24 cards, 2 of 3 categories)
 1. **Established Professions (12 cards):**
    - `act3-first-office-{1,2}.json` — `1: C+E | 2: L+G`
    - `act3-guild-member-{1,2}.json` — `1: L+G | 2: C+E`
@@ -107,6 +107,13 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed wit
    - `act3-own-practice-{1,2}.json` — `1: C+G | 2: L+E`
    - `act3-scholar-initiate-{1,2}.json` — `1: L+E | 2: C+G`
    - `act3-sworn-knight-{1,2}.json` — `1: L+G | 2: C+E`
+2. **First Achievements (12 cards):**
+   - `act3-first-acclaim-{1,2}.json` — `1: C+G | 2: L+E`
+   - `act3-first-bargain-{1,2}.json` — `1: L+E | 2: C+G`
+   - `act3-first-discovery-{1,2}.json` — `1: C+G | 2: L+E`
+   - `act3-first-masterwork-{1,2}.json` — `1: L+E | 2: C+G`
+   - `act3-first-rescue-{1,2}.json` — `1: L+G | 2: C+E`
+   - `act3-first-victory-{1,2}.json` — `1: L+G | 2: C+E`
 
 ## Balance Checker & Deck Analyzer (Go)
 

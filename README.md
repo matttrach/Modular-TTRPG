@@ -8,7 +8,7 @@ Each game/mode lives in its own top-level directory, like modules in a workspace
 
 | Directory | Role | Status |
 | --- | --- | --- |
-| [`beginnings/`](beginnings/) | Solo or co-op backstory & character-creation game (`3 Acts × 3 Hooks`) + Go balance checker | Rules & budgets locked; 84 cards validated (36 Act I + 36 Act II + 12 Act III) |
+| [`beginnings/`](beginnings/) | Solo or co-op backstory & character-creation game (`3 Acts × 3 Hooks`) + Go balance checker | Rules & budgets locked; 96 cards validated (36 Act I + 36 Act II + 24 Act III) |
 | [`clash/`](clash/) | Tactical combat & multi-phase boss encounters | Concept & bridge notes only |
 | [`delve/`](delve/) | Dungeon crawling, ruins, and overland travel/survival | Concept & bridge notes only |
 | [`shadowbound/`](shadowbound/) | Stealth, heists, and chases | Concept & bridge notes only |

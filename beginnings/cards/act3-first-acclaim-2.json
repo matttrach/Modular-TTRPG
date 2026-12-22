@@ -1,0 +1,32 @@
+{
+  "id": "act3-first-acclaim-2",
+  "title": "Earning Your First Renown",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Carry the Name With Dignity",
+      "alignment": "Law",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Measured pride in reputation" },
+        { "layer": "attribute", "target": "Resolve", "delta": 1, "reason": "Lives up to every promise" },
+        { "layer": "skill", "target": "Composure", "delta": 1, "reason": "Unrattled by public eyes" },
+        { "layer": "skill", "target": "Focus", "delta": 1, "reason": "Ignores empty flattery" },
+        { "layer": "skill", "target": "Fortitude", "delta": 1, "reason": "Shoulders heavy expectations" }
+      ],
+      "character_hook": "Met newfound fame with quiet dignity, treating your good name as a trust to protect through every deed."
+    },
+    {
+      "name": "Use Fame to Silence Critics",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Fuel drawn from public fear" },
+        { "layer": "attribute", "target": "Presence", "delta": 2, "reason": "Domineering stage command" },
+        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Cruel to anyone who doubts you" },
+        { "layer": "skill", "target": "Intimidation", "delta": 2, "reason": "Drives weaker critics quiet" },
+        { "layer": "skill", "target": "Streetwise", "delta": 1, "reason": "Spreads whispers to ruin dissent" }
+      ],
+      "character_hook": "Turned cheering crowds against honest critics, using your shiny new fame to bully and ruin anyone who questioned you."
+    }
+  ]
+}

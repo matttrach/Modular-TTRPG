@@ -1,0 +1,31 @@
+{
+  "id": "act3-first-discovery-1",
+  "title": "Uncovering a Major Discovery",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Follow the Trail Unannounced",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Mind", "delta": 1, "reason": "Restless curiosity paying off" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Follows strange hunches fast" },
+        { "layer": "skill", "target": "Perception", "delta": 2, "reason": "Spots overlooked clues" },
+        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Reads distant terrain cleanly" }
+      ],
+      "character_hook": "Chased an odd rumor off the usual path and stumbled onto a genuine find before anyone else noticed."
+    },
+    {
+      "name": "Share It Openly With Everyone",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Warm pride helping others learn" },
+        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Invites others in generously" },
+        { "layer": "skill", "target": "Insight", "delta": 1, "reason": "Explains clearly to novices" },
+        { "layer": "skill", "target": "Arcana", "delta": 1, "reason": "Unlocks its safe uses" },
+        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Guides a collaborative study" }
+      ],
+      "character_hook": "Refused to hoard a breakthrough, opening your notes so everyone could benefit safely from what you found."
+    }
+  ]
+}

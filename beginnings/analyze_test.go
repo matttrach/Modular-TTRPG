@@ -68,22 +68,22 @@ func TestAnalyzeDeck_CardsValidAndBalanced(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadCardsFromDir(cards) failed: %v", err)
 	}
-	if len(cards) != 84 {
-		t.Fatalf("expected 84 cards in beginnings/cards (36 Act I + 36 Act II + 12 Act III), got %d", len(cards))
+	if len(cards) != 96 {
+		t.Fatalf("expected 96 cards in beginnings/cards (36 Act I + 36 Act II + 24 Act III), got %d", len(cards))
 	}
 
 	report := AnalyzeDeck(cards)
-	if report.ActCounts[ActI] != 36 || report.ActCounts[ActII] != 36 || report.ActCounts[ActIII] != 12 {
+	if report.ActCounts[ActI] != 36 || report.ActCounts[ActII] != 36 || report.ActCounts[ActIII] != 24 {
 		t.Errorf("unexpected Act counts: %+v", report.ActCounts)
 	}
-	// Exact 42/42/42/42 balance across Law, Chaos, Good, Evil.
+	// Exact 48/48/48/48 balance across Law, Chaos, Good, Evil.
 	for _, align := range []Alignment{AlignLaw, AlignChaos, AlignGood, AlignEvil} {
-		if report.AlignmentCounts[align] != 42 {
-			t.Errorf("expected %s count 42, got %d", align, report.AlignmentCounts[align])
+		if report.AlignmentCounts[align] != 48 {
+			t.Errorf("expected %s count 48, got %d", align, report.AlignmentCounts[align])
 		}
 	}
 	if len(report.Issues) != 0 {
-		t.Fatalf("expected 0 validation issues across 84 cards, got %d: %v", len(report.Issues), report.Issues)
+		t.Fatalf("expected 0 validation issues across 96 cards, got %d: %v", len(report.Issues), report.Issues)
 	}
 
 	// All 3 Status Pools, all 9 Attributes, and all 18 Skills should be covered.
@@ -104,7 +104,7 @@ func TestAnalyzeDeck_CardsValidAndBalanced(t *testing.T) {
 	}
 
 	out := report.FormatText()
-	if !strings.Contains(out, "Validation: OK (0 rule issues across 84 card(s))") {
+	if !strings.Contains(out, "Validation: OK (0 rule issues across 96 card(s))") {
 		t.Errorf("FormatText missing OK validation summary:\n%s", out)
 	}
 }

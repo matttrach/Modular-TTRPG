@@ -1,0 +1,32 @@
+{
+  "id": "act3-first-victory-2",
+  "title": "Winning Your First Real Victory",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Pull Off an Outrageous Upset",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 1, "reason": "Thrill of defying expectations" },
+        { "layer": "attribute", "target": "Dexterity", "delta": 1, "reason": "Quick, improvised maneuver" },
+        { "layer": "skill", "target": "Acrobatics", "delta": 2, "reason": "Unpredictable movement" },
+        { "layer": "skill", "target": "Aim", "delta": 1, "reason": "Daring decisive shot" }
+      ],
+      "character_hook": "Ignored every textbook plan and won your first big victory with a dazzling, reckless gambit."
+    },
+    {
+      "name": "Crush Them After the Whistle",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Body", "delta": 2, "reason": "Bruising dominance" },
+        { "layer": "status_pool", "target": "Emotion", "delta": -1, "reason": "Hollow, feared reputation" },
+        { "layer": "attribute", "target": "Strength", "delta": 2, "reason": "Unrestrained brutal force" },
+        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Enjoys watching rivals shrink" },
+        { "layer": "skill", "target": "Intimidation", "delta": 2, "reason": "Rules through dread" },
+        { "layer": "skill", "target": "Melee", "delta": 1, "reason": "Keeps swinging after victory" }
+      ],
+      "character_hook": "Refused to stop once the contest was already won, using needless cruelty to make an example of a helpless rival."
+    }
+  ]
+}

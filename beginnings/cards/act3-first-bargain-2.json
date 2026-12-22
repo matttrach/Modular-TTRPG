@@ -1,0 +1,30 @@
+{
+  "id": "act3-first-bargain-2",
+  "title": "Closing a Major Deal",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Strike an Unlikely Handshake",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Spark of fearless charm" },
+        { "layer": "attribute", "target": "Charisma", "delta": 1, "reason": "Wins over stubborn rivals" },
+        { "layer": "skill", "target": "Streetwise", "delta": 2, "reason": "Reads what both sides really want" },
+        { "layer": "skill", "target": "Persuasion", "delta": 1, "reason": "Closes a bold deal off the books" }
+      ],
+      "character_hook": "Tossed aside stiff formalities and settled a simmering standoff with a bold joke and a shared handshake."
+    },
+    {
+      "name": "Give Ground for Lasting Harmony",
+      "alignment": "Good",
+      "modifiers": [
+        { "layer": "status_pool", "target": "Emotion", "delta": 1, "reason": "Quiet peace earned fairly" },
+        { "layer": "attribute", "target": "Empathy", "delta": 1, "reason": "Understands old wounds" },
+        { "layer": "skill", "target": "Insight", "delta": 2, "reason": "Hears fears beneath anger" },
+        { "layer": "skill", "target": "Leadership", "delta": 1, "reason": "Draws bitter rivals together" }
+      ],
+      "character_hook": "Gave up personal profit so a fragile truce could finally take root and spare ordinary families years of grief."
+    }
+  ]
+}
