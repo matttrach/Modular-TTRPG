@@ -8,21 +8,25 @@ import (
 )
 
 func TestLoadCardFile_And_Errors(t *testing.T) {
-	card, err := LoadCardFile(filepath.Join("cards", "act1-born-orc.json"))
+	card, err := LoadCardFile(filepath.Join("cards", "act1-born-human.json"))
 	if err != nil {
 		t.Fatalf("LoadCardFile failed: %v", err)
 	}
-	if card.Title != "Born an Orc" || card.Act != ActI || len(card.Paths) != 2 {
+	if card.Title != "Born a Human" || card.Act != ActI || len(card.Paths) != 2 {
 		t.Fatalf("unexpected card loaded: %+v", card)
 	}
 
+	tmp := t.TempDir()
 	// Reject array JSON passed to LoadCardFile.
-	if _, err := LoadCardFile(filepath.Join("data", "sample_hooks_draft.json")); err == nil {
+	arrFile := filepath.Join(tmp, "array.json")
+	if err := os.WriteFile(arrFile, []byte(`[]`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := LoadCardFile(arrFile); err == nil {
 		t.Fatal("expected error when loading JSON array via LoadCardFile, got nil")
 	}
 
 	// Reject empty file.
-	tmp := t.TempDir()
 	bad := filepath.Join(tmp, "bad.json")
 	if err := os.WriteFile(bad, []byte(""), 0o644); err != nil {
 		t.Fatal(err)
@@ -34,8 +38,8 @@ func TestLoadCardFile_And_Errors(t *testing.T) {
 
 func TestLoadCardsFromDir_MixedSingleAndArray(t *testing.T) {
 	tmp := t.TempDir()
-	single := `{"title":"Single","act":1,"paths":[{"name":"A","alignment":"Law","modifiers":[{"layer":"attribute","target":"Strength","delta":2},{"layer":"skill","target":"Melee","delta":1}]},{"name":"B","alignment":"Chaos","modifiers":[{"layer":"attribute","target":"Dexterity","delta":2},{"layer":"skill","target":"Aim","delta":1}]}]}`
-	arr := `[{"title":"ArrayCard","act":2,"paths":[{"name":"C","alignment":"Good","modifiers":[{"layer":"attribute","target":"Endurance","delta":2},{"layer":"skill","target":"Fortitude","delta":2}]},{"name":"D","alignment":"Evil","modifiers":[{"layer":"attribute","target":"Presence","delta":2},{"layer":"skill","target":"Intimidation","delta":2}]}]}]`
+	single := `{"title":"Single","act":1,"paths":[{"name":"A","alignment":"Law","modifiers":[{"layer":"attribute","target":"Strength","delta":2},{"layer":"skill","target":"Melee","delta":1}]},{"name":"B","alignment":"Good","modifiers":[{"layer":"attribute","target":"Dexterity","delta":2},{"layer":"skill","target":"Aim","delta":1}]}]}`
+	arr := `[{"title":"ArrayCard","act":2,"paths":[{"name":"C","alignment":"Chaos","modifiers":[{"layer":"attribute","target":"Endurance","delta":2},{"layer":"skill","target":"Fortitude","delta":2}]},{"name":"D","alignment":"Evil","modifiers":[{"layer":"attribute","target":"Presence","delta":2},{"layer":"skill","target":"Intimidation","delta":2}]}]}]`
 
 	if err := os.WriteFile(filepath.Join(tmp, "01_single.json"), []byte(single), 0o644); err != nil {
 		t.Fatal(err)
@@ -59,47 +63,38 @@ func TestLoadCardsFromDir_MixedSingleAndArray(t *testing.T) {
 	}
 }
 
-func TestAnalyzeDeck_StarterCardsDirectoryValid(t *testing.T) {
+func TestAnalyzeDeck_ActIRaceCardsValidAndBalanced(t *testing.T) {
 	cards, err := LoadCardsFromDir("cards")
 	if err != nil {
 		t.Fatalf("LoadCardsFromDir(cards) failed: %v", err)
 	}
-	if len(cards) != 4 {
-		t.Fatalf("expected 4 starter cards in beginnings/cards, got %d", len(cards))
+	if len(cards) != 6 {
+		t.Fatalf("expected 6 Act I race cards in beginnings/cards, got %d", len(cards))
 	}
 
 	report := AnalyzeDeck(cards)
-	if report.ActCounts[ActI] != 2 || report.ActCounts[ActII] != 1 || report.ActCounts[ActIII] != 1 {
+	if report.ActCounts[ActI] != 6 || report.ActCounts[ActII] != 0 || report.ActCounts[ActIII] != 0 {
 		t.Errorf("unexpected Act counts: %+v", report.ActCounts)
 	}
-	if report.AlignmentCounts[AlignLaw] != 2 ||
-		report.AlignmentCounts[AlignChaos] != 4 ||
-		report.AlignmentCounts[AlignGood] != 1 ||
-		report.AlignmentCounts[AlignEvil] != 1 {
-		t.Errorf("unexpected Alignment counts: %+v", report.AlignmentCounts)
+	// Exact 3/3/3/3 balance across Law, Chaos, Good, Evil.
+	for _, align := range []Alignment{AlignLaw, AlignChaos, AlignGood, AlignEvil} {
+		if report.AlignmentCounts[align] != 3 {
+			t.Errorf("expected %s count 3, got %d", align, report.AlignmentCounts[align])
+		}
 	}
 	if len(report.Issues) != 0 {
-		t.Fatalf("expected 0 validation issues across rebalanced starter cards, got %d: %v", len(report.Issues), report.Issues)
+		t.Fatalf("expected 0 validation issues across 6 Act I race cards, got %d: %v", len(report.Issues), report.Issues)
 	}
 
-	// Status Pools now have coverage from Act II (Body +1 / Emotion -1) and Act III (Body +1 / Mind +1).
-	if report.StatusReach["Body"].MaxPossible != 12 || report.StatusReach["Body"].Uncovered {
-		t.Errorf("expected Body max 12 and covered, got %+v", report.StatusReach["Body"])
-	}
-	if report.StatusReach["Mind"].MaxPossible != 11 || report.StatusReach["Mind"].Uncovered {
-		t.Errorf("expected Mind max 11 and covered, got %+v", report.StatusReach["Mind"])
-	}
-	if report.StatusReach["Emotion"].MinPossible != 9 || report.StatusReach["Emotion"].Uncovered {
-		t.Errorf("expected Emotion min 9 and covered, got %+v", report.StatusReach["Emotion"])
-	}
-
-	// Partial-act warnings are still emitted since deck has 2/1/1 cards (< 3 per Act).
-	if len(report.Warnings) < 3 {
-		t.Errorf("expected at least 3 partial-act warnings, got %v", report.Warnings)
+	// All 9 Attributes should have coverage across the 6 race cards.
+	for _, attr := range ValidAttributes {
+		if report.AttributeReach[attr].Uncovered {
+			t.Errorf("expected Attribute %s to be covered", attr)
+		}
 	}
 
 	out := report.FormatText()
-	if !strings.Contains(out, "Validation: OK (0 rule issues across 4 card(s))") {
+	if !strings.Contains(out, "Validation: OK (0 rule issues across 6 card(s))") {
 		t.Errorf("FormatText missing OK validation summary:\n%s", out)
 	}
 }
@@ -114,7 +109,7 @@ func TestAnalyzeDeck_RejectsBrokenInlineDeck(t *testing.T) {
 					{Layer: LayerAttribute, Target: "Strength", Delta: 1}, // Net +1, want +2
 					{Layer: LayerSkill, Target: "Melee", Delta: 1},
 				}},
-				{Name: "Bad Skill", Alignment: AlignChaos, Modifiers: []Modifier{
+				{Name: "Bad Skill & Opposite", Alignment: AlignChaos, Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Dexterity", Delta: 2},
 					{Layer: LayerSkill, Target: "Archery", Delta: 1}, // Legacy name
 				}},
@@ -123,8 +118,9 @@ func TestAnalyzeDeck_RejectsBrokenInlineDeck(t *testing.T) {
 	}
 
 	report := AnalyzeDeck(broken)
-	if len(report.Issues) != 3 {
-		t.Fatalf("expected 3 issues (attr net +1, unknown Archery, skill net 0), got %d: %v", len(report.Issues), report.Issues)
+	// Expected: opposite alignment pair, attr net +1, unknown Archery, skill net 0.
+	if len(report.Issues) != 4 {
+		t.Fatalf("expected 4 issues, got %d: %v", len(report.Issues), report.Issues)
 	}
 }
 
@@ -231,7 +227,7 @@ func TestAnalyzeDeck_TopThreeDistinctCardsSelection(t *testing.T) {
 			Act:   ActI,
 			Paths: []HookPath{
 				{Name: "A", Alignment: AlignLaw, Modifiers: mods},
-				{Name: "B", Alignment: AlignChaos, Modifiers: []Modifier{
+				{Name: "B", Alignment: AlignGood, Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Dexterity", Delta: 2},
 					{Layer: LayerSkill, Target: "Aim", Delta: 1},
 				}},

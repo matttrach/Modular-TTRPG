@@ -1,4 +1,6 @@
-URL="https://drive.google.com/file/d/1fGFD0mYkcrWm9IE187DEFhe25dEZLMXZ/view?usp=sharing"
+#!/usr/bin/env bash
+set -euo pipefail
+
 ID=$(echo "$URL" | sed -n 's|.*/d/\([^/]*\).*|\1|p')
 if [ -n "$ID" ]; then
   DL="https://drive.google.com/uc?export=download&id=$ID"

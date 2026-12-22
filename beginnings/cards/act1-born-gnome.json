@@ -1,0 +1,30 @@
+{
+  "id": "act1-born-gnome",
+  "title": "Born a Gnome",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Tinkerer",
+      "alignment": "Chaos",
+      "modifiers": [
+        { "layer": "attribute", "target": "Intellect", "delta": 2, "reason": "Inventive curiosity" },
+        { "layer": "attribute", "target": "Wits", "delta": 1, "reason": "Quick improvisation" },
+        { "layer": "attribute", "target": "Endurance", "delta": -1, "reason": "Long, tiring experiments" },
+        { "layer": "skill", "target": "Tinkering", "delta": 1, "reason": "Handy with small tools" }
+      ],
+      "character_hook": "Chased an unusual idea or invention despite warnings from elders or peers."
+    },
+    {
+      "name": "Secret-Keeper",
+      "alignment": "Evil",
+      "modifiers": [
+        { "layer": "attribute", "target": "Intellect", "delta": 2, "reason": "Sharp pattern memory" },
+        { "layer": "attribute", "target": "Presence", "delta": 1, "reason": "Guarded, knowing poise" },
+        { "layer": "attribute", "target": "Empathy", "delta": -1, "reason": "Values leverage over trust" },
+        { "layer": "skill", "target": "Deduction", "delta": 1, "reason": "Spots hidden details" }
+      ],
+      "character_hook": "Collects notes, rumors, or secrets belonging to others as leverage rather than sharing them openly."
+    }
+  ]
+}

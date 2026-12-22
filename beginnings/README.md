@@ -17,6 +17,15 @@ Solo or cooperative backstory/character-creation module inspired by a simplified
   - **Act II (Adolescent):** May gate on alignment or specific prior Act I hooks.
   - **Act III (Young Adult):** May gate on alignment or prior hooks; bridges into campaign entry.
 
+## Creative, Content & Alignment Rules
+
+See [`docs/story-guidelines.md`](../docs/story-guidelines.md) for full details:
+
+- **Setting-Agnostic / No Implied Lore:** Avoid named places, landmarks, or implied world histories (no specific keeps, spires, glades, or factions); use generic archetypes so the GM supplies the worldbuilding.
+- **Tone:** Classic generic Tolkien/AD&D high fantasy (no Lord of the Rings IP names/trademarks). Somber, melancholy themes (loss, exile, duty, quiet grief) are welcome.
+- **Under-16 Audience:** **NO** sex, murder, gore, famine, suicide, or starving.
+- **Non-Opposite Alignment Rule (enforced in `checker.go`):** Every 2-path card must pair **orthogonal/adjacent** alignments (`Law+Good`, `Law+Evil`, `Chaos+Good`, or `Chaos+Evil`). Opposite pairs (`Law+Chaos`, `Good+Evil`) and duplicate alignments are rejected.
+
 ## Terminology & Global Caps
 
 - **Story Hook vs. Character Hook:** *Story Hooks* are the cards played in *Beginnings*; *Character Hooks* are GM notes (`9` per player) capturing motivations and adventure entry points.
@@ -55,26 +64,28 @@ Solo or cooperative backstory/character-creation module inspired by a simplified
 
 ## Card Directory Convention (`beginnings/cards/`)
 
-Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed with the card's Act in lowercase `kebab-case` (`act<N>-<slug>.json`, e.g., `act1-born-orc.json`):
+Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed with the card's Act in lowercase `kebab-case` (`act<N>-<slug>.json`, e.g., `act1-born-human.json`).
+
+The 4 old placeholder cards (and the obsolete `beginnings/data/sample_hooks_draft.json` bundle) have been retired. `beginnings/cards/` now holds **6 fresh Act I Race Hook cards**, all validated with **0 rule issues** and balanced across alignments (`Law=3`, `Chaos=3`, `Good=3`, `Evil=3`):
 
 ```text
 beginnings/cards/
-├── act1-born-orc.json
-├── act1-born-elf.json
-├── act2-join-thieves-guild.json
-└── act3-first-real-contract.json
+├── act1-born-dwarf.json      # Law + Good
+├── act1-born-elf.json        # Law + Evil
+├── act1-born-gnome.json      # Chaos + Evil
+├── act1-born-halfling.json   # Chaos + Good
+├── act1-born-human.json      # Law + Good
+└── act1-born-orc.json        # Chaos + Evil
 ```
-
-All 4 starter cards are rebalanced and validated with **0 rule issues** against the locked Act budgets. Each file is a single JSON `HookCard` object. `beginnings/data/sample_hooks_draft.json` is kept in sync as a combined array copy for `-file` testing.
 
 ## Balance Checker & Deck Analyzer (Go)
 
 - `types.go` — Canonical types for Acts, Alignments, Status Pools, Attributes, Skills, Modifiers, HookPaths, HookCards, and Characters.
 - `budgets.go` — Locked-in per-Act budgets, exact legal tuple menus, and global cap/floor constants.
-- `checker.go` — Path/Card validation, tuple matching, duplicate-target aggregation, and 9-card build cap checking.
+- `checker.go` — Path/Card validation, non-opposite alignment pair enforcement, tuple matching, and 9-card build cap checking.
 - `loader.go` — Single-card, deck-array, and directory `.json` loaders.
 - `analyze.go` — Cross-card deck balance analyzer: Act/alignment counts, modifier frequency, zero-coverage targets, and exact min/max reachable totals across up to 3 distinct cards per Act.
-- `checker_test.go` / `analyze_test.go` — Unit tests for validation rules, loaders, distribution metrics, and cap/floor reachability.
+- `checker_test.go` / `analyze_test.go` — Unit tests for validation rules, alignment-pair rules, loaders, distribution metrics, and cap/floor reachability.
 - `cmd/checkhooks/` — CLI validator and deck analyzer.
 
 ### CLI Usage
@@ -82,19 +93,13 @@ All 4 starter cards are rebalanced and validated with **0 rule issues** against 
 Validate a single card file:
 
 ```bash
-go run ./beginnings/cmd/checkhooks -card beginnings/cards/act1-born-orc.json
+go run ./beginnings/cmd/checkhooks -card beginnings/cards/act1-born-human.json
 ```
 
-Validate and analyze an entire directory of cards:
+Validate and analyze the entire `beginnings/cards/` directory:
 
 ```bash
 go run ./beginnings/cmd/checkhooks -dir beginnings/cards
-```
-
-Combined array file mode:
-
-```bash
-go run ./beginnings/cmd/checkhooks -file beginnings/data/sample_hooks_draft.json
 ```
 
 Run all tests:

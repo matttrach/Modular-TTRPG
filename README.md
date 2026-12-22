@@ -8,13 +8,13 @@ Each game/mode lives in its own top-level directory, like modules in a workspace
 
 | Directory | Role | Status |
 | --- | --- | --- |
-| [`beginnings/`](beginnings/) | Solo or co-op backstory & character-creation game (`3 Acts × 3 Hooks`) + Go balance checker | Rules & budgets locked; Go checker implemented |
+| [`beginnings/`](beginnings/) | Solo or co-op backstory & character-creation game (`3 Acts × 3 Hooks`) + Go balance checker | Rules & budgets locked; 6 Act I race cards validated |
 | [`clash/`](clash/) | Tactical combat & multi-phase boss encounters | Concept & bridge notes only |
 | [`delve/`](delve/) | Dungeon crawling, ruins, and overland travel/survival | Concept & bridge notes only |
 | [`shadowbound/`](shadowbound/) | Stealth, heists, and chases | Concept & bridge notes only |
 | [`intrigue/`](intrigue/) | Social manipulation, negotiation, and mystery/investigation | Concept & bridge notes only |
 | [`cipher/`](cipher/) | Puzzles, riddles, codes, mechanical locks, and traps | Concept & bridge notes only |
-| [`docs/`](docs/) | System architecture, finalized character sheet, and open gaps/ambiguities | Distilled from design notebook |
+| [`docs/`](docs/) | System architecture, character sheet, story guidelines, and open questions | Distilled from design notebook |
 
 ## Shared System Summary
 
@@ -30,16 +30,22 @@ Each game/mode lives in its own top-level directory, like modules in a workspace
 
 Requires Go 1.19+.
 
-Run all unit tests (including *Beginnings* Hook budget checks and notebook example validations):
+Run all unit tests:
 
 ```bash
 go test -v ./...
 ```
 
-Run the CLI balance checker against a JSON file of Hook cards:
+Validate a single Hook card:
 
 ```bash
-go run ./beginnings/cmd/checkhooks -file beginnings/data/sample_hooks_draft.json
+go run ./beginnings/cmd/checkhooks -card beginnings/cards/act1-born-human.json
 ```
 
-See [`docs/gaps-and-ambiguities.md`](docs/gaps-and-ambiguities.md) for verified math discrepancies and open design questions carried over from the source notebook.
+Validate and analyze the entire `beginnings/cards/` directory:
+
+```bash
+go run ./beginnings/cmd/checkhooks -dir beginnings/cards
+```
+
+See [`docs/story-guidelines.md`](docs/story-guidelines.md) for creative tone, under-16 content guardrails, and alignment-pairing rules, and [`docs/gaps-and-ambiguities.md`](docs/gaps-and-ambiguities.md) for resolved decisions and open design questions.

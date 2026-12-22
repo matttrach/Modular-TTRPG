@@ -44,8 +44,18 @@ func toSet(items []string) map[string]bool {
 	return m
 }
 
-// CheckCard validates a HookCard's metadata and every alignment path against
-// the locked-in budget for its Act.
+// areOppositeAlignments reports whether a and b are direct opposites on the
+// 2-axis Gygaxian alignment track (Law/Chaos or Good/Evil).
+func areOppositeAlignments(a, b Alignment) bool {
+	return (a == AlignLaw && b == AlignChaos) ||
+		(a == AlignChaos && b == AlignLaw) ||
+		(a == AlignGood && b == AlignEvil) ||
+		(a == AlignEvil && b == AlignGood)
+}
+
+// CheckCard validates a HookCard's metadata, alignment-pair rule (2 paths must
+// be orthogonal/adjacent, never opposite or identical), and every alignment
+// path against the locked-in budget for its Act.
 func CheckCard(card HookCard) []Issue {
 	var issues []Issue
 
@@ -71,6 +81,23 @@ func CheckCard(card HookCard) []Issue {
 			Field:     "paths",
 			Message:   fmt.Sprintf("expected 2 alignment-tied paths, got %d", len(card.Paths)),
 		})
+	} else {
+		a, b := card.Paths[0].Alignment, card.Paths[1].Alignment
+		if alignmentSet[a] && alignmentSet[b] {
+			if areOppositeAlignments(a, b) {
+				issues = append(issues, Issue{
+					CardTitle: card.Title,
+					Field:     "alignment_pair",
+					Message:   fmt.Sprintf("opposite alignments %s and %s are not allowed (use Law+Good, Law+Evil, Chaos+Good, or Chaos+Evil)", a, b),
+				})
+			} else if a == b {
+				issues = append(issues, Issue{
+					CardTitle: card.Title,
+					Field:     "alignment_pair",
+					Message:   fmt.Sprintf("duplicate alignment %s on both paths (use orthogonal pairs: Law+Good, Law+Evil, Chaos+Good, or Chaos+Evil)", a),
+				})
+			}
+		}
 	}
 
 	if card.Act == ActI && card.Requirement != "" {
