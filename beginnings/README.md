@@ -130,7 +130,9 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed wit
 - `loader.go` — Single-card, deck-array, and directory `.json` loaders.
 - `analyze.go` — Cross-card deck balance analyzer: Act/alignment counts, modifier frequency, zero-coverage targets, and exact min/max reachable totals across up to 3 distinct cards per Act.
 - `checker_test.go` / `analyze_test.go` — Unit tests for validation rules, alignment-pair rules, loaders, distribution metrics, and cap/floor reachability.
-- `cmd/checkhooks/` — CLI validator and deck analyzer.
+- `sim.go` / `sim_test.go` — Monte Carlo simulator for 9-card *Beginnings* runs (`random` and `focus`/`min-max` strategies).
+- `cmd/checkhooks/` — CLI strict validator and deck analyzer.
+- `cmd/simhooks/` — CLI Monte Carlo simulation runner.
 
 ### CLI Usage
 
@@ -144,6 +146,18 @@ Validate and analyze the entire `beginnings/cards/` directory:
 
 ```bash
 go run ./beginnings/cmd/checkhooks -dir beginnings/cards
+```
+
+Run a 10,000-run Monte Carlo simulation (random play):
+
+```bash
+go run ./beginnings/cmd/simhooks -dir beginnings/cards -runs 10000 -seed 42
+```
+
+Run a focused optimization simulation (chasing a target Attribute, Skill, or Status Pool):
+
+```bash
+go run ./beginnings/cmd/simhooks -dir beginnings/cards -runs 10000 -seed 42 -strategy focus -target Strength
 ```
 
 Run all tests:

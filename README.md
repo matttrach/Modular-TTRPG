@@ -19,7 +19,7 @@ Each game/mode lives in its own top-level directory, like modules in a workspace
 ## Shared System Summary
 
 - **Status Pools (3, base `10`):** `Body`, `Mind`, `Emotion` — `Total = 10 + Boons - Banes`.
-- **Attributes (9, `1–20` scale, base `10`):** Permanent after *Beginnings*. Only *Beginnings* may alter Attributes (capped `6–18` during character creation).
+- **Attributes (9, `1–20` scale, base `10`):** Permanent after *Beginnings*. Only *Beginnings* may alter Attributes (capped `4–18` during character creation).
   - **Physical:** Strength, Dexterity, Endurance
   - **Mental:** Intellect, Wits, Resolve
   - **Emotional:** Charisma, Empathy, Presence
@@ -42,10 +42,17 @@ Validate a single Hook card:
 go run ./beginnings/cmd/checkhooks -card beginnings/cards/act1-born-human-1.json
 ```
 
-Validate and analyze the entire `beginnings/cards/` directory:
+Validate and analyze the entire `beginnings/cards/` directory (strict, zero warnings):
 
 ```bash
 go run ./beginnings/cmd/checkhooks -dir beginnings/cards
+```
+
+Run a 10,000-run Monte Carlo simulation of random or focused 9-card builds:
+
+```bash
+go run ./beginnings/cmd/simhooks -dir beginnings/cards -runs 10000 -seed 42
+go run ./beginnings/cmd/simhooks -dir beginnings/cards -runs 10000 -seed 42 -strategy focus -target Strength
 ```
 
 See [`docs/story-guidelines.md`](docs/story-guidelines.md) for creative tone, under-16 content guardrails, and alignment-pairing rules, and [`docs/gaps-and-ambiguities.md`](docs/gaps-and-ambiguities.md) for resolved decisions and open design questions.

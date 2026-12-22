@@ -237,7 +237,7 @@ func (r DeckReport) FormatText() string {
 	}
 
 	writeLayerSection := func(title string, targets []string, m map[string]StatReach) {
-		fmt.Fprintf(&b, "\n%s (Target: Min..Max | Cap | Paths +/-):\n", title)
+		fmt.Fprintf(&b, "\n%s (Target: Min..Max | Cap | Appears On (+pos/-neg)):\n", title)
 		for _, t := range targets {
 			sr := m[t]
 			flag := ""
