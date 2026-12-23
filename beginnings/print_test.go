@@ -31,6 +31,9 @@ func TestRenderPrintableHTML_FullDeck(t *testing.T) {
 		`class="mod ment`,
 		`class="mod emot`,
 		`class="mod align`,
+		"width: 61mm;",
+		"height: 86mm;",
+		"width: 50mm;",
 		"Page 12 / 12",
 		"act3-a-petition-ignored",
 	} {

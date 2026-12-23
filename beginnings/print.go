@@ -211,7 +211,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Beginnings — Printable Story Hook Cards ({{.CardCount}} Cards)</title>
+<title>Beginnings — Printable Story Hook Cards ({{.CardCount}} Cards, 61×86 mm)</title>
 <style>
   * {
     box-sizing: border-box;
@@ -219,19 +219,21 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     padding: 0;
   }
 
-  body {
+  html, body {
+    margin: 0;
+    padding: 0;
     font-family: "Trebuchet MS", "Liberation Sans", "DejaVu Sans", sans-serif;
     background: #f4f3ef;
     color: #222222;
   }
 
   .toolbar {
-    width: 8.5in;
-    margin: 14px auto 10px;
-    padding: 10px 14px;
+    width: 215.9mm;
+    margin: 12px auto 10px;
+    padding: 9px 14px;
     background: #ffffff;
     border: 1px solid #d4d1c9;
-    font-size: 12px;
+    font-size: 11px;
   }
 
   .toolbar table {
@@ -244,41 +246,44 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   }
 
   .toolbar strong {
-    font-size: 13px;
+    font-size: 12.5px;
   }
 
   .toolbar .legend {
     text-align: center;
-    font-size: 10px;
+    font-size: 9.5px;
     color: #666666;
   }
 
   .toolbar .legend .mod {
-    margin-right: 4px;
+    margin-right: 3px;
   }
 
   .toolbar .btn-cell {
     text-align: right;
-    width: 110px;
+    width: 100px;
   }
 
   .toolbar button {
     background: #2b2b2b;
     color: #ffffff;
     border: none;
-    padding: 6px 14px;
-    font-size: 11px;
+    padding: 5px 12px;
+    font-size: 10.5px;
     font-weight: 700;
     cursor: pointer;
     letter-spacing: 0.03em;
   }
 
+  /* Exact US Letter (215.9mm x 279.4mm) centering the 183mm x 258mm (3x61 x 3x86) grid */
   .sheet {
-    width: 8.5in;
-    height: 11in;
-    margin: 0 auto 18px;
-    padding: 0.25in 0.30in 0.20in;
+    width: 215.9mm;
+    height: 279.4mm;
+    margin: 0 auto 14px;
+    padding: 10.7mm 16.45mm;
+    position: relative;
     background: #ffffff;
+    overflow: hidden;
     page-break-after: always;
     break-after: page;
   }
@@ -288,19 +293,22 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     break-after: auto;
   }
 
+  /* Placed inside the 10.7mm top margin, outside the 183x258mm cut grid */
   .sheet-head {
-    width: 100%;
+    position: absolute;
+    top: 3.4mm;
+    left: 16.45mm;
+    width: 183mm;
     border-collapse: collapse;
-    border-bottom: 0.75pt solid #d8d6d0;
-    margin-bottom: 4pt;
-    font-size: 7pt;
-    color: #666666;
+    font-size: 6pt;
+    color: #555555;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
   }
 
   .sheet-head td {
-    padding-bottom: 2.5pt;
+    vertical-align: middle;
+    padding: 0;
   }
 
   .sheet-head .mid {
@@ -311,32 +319,54 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     text-align: right;
   }
 
+  .cal-bar {
+    display: inline-block;
+    width: 50mm;
+    height: 1.8mm;
+    border-left: 0.6pt solid #222222;
+    border-right: 0.6pt solid #222222;
+    border-bottom: 0.9pt solid #222222;
+    vertical-align: middle;
+    margin-left: 3pt;
+    background: #ffffff;
+  }
+
   table.card-grid {
-    width: 100%;
+    width: 183mm;
+    height: 258mm;
     border-collapse: collapse;
     table-layout: fixed;
+    margin: 0;
   }
 
-  td.cut-cell {
-    width: 33.333%;
-    height: 3.36in;
-    border: 0.5pt dashed #bbbbbb;
-    padding: 4pt;
+  /* Exact 61mm x 86mm sharp-cornered rectangular cut cell for MTG sleeve backing inserts */
+  td.card-cell {
+    width: 61mm;
+    height: 86mm;
+    box-sizing: border-box;
+    border: 0.5pt dashed #888888;
+    border-radius: 0;
+    padding: 2.5mm;
     vertical-align: top;
+    background: #ffffff;
   }
 
-  /* Double-line charcoal frame echoing Core Modular Character Sheet */
+  /* Double-line charcoal frame inset inside 2.5mm safe zone (56mm x 81mm live card area) */
   article.card {
-    height: 3.24in;
-    border: 1.1pt solid #585858;
-    padding: 2pt;
+    width: 56mm;
+    height: 81mm;
+    border: 0.9pt solid #585858;
+    border-radius: 0;
+    padding: 1.5pt;
     background: #ffffff;
+    overflow: hidden;
   }
 
   .card-inner {
     height: 100%;
-    border: 0.45pt solid #999999;
-    padding: 4.5pt 5.5pt 3.5pt;
+    border: 0.4pt solid #999999;
+    border-radius: 0;
+    padding: 3.5pt 4pt 2.5pt;
     position: relative;
     background: #ffffff;
   }
@@ -344,93 +374,93 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   table.card-top {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 2.5pt;
+    margin-bottom: 2pt;
   }
 
   table.card-top td.subtype-cell {
     text-align: right;
-    font-size: 5.8pt;
+    font-size: 4.8pt;
     font-weight: 700;
     color: #666666;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
 
   .meta-pill {
     display: inline-block;
-    font-size: 5.8pt;
+    font-size: 4.8pt;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     background: #eceae4;
     color: #222222;
-    border: 0.6pt solid #585858;
-    padding: 0.8pt 3.5pt;
+    border: 0.5pt solid #585858;
+    padding: 0.6pt 2.8pt;
   }
 
   .card-title {
-    font-size: 9pt;
+    font-size: 7.4pt;
     font-weight: 800;
-    line-height: 1.15;
+    line-height: 1.12;
     color: #222222;
     text-align: center;
     background: #eceae4;
-    border-top: 0.75pt solid #585858;
-    border-bottom: 0.75pt solid #585858;
-    padding: 2.5pt 3pt;
-    margin-bottom: 3pt;
-  }
-
-  .req-line {
-    font-size: 5.6pt;
-    font-style: italic;
-    color: #666666;
-    text-align: center;
+    border-top: 0.6pt solid #585858;
+    border-bottom: 0.6pt solid #585858;
+    padding: 1.8pt 2pt;
     margin-bottom: 2pt;
   }
 
-  .path {
-    border: 0.6pt solid #cccccc;
-    padding: 3.2pt 4pt;
-    margin-bottom: 3.5pt;
-    background: #ffffff;
-    min-height: 1.12in;
-  }
-
-  .path-name {
-    font-size: 7.4pt;
-    font-weight: 800;
-    line-height: 1.15;
-    color: #222222;
-    margin-bottom: 1.8pt;
-  }
-
-  .check-line {
-    font-size: 5.6pt;
-    font-weight: 700;
+  .req-line {
+    font-size: 4.7pt;
+    font-style: italic;
     color: #666666;
+    text-align: center;
     margin-bottom: 1.5pt;
   }
 
-  .hook-text {
+  .path {
+    border: 0.5pt solid #cccccc;
+    padding: 2.3pt 2.8pt 2pt;
+    margin-bottom: 2.4pt;
+    background: #ffffff;
+    min-height: 28mm;
+  }
+
+  .path-name {
     font-size: 6.2pt;
-    line-height: 1.24;
+    font-weight: 800;
+    line-height: 1.12;
+    color: #222222;
+    margin-bottom: 1.2pt;
+  }
+
+  .check-line {
+    font-size: 4.6pt;
+    font-weight: 700;
+    color: #666666;
+    margin-bottom: 1pt;
+  }
+
+  .hook-text {
+    font-size: 5.15pt;
+    line-height: 1.19;
     color: #2f2f2f;
-    margin-bottom: 3pt;
+    margin-bottom: 2pt;
   }
 
   .mods {
-    line-height: 1.45;
+    line-height: 1.32;
   }
 
   .mod {
     display: inline-block;
-    font-size: 5.6pt;
+    font-size: 4.65pt;
     font-weight: 700;
-    line-height: 1.15;
-    padding: 0.8pt 2.8pt;
-    margin: 0 2pt 2pt 0;
-    border: 0.65pt solid #585858;
+    line-height: 1.1;
+    padding: 0.55pt 2pt;
+    margin: 0 1.4pt 1.4pt 0;
+    border: 0.55pt solid #585858;
     background: #f5f5f5;
     color: #222222;
   }
@@ -465,21 +495,23 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
 
   .card-foot {
     position: absolute;
-    right: 5pt;
-    bottom: 2.5pt;
-    font-size: 4.8pt;
+    right: 3.5pt;
+    bottom: 1.6pt;
+    font-size: 4pt;
     color: #888888;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
   }
 
   @page {
-    size: letter portrait;
+    size: 215.9mm 279.4mm;
     margin: 0;
   }
 
   @media print {
-    body {
+    html, body {
       background: #ffffff;
+      margin: 0;
+      padding: 0;
     }
     .toolbar {
       display: none !important;
@@ -495,7 +527,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     <table>
       <tr>
         <td>
-          <strong>Beginnings — Printable Hook Cards</strong>
+          <strong>Beginnings — Printable Hook Cards (61×86 mm)</strong>
           <span style="color:#666666;margin-left:6px;">{{.CardCount}} cards · {{.PageCount}} US Letter pages (3×3)</span>
         </td>
         <td class="legend">
@@ -516,8 +548,8 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   <section class="sheet{{if eq .Number .Total}} last{{end}}">
     <table class="sheet-head">
       <tr>
-        <td>Beginnings Story Hook Deck · {{.ActTag}}</td>
-        <td class="mid">Cut on dashed lines · Ink-saving prototype</td>
+        <td>Beginnings · {{.ActTag}} · 61×86 mm cuts</td>
+        <td class="mid">Print at 100% / Actual Size — 50 mm bar<span class="cal-bar"></span></td>
         <td class="right">Page {{.Number}} / {{.Total}}</td>
       </tr>
     </table>
@@ -525,7 +557,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
       {{range .Rows}}
       <tr>
         {{range .}}
-        <td class="cut-cell">
+        <td class="card-cell">
           <article class="card">
             <div class="card-inner">
               <table class="card-top">
