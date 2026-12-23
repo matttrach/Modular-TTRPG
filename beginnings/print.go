@@ -50,7 +50,6 @@ type printMod struct {
 
 type printPath struct {
 	Name          string
-	Alignment     string
 	CheckLine     string
 	CharacterHook string
 	Modifiers     []printMod
@@ -139,9 +138,15 @@ func RenderPrintableHTML(w io.Writer, cards []HookCard) error {
 					IsNeg:    m.Delta < 0,
 				})
 			}
+			if p.Alignment != "" {
+				mods = append(mods, printMod{
+					Label:    fmt.Sprintf("+1 %s", string(p.Alignment)),
+					Category: "align",
+					IsNeg:    false,
+				})
+			}
 			paths = append(paths, printPath{
 				Name:          p.Name,
-				Alignment:     strings.ToUpper(string(p.Alignment)),
 				CheckLine:     checkLine,
 				CharacterHook: p.CharacterHook,
 				Modifiers:     mods,
@@ -392,38 +397,12 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     min-height: 1.12in;
   }
 
-  table.path-head {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 1.8pt;
-  }
-
-  table.path-head td {
-    vertical-align: top;
-  }
-
-  table.path-head td.align-cell {
-    text-align: right;
-    width: 42pt;
-  }
-
   .path-name {
     font-size: 7.4pt;
     font-weight: 800;
     line-height: 1.15;
     color: #222222;
-  }
-
-  .align-tag {
-    display: inline-block;
-    font-size: 5.4pt;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 0.8pt 3pt;
-    border: 0.7pt solid #585858;
-    background: #ffffff;
-    color: #222222;
+    margin-bottom: 1.8pt;
   }
 
   .check-line {
@@ -474,6 +453,12 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     color: #7a5010;
   }
 
+  .mod.align {
+    border-color: #3f3f3f;
+    background: #efefef;
+    color: #1f1f1f;
+  }
+
   .mod.neg {
     border-style: dashed;
   }
@@ -517,6 +502,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
           <span class="mod phys">Physical</span>
           <span class="mod ment">Mental</span>
           <span class="mod emot">Emotional</span>
+          <span class="mod align">Alignment</span>
           <span class="mod neg">-1 Bane (dashed)</span>
         </td>
         <td class="btn-cell">
@@ -552,12 +538,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
               {{if .Requirement}}<div class="req-line">Requires: {{.Requirement}}</div>{{end}}
               {{range .Paths}}
               <div class="path">
-                <table class="path-head">
-                  <tr>
-                    <td><span class="path-name">{{.Name}}</span></td>
-                    <td class="align-cell"><span class="align-tag">{{.Alignment}}</span></td>
-                  </tr>
-                </table>
+                <div class="path-name">{{.Name}}</div>
                 {{if .CheckLine}}<div class="check-line">Check: {{.CheckLine}}</div>{{end}}
                 {{if .CharacterHook}}<p class="hook-text">{{.CharacterHook}}</p>{{end}}
                 <div class="mods">

@@ -30,12 +30,16 @@ func TestRenderPrintableHTML_FullDeck(t *testing.T) {
 		`class="mod phys`,
 		`class="mod ment`,
 		`class="mod emot`,
+		`class="mod align`,
 		"Page 12 / 12",
 		"act3-a-petition-ignored",
 	} {
 		if !strings.Contains(out, needle) {
 			t.Errorf("printable HTML missing expected marker %q", needle)
 		}
+	}
+	if strings.Contains(out, `class="align-tag"`) {
+		t.Errorf("printable HTML should no longer render header align-tag badge")
 	}
 }
 
@@ -100,9 +104,15 @@ func TestRenderPrintableHTML_MatchesJSON(t *testing.T) {
 			}
 		}
 		for _, p := range c.Paths {
-			for _, want := range []string{p.Name, strings.ToUpper(string(p.Alignment)), p.CharacterHook} {
+			for _, want := range []string{p.Name, p.CharacterHook} {
 				if want != "" && !strings.Contains(unescaped, want) {
 					t.Errorf("card %s path %q missing field %q in rendered HTML", c.ID, p.Name, want)
+				}
+			}
+			if p.Alignment != "" {
+				alignPill := fmt.Sprintf(`<span class="mod align">+1 %s</span>`, string(p.Alignment))
+				if !strings.Contains(unescaped, alignPill) {
+					t.Errorf("card %s path %q missing alignment modifier pill %q in rendered HTML", c.ID, p.Name, alignPill)
 				}
 			}
 			for _, m := range p.Modifiers {
