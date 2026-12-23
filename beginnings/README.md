@@ -110,6 +110,7 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, named to mat
 - `print.go` / `print_test.go` — Ink-saving US Letter (`3×3`) printable HTML card sheet generator matching `docs/character-sheet.png`.
 - `cmd/simhooks/` — CLI Monte Carlo simulation runner.
 - `cmd/printhooks/` — CLI printable HTML generator (writes `beginnings/print/cards.html`).
+- `print_rules.go` / `cmd/printrules/` — 2-page ink-saving US Letter printable rules HTML generator (writes `beginnings/print/rules.html`).
 
 ### CLI Usage
 
@@ -143,7 +144,13 @@ Generate the ink-saving printable HTML sheet for all 108 cards (`12` US Letter p
 go run ./beginnings/cmd/printhooks -dir beginnings/cards -out beginnings/print/cards.html
 ```
 
-To export `beginnings/print/cards.html` to a printable PDF (`beginnings/print/cards.pdf`) in Codespaces:
+Generate the 2-page ink-saving printable player rules sheet (`beginnings/print/rules.html`):
+
+```bash
+go run ./beginnings/cmd/printrules -out beginnings/print/rules.html
+```
+
+To export `cards.html` (and `rules.html`, when present) to printable PDFs in Codespaces:
 
 ```bash
 bash beginnings/print/make_pdf.sh

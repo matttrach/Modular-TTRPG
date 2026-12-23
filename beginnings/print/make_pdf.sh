@@ -2,58 +2,60 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-HTML="${1:-$SCRIPT_DIR/cards.html}"
-PDF="${2:-$SCRIPT_DIR/cards.pdf}"
 
-if [[ ! -f "$HTML" ]]; then
-  echo "Error: input HTML not found at $HTML" >&2
-  echo "Run: go run ./beginnings/cmd/printhooks -dir beginnings/cards -out beginnings/print/cards.html" >&2
-  exit 1
-fi
+render_one() {
+  local HTML="$1"
+  local PDF="$2"
 
-ABS_HTML="$(cd "$(dirname "$HTML")" && pwd)/$(basename "$HTML")"
-ABS_PDF="$(cd "$(dirname "$PDF")" && pwd)/$(basename "$PDF")"
+  if [[ ! -f "$HTML" ]]; then
+    echo "Error: input HTML not found at $HTML" >&2
+    exit 1
+  fi
 
-# Option 1: WeasyPrint (CLI or Python module) — fast and native on Codespaces
-if command -v weasyprint >/dev/null 2>&1; then
-  echo "Rendering $ABS_PDF via weasyprint..."
-  weasyprint "$ABS_HTML" "$ABS_PDF"
-  echo "Done: $ABS_PDF"
-  exit 0
-fi
+  local ABS_HTML ABS_PDF
+  ABS_HTML="$(cd "$(dirname "$HTML")" && pwd)/$(basename "$HTML")"
+  ABS_PDF="$(cd "$(dirname "$PDF")" && pwd)/$(basename "$PDF")"
 
-if command -v python3 >/dev/null 2>&1 && python3 -c "import weasyprint" >/dev/null 2>&1; then
-  echo "Rendering $ABS_PDF via Python weasyprint..."
-  python3 - "$ABS_HTML" "$ABS_PDF" <<'PY'
+  # Option 1: WeasyPrint (CLI or Python module) — fast and native on Codespaces
+  if command -v weasyprint >/dev/null 2>&1; then
+    echo "Rendering $ABS_PDF via weasyprint..."
+    weasyprint "$ABS_HTML" "$ABS_PDF"
+    echo "Done: $ABS_PDF"
+    return 0
+  fi
+
+  if command -v python3 >/dev/null 2>&1 && python3 -c "import weasyprint" >/dev/null 2>&1; then
+    echo "Rendering $ABS_PDF via Python weasyprint..."
+    python3 - "$ABS_HTML" "$ABS_PDF" <<'PY'
 import sys
 from weasyprint import HTML
 HTML(sys.argv[1]).write_pdf(sys.argv[2])
 PY
-  echo "Done: $ABS_PDF"
-  exit 0
-fi
-
-# Option 2: Headless Chromium / Chrome (if already installed)
-for bin in google-chrome chromium chromium-browser; do
-  if command -v "$bin" >/dev/null 2>&1; then
-    echo "Rendering $ABS_PDF via $bin..."
-    "$bin" --headless=new --disable-gpu --no-sandbox --no-pdf-header-footer \
-      --print-to-pdf="$ABS_PDF" "file://$ABS_HTML"
     echo "Done: $ABS_PDF"
-    exit 0
+    return 0
   fi
-done
 
-# Option 3: wkhtmltopdf
-if command -v wkhtmltopdf >/dev/null 2>&1; then
-  echo "Rendering $ABS_PDF via wkhtmltopdf..."
-  wkhtmltopdf --page-size Letter --margin-top 0 --margin-right 0 --margin-bottom 0 --margin-left 0 \
-    "$ABS_HTML" "$ABS_PDF"
-  echo "Done: $ABS_PDF"
-  exit 0
-fi
+  # Option 2: Headless Chromium / Chrome (if already installed)
+  for bin in google-chrome chromium chromium-browser; do
+    if command -v "$bin" >/dev/null 2>&1; then
+      echo "Rendering $ABS_PDF via $bin..."
+      "$bin" --headless=new --disable-gpu --no-sandbox --no-pdf-header-footer \
+        --print-to-pdf="$ABS_PDF" "file://$ABS_HTML"
+      echo "Done: $ABS_PDF"
+      return 0
+    fi
+  done
 
-cat >&2 <<'MSG'
+  # Option 3: wkhtmltopdf
+  if command -v wkhtmltopdf >/dev/null 2>&1; then
+    echo "Rendering $ABS_PDF via wkhtmltopdf..."
+    wkhtmltopdf --page-size Letter --margin-top 0 --margin-right 0 --margin-bottom 0 --margin-left 0 \
+      "$ABS_HTML" "$ABS_PDF"
+    echo "Done: $ABS_PDF"
+    return 0
+  fi
+
+  cat >&2 <<'MSG'
 No HTML-to-PDF renderer found. Install one of the following in Codespaces:
 
   Option A (WeasyPrint via apt — recommended in Codespaces):
@@ -68,4 +70,14 @@ No HTML-to-PDF renderer found. Install one of the following in Codespaces:
 Then re-run:
   bash beginnings/print/make_pdf.sh
 MSG
-exit 1
+  exit 1
+}
+
+if [[ $# -ge 1 ]]; then
+  render_one "$1" "${2:-${1%.html}.pdf}"
+else
+  render_one "$SCRIPT_DIR/cards.html" "$SCRIPT_DIR/cards.pdf"
+  if [[ -f "$SCRIPT_DIR/rules.html" ]]; then
+    render_one "$SCRIPT_DIR/rules.html" "$SCRIPT_DIR/rules.pdf"
+  fi
+fi
