@@ -394,7 +394,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     height: 100%;
     border: 0.35pt solid #999999;
     border-radius: 0;
-    padding: 2pt 2.2pt 1.5pt;
+    padding: 1.5pt 2pt 1pt;
     position: relative;
     background: #ffffff;
   }
@@ -407,7 +407,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
 
   table.card-top td.subtype-cell {
     text-align: right;
-    font-size: 6.5pt;
+    font-size: 8pt;
     font-weight: 700;
     color: #666666;
     letter-spacing: 0.05em;
@@ -416,7 +416,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
 
   .meta-pill {
     display: inline-block;
-    font-size: 6.5pt;
+    font-size: 8pt;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -429,18 +429,18 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   .card-title {
     font-size: 9.2pt;
     font-weight: 800;
-    line-height: 1.06;
+    line-height: 1.04;
     color: #222222;
     text-align: center;
     background: #eceae4;
     border-top: 0.6pt solid #585858;
     border-bottom: 0.6pt solid #585858;
-    padding: 1.4pt 1.5pt;
-    margin-bottom: 1.8pt;
+    padding: 1.2pt 1.4pt;
+    margin-bottom: 1.4pt;
   }
 
   .req-line {
-    font-size: 6.2pt;
+    font-size: 8pt;
     font-style: italic;
     color: #666666;
     text-align: center;
@@ -449,8 +449,8 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
 
   .path {
     border: 0.45pt solid #cccccc;
-    padding: 1.6pt 1.8pt 1.4pt;
-    margin-bottom: 1.6pt;
+    padding: 1.2pt 1.6pt 1pt;
+    margin-bottom: 1.2pt;
     background: #ffffff;
   }
 
@@ -463,15 +463,15 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   }
 
   .check-line {
-    font-size: 6.2pt;
+    font-size: 8pt;
     font-weight: 700;
     color: #666666;
     margin-bottom: 1pt;
   }
 
   .hook-text {
-    font-size: 7pt;
-    line-height: 1.11;
+    font-size: 8pt;
+    line-height: 1.10;
     color: #2f2f2f;
     margin-bottom: 1.4pt;
   }
