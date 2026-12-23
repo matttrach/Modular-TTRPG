@@ -5,7 +5,6 @@ import (
 	"html/template"
 	"io"
 	"sort"
-	"strings"
 )
 
 func layerRank(layer Layer) int {
@@ -136,12 +135,7 @@ func RenderPrintableHTML(w io.Writer, cards []HookCard) error {
 		}
 		var paths []printPath
 		for _, p := range c.Paths {
-			checkLine := ""
-			if p.Check != "" && p.DC > 0 {
-				checkLine = fmt.Sprintf("DC %d · %s", p.DC, displayTarget(p.Check))
-			} else if p.Check != "" {
-				checkLine = displayTarget(p.Check)
-			}
+
 			sortedMods := make([]Modifier, len(p.Modifiers))
 			copy(sortedMods, p.Modifiers)
 			sort.SliceStable(sortedMods, func(i, j int) bool {
@@ -173,9 +167,22 @@ func RenderPrintableHTML(w io.Writer, cards []HookCard) error {
 					IsNeg:    false,
 				})
 			}
+			if p.Check != "" && p.DC > 0 {
+				mods = append(mods, printMod{
+					Label:    fmt.Sprintf("DC %d · %s", p.DC, displayTarget(p.Check)),
+					Category: "check",
+					IsNeg:    false,
+				})
+			} else if p.Check != "" {
+				mods = append(mods, printMod{
+					Label:    displayTarget(p.Check),
+					Category: "check",
+					IsNeg:    false,
+				})
+			}
 			paths = append(paths, printPath{
 				Name:          p.Name,
-				CheckLine:     checkLine,
+				CheckLine:     "",
 				CharacterHook: p.CharacterHook,
 				Modifiers:     mods,
 			})
@@ -184,13 +191,7 @@ func RenderPrintableHTML(w io.Writer, cards []HookCard) error {
 			ID:          c.ID,
 			Title:       c.Title,
 			ActBadge:    actLabel,
-			Subtype:     func() string {
-				st := strings.ToUpper(c.Subtype)
-				if st == "EVENT" {
-					return ""
-				}
-				return st
-			}(),
+			Subtype:     "",
 			Requirement: c.Requirement,
 			Paths:       paths,
 		})
@@ -455,8 +456,8 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
 
   .path {
     border: 0.45pt solid #cccccc;
-    padding: 0.9pt 1.4pt 0.7pt;
-    margin-bottom: 0.9pt;
+    padding: 0.75pt 1.2pt 0.55pt;
+    margin-bottom: 0.75pt;
     background: #ffffff;
   }
 
@@ -503,8 +504,8 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     font-size: 8pt;
     font-weight: 700;
     line-height: 1.02;
-    padding: 0.25pt 1.4pt;
-    margin: 0 0.8pt 0.8pt 0;
+    padding: 0.2pt 1.1pt;
+    margin: 0 0.6pt 0.6pt 0;
     border: 0.55pt solid #585858;
     background: #f5f5f5;
     color: #222222;
@@ -531,6 +532,12 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   .mod.align {
     border-color: #3f3f3f;
     background: #efefef;
+    color: #1f1f1f;
+  }
+
+  .mod.check {
+    border-color: #2b2b2b;
+    background: #ffffff;
     color: #1f1f1f;
   }
 
@@ -614,7 +621,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
               <h2 class="card-title">{{.Title}}</h2>
               {{range .Paths}}
               <div class="path">
-                <div class="path-name">{{.Name}}{{if .CheckLine}} <span class="check-line">{{.CheckLine}}</span>{{end}}</div>
+                <div class="path-name">{{.Name}}</div>
                 {{if .CharacterHook}}<p class="hook-text">{{.CharacterHook}}</p>{{end}}
                 <div class="mods">
                   {{range .Modifiers}}<span class="mod {{.Category}}{{if .IsNeg}} neg{{end}}">{{.Label}}</span>{{end}}
