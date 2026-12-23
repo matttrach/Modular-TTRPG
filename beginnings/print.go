@@ -184,7 +184,13 @@ func RenderPrintableHTML(w io.Writer, cards []HookCard) error {
 			ID:          c.ID,
 			Title:       c.Title,
 			ActBadge:    actLabel,
-			Subtype:     strings.ToUpper(c.Subtype),
+			Subtype:     func() string {
+				st := strings.ToUpper(c.Subtype)
+				if st == "EVENT" {
+					return ""
+				}
+				return st
+			}(),
 			Requirement: c.Requirement,
 			Paths:       paths,
 		})
