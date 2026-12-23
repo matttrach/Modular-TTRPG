@@ -1,0 +1,52 @@
+{
+  "id": "act1-rules-written-on-the-door",
+  "title": "Rules Written on the Door",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Obedient Learner",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Grew up meeting high household standards through steady discipline and rarely spoke out of turn."
+    },
+    {
+      "name": "Protector of Younger Kin",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Took on responsibility for others early, smoothing over strict demands so younger ones felt safe."
+    }
+  ]
+}

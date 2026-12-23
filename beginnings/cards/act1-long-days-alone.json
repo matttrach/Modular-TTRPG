@@ -1,0 +1,52 @@
+{
+  "id": "act1-long-days-alone",
+  "title": "Long Days Alone",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Daydreaming Wanderer",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Filled silent afternoons with wandering daydreams and restless curiosity about what lay beyond sight."
+    },
+    {
+      "name": "Detached Skeptic",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Treated other people's losses as weakness and left hurting neighbors without aid simply because helping felt inconvenient."
+    }
+  ]
+}

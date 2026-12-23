@@ -1,0 +1,72 @@
+{
+  "id": "act1-child-of-a-tinkers-burrow",
+  "title": "Child of a Tinker's Burrow",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Gnome",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Raised among inventive tinkerers, tearing up blueprints to improvise wild contraptions on a whim."
+    },
+    {
+      "name": "Halfling",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Hoarded clever spare parts and quietly sold faulty devices to desperate buyers for easy coin."
+    }
+  ]
+}

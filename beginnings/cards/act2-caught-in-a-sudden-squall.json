@@ -1,0 +1,62 @@
+{
+  "id": "act2-caught-in-a-sudden-squall",
+  "title": "Caught in a Sudden Squall",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Navigate by Careful Signs",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Mapped every turn by slope and wind while others panicked, guiding a steady return once the gusts eased."
+    },
+    {
+      "name": "Share Warmth and Wait It Out",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Huddled under one tattered cloak through a freezing night, keeping a shivering companion awake until morning."
+    }
+  ]
+}

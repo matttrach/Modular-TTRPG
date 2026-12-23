@@ -1,0 +1,72 @@
+{
+  "id": "act2-turned-away-at-the-door",
+  "title": "Turned Away at the Door",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Prepare Until They Cannot Refuse",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Took a sharp rejection quietly, spent months sharpening every weak spot, and returned ready to pass cleanly."
+    },
+    {
+      "name": "Ruin the Chosen Candidate",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Sabotaged the work of the candidate picked over you, ruining their chance just so the seat would open again."
+    }
+  ]
+}

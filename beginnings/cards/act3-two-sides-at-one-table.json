@@ -1,0 +1,82 @@
+{
+  "id": "act3-two-sides-at-one-table",
+  "title": "Two Sides at One Table",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Seal a Fair, Binding Truce",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Brokered your first major truce with clear terms both sides respected long after the ink dried."
+    },
+    {
+      "name": "Rig the Terms to Ruin Them",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Smiled across the table while slipping ruinous penalties into the agreement, stripping a trusting partner of everything."
+    }
+  ]
+}

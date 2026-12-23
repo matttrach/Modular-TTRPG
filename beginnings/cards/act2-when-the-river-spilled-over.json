@@ -1,0 +1,62 @@
+{
+  "id": "act2-when-the-river-spilled-over",
+  "title": "When the River Spilled Over",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Guide Everyone to High Ground",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Called out clear orders and paced a careful line up to high ground before the rushing water crested."
+    },
+    {
+      "name": "Haul the Stranded Clear",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Waded back into waist-deep current to haul a trapped neighbor up onto dry stone."
+    }
+  ]
+}

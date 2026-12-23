@@ -1,0 +1,62 @@
+{
+  "id": "act2-a-simple-delivery",
+  "title": "A Simple Delivery",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Take a Wild Shortcut",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Cut the delivery time in half by dashing over back alleys and low walls, arriving breathless and beaming."
+    },
+    {
+      "name": "Pocket the Payment and Walk",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Took an urgent packet and advance pay from a desperate household, then dumped the errand and kept every coin."
+    }
+  ]
+}

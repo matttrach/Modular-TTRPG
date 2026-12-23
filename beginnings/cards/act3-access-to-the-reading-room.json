@@ -1,0 +1,82 @@
+{
+  "id": "act3-access-to-the-reading-room",
+  "title": "Access to the Reading Room",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Preserve Forgotten Knowledge",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Earned formal standing by carefully indexing fragile records so vital knowledge would survive another generation."
+    },
+    {
+      "name": "Bury a Rival's Career",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Falsified a rival scholar's findings to have them cast out in disgrace and claim their seat for yourself."
+    }
+  ]
+}

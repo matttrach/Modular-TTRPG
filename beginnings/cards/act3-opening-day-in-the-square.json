@@ -1,0 +1,82 @@
+{
+  "id": "act3-opening-day-in-the-square",
+  "title": "Opening Day in the Square",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Keep Ironclad Books and Hours",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Built a rock-solid practice through exact accounts, fair contracts, and unwavering daily discipline."
+    },
+    {
+      "name": "Corner the Market Through Ruin",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Drove honest small competitors out of business through intimidation and cutthroat rumor until yours was the only door left."
+    }
+  ]
+}

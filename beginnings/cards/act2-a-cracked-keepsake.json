@@ -1,0 +1,72 @@
+{
+  "id": "act2-a-cracked-keepsake",
+  "title": "A Cracked Keepsake",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Confess Immediately",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Returned a cracked or missing item right away and vowed never to dodge the cost of a mistake."
+    },
+    {
+      "name": "Repair It Yourself",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Spent long nights searching and mending a damaged keepsake before returning it with gratitude."
+    }
+  ]
+}

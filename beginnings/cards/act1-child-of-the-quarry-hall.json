@@ -1,0 +1,92 @@
+{
+  "id": "act1-child-of-the-quarry-hall",
+  "title": "Child of the Quarry Hall",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Mountain Dwarf",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Grew up honoring strict stonecraft traditions and predictable routines at the quarry hall."
+    },
+    {
+      "name": "Orc",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Raised alongside heavy quarry crews, using their strength to spare weaker workers from harm."
+    }
+  ]
+}

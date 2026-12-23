@@ -1,0 +1,62 @@
+{
+  "id": "act1-child-of-the-rolling-hills",
+  "title": "Child of the Rolling Hills",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Wood Elf",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Roamed open pastures far from walls or decrees, valuing freedom and unscheduled days above all."
+    },
+    {
+      "name": "Hill Dwarf",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Tended small hillside terraces and shared harvests freely with travelers passing through."
+    }
+  ]
+}

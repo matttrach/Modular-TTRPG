@@ -1,0 +1,62 @@
+{
+  "id": "act2-footsteps-beyond-the-bell",
+  "title": "Footsteps Beyond the Bell",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Serve the Penalty Quietly",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Got caught breaking curfew and took the extra duty calmly, earning back lost trust step by step."
+    },
+    {
+      "name": "Trade Someone's Name",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Sold out an innocent bystander and cornered a weaker witness into silence so someone else took the harsh penalty for your mistake."
+    }
+  ]
+}

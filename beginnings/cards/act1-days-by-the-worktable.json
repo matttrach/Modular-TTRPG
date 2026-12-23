@@ -1,0 +1,52 @@
+{
+  "id": "act1-days-by-the-worktable",
+  "title": "Days by the Worktable",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Strict Apprentice",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Held to exacting standards in a demanding workshop where mistakes were never lightly forgiven."
+    },
+    {
+      "name": "Bitter Rival",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Ruined a struggling rival's finished work on purpose so their household lost the payment it depended on."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "act3-a-finding-nobody-expected",
+  "title": "A Finding Nobody Expected",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Verify and Record Every Detail",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Tested every angle twice and documented the find cleanly so nobody could doubt or misuse the proof."
+    },
+    {
+      "name": "Sell Dangerous Secrets for Profit",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Knowingly sold a hazardous discovery to a ruthless buyer eager to exploit innocent people, purely for the gold."
+    }
+  ]
+}

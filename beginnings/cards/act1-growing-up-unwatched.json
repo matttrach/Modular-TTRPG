@@ -1,0 +1,52 @@
+{
+  "id": "act1-growing-up-unwatched",
+  "title": "Growing Up Unwatched",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Self-Taught Steward",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
+      ],
+      "character_hook": "With little hand-holding, invented strict daily habits to stay steady, capable, and accountable."
+    },
+    {
+      "name": "Steady Companion",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Learned independence early and chose to be the dependable presence that others could lean on."
+    }
+  ]
+}

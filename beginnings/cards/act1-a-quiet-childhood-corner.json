@@ -1,0 +1,52 @@
+{
+  "id": "act1-a-quiet-childhood-corner",
+  "title": "A Quiet Childhood Corner",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Patient Observer",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Spent quiet years watching the seasons turn and ordering scattered thoughts into careful understanding."
+    },
+    {
+      "name": "Gentle Watcher",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Found peace in stillness and carried a gentle, attentive concern for anyone passing nearby."
+    }
+  ]
+}

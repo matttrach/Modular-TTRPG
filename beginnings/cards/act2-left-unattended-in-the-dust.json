@@ -1,0 +1,62 @@
+{
+  "id": "act2-left-unattended-in-the-dust",
+  "title": "Left Unattended in the Dust",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Turn It Over Intact",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Discovered something unusual and handed it over unspoiled, though the memory of it still tugs at your thoughts."
+    },
+    {
+      "name": "Return It to Its Owner",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Tracked down the rightful owner of a strange find despite risk, making an unexpected ally."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "act2-a-place-by-the-master",
+  "title": "A Place by the Master",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Master the Fundamentals",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Earned a mentor's quiet pride by memorizing every basic rule and practicing until the work felt effortless."
+    },
+    {
+      "name": "Care for an Aging Teacher",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Stayed loyal through an aging mentor's hardest season, keeping their workshop running with gentle care."
+    }
+  ]
+}

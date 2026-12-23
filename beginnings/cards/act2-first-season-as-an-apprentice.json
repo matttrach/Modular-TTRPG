@@ -1,0 +1,62 @@
+{
+  "id": "act2-first-season-as-an-apprentice",
+  "title": "First Season as an Apprentice",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Bend the Method Your Way",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Amazed and exasperated a patient teacher by tossing half the manual aside and inventing a wilder method that worked."
+    },
+    {
+      "name": "Take Credit and Walk Out",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Copied a trusting mentor's finest work, took the credit for yourself, and left them unable to pay their debts."
+    }
+  ]
+}

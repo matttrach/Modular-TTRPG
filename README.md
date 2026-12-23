@@ -39,7 +39,7 @@ go test -v ./...
 Validate a single Hook card:
 
 ```bash
-go run ./beginnings/cmd/checkhooks -card beginnings/cards/act1-born-human-1.json
+go run ./beginnings/cmd/checkhooks -card beginnings/cards/act1-child-of-a-river-town.json
 ```
 
 Validate and analyze the entire `beginnings/cards/` directory (strict, zero warnings):

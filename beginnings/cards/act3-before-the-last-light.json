@@ -1,0 +1,82 @@
+{
+  "id": "act3-before-the-last-light",
+  "title": "Before the Last Light",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Improvise a Daring Extraction",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Scrapped the slow rescue plan and pulled everyone out with a wild rope-and-counterweight gamble."
+    },
+    {
+      "name": "Save the Valuables, Leave the Trapped",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Walked out carrying precious cargo instead of helping a trapped companion, then lied that they were already lost."
+    }
+  ]
+}

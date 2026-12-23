@@ -1,0 +1,62 @@
+{
+  "id": "act1-left-to-find-your-own-way",
+  "title": "Left to Find Your Own Way",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Free-Roaming Youth",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Given broad freedom and few rules, learning to trust personal instincts from an early age."
+    },
+    {
+      "name": "Self-First Tactician",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Used anyone softer as a stepping stone, abandoning companions in real trouble the moment helping them stopped paying off."
+    }
+  ]
+}

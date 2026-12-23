@@ -1,0 +1,52 @@
+{
+  "id": "act1-counting-coins-at-dusk",
+  "title": "Counting Coins at Dusk",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Ledger Keeper",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Kept tidy records and honest weights, trusting order and fair measure to build lasting respect."
+    },
+    {
+      "name": "Fair Broker",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deduction",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Tried to ensure every trade left both sides better off, valuing goodwill over a quick profit."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "act3-the-journeymans-bench",
+  "title": "The Journeyman's Bench",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Invent a Bold New Design",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Shocked traditionalists by earning journeyman rank with a bold, rule-breaking design no one else dared attempt."
+    },
+    {
+      "name": "Build Free Repairs for the Struggling",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Used your new journeyman standing to mend essentials for families who couldn't pay full price."
+    }
+  ]
+}

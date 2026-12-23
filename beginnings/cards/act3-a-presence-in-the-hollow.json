@@ -1,0 +1,92 @@
+{
+  "id": "act3-a-presence-in-the-hollow",
+  "title": "A Presence in the Hollow",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Outwit It With a Wild Trap",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Skipped brute force and sent a hulking foe tumbling into a clever, hastily rigged snare."
+    },
+    {
+      "name": "Overthrow a Gentle Guardian",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Drove out a gentle creature defending its young just to claim the quiet den and prize it protected."
+    }
+  ]
+}

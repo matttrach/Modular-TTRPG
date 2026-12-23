@@ -76,62 +76,26 @@ Every Story Hook card across the deck must have a **unique title** (enforced as 
 
 ## Card Directory Convention (`beginnings/cards/`)
 
-Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed with the card's Act in lowercase `kebab-case` (`act<N>-<slug>-<variant>.json` when multiple hooks share a title/theme, e.g., `act1-born-human-1.json` / `act1-born-human-2.json`).
+Store one Story Hook card per JSON file inside `beginnings/cards/`, named to match its Act and unique neutral circumstance `title` in lowercase `kebab-case` (`act<N>-<kebab-slug-of-title>.json`, with matching `"id": "act<N>-<kebab-slug-of-title>"`, e.g., `act1-child-of-a-river-town.json`).
 
 **Deck-Size Norm:** Each Act targets **36 cards** (3 categories × 12 cards each, 6 themes × 2 opposite-orthogonal cards per theme).
 
 `beginnings/cards/` holds the **complete 108-card validated *Beginnings* deck** (**36 Act I + 36 Act II + 36 Act III**, 216 paths), balanced **54 Law / 54 Chaos / 54 Good / 54 Evil**, with **0 errors** (strict zero-warning validation) and full symmetric coverage across **all 3 Status Pools**, **all 9 Attributes**, and **all 18 Skills**:
 
 ### Act I — Child (36 cards, 3 categories)
-1. **Nature (`act1-born-*`, 12 cards):** Neutral birth circumstances with **2 distinct heritage paths per card** (`24` paths total: **Human** × `4` spanning `Law`/`Chaos`/`Good`/`Evil`, plus `10` heritages × `2` paths each pairing a classic lean with an unconventional twist — Dark Elf, Gnome, Half-Elf, Half-Orc, Halfling, High Elf, Hill Dwarf, Mountain Dwarf, Orc, Wood Elf)
-2. **Environment / Socioeconomic (`act1-upbringing-*`, 12 cards):** Artisan, Laborer, Merchant, Noble, Traveler, Ward
-3. **Nurture (`act1-nurture-*`, 12 cards):** Independent, Mentor, Rivalry, Solitary, Strict, Warm
+1. **Nature (12 cards):** Neutral birth circumstances with **2 distinct heritage paths per card** (`24` paths total: **Human** × `4` spanning `Law`/`Chaos`/`Good`/`Evil`, plus `10` heritages × `2` paths each pairing a classic lean with an unconventional twist — Dark Elf, Gnome, Half-Elf, Half-Orc, Halfling, High Elf, Hill Dwarf, Mountain Dwarf, Orc, Wood Elf)
+2. **Environment / Socioeconomic (12 cards):** Artisan, Laborer, Merchant, Noble, Traveler, Ward (`2` cards each)
+3. **Nurture (12 cards):** Independent, Mentor, Rivalry, Solitary, Strict, Warm (`2` cards each)
 
 ### Act II — Adolescent (36 cards, 3 categories)
-1. **Trouble & Overconfidence (12 cards):**
-   - `act2-after-curfew-{1,2}.json` — `1: C+G | 2: L+E`
-   - `act2-bad-wager-{1,2}.json` — `1: C+E | 2: L+G`
-   - `act2-borrowed-thing-{1,2}.json` — `1: L+G | 2: C+E`
-   - `act2-forbidden-place-{1,2}.json` — `1: C+G | 2: L+E`
-   - `act2-found-secret-{1,2}.json` — `1: L+G | 2: C+E`
-   - `act2-outmatched-contest-{1,2}.json` — `1: L+E | 2: C+G`
-2. **Danger & Escape (12 cards):**
-   - `act2-collapsing-structure-{1,2}.json` — `1: L+E | 2: C+G`
-   - `act2-lost-in-storm-{1,2}.json` — `1: L+G | 2: C+E`
-   - `act2-night-ambush-{1,2}.json` — `1: C+E | 2: L+G`
-   - `act2-rising-flood-{1,2}.json` — `1: L+G | 2: C+E`
-   - `act2-wild-beast-{1,2}.json` — `1: C+G | 2: L+E`
-   - `act2-wildfire-{1,2}.json` — `1: C+G | 2: L+E`
-3. **Early Craft & Proving Yourself (12 cards):**
-   - `act2-borrowed-workshop-{1,2}.json` — `1: C+G | 2: L+E`
-   - `act2-failed-audition-{1,2}.json` — `1: L+E | 2: C+G`
-   - `act2-first-apprenticeship-{1,2}.json` — `1: L+G | 2: C+E`
-   - `act2-first-errand-{1,2}.json` — `1: L+G | 2: C+E`
-   - `act2-prove-yourself-{1,2}.json` — `1: C+G | 2: L+E`
-   - `act2-unlicensed-trade-{1,2}.json` — `1: C+E | 2: L+G`
+1. **Trouble & Overconfidence (12 cards):** After Curfew, Bad Wager, Borrowed Thing, Forbidden Place, Found Secret, Outmatched Contest (`2` cards each)
+2. **Danger & Escape (12 cards):** Collapsing Structure, Lost in Storm, Night Ambush, Rising Flood, Wild Beast, Wildfire (`2` cards each)
+3. **Early Craft & Proving Yourself (12 cards):** Borrowed Workshop, Failed Audition, First Apprenticeship, First Errand, Prove Yourself, Unlicensed Trade (`2` cards each)
 
 ### Act III — Young Adult (36 cards, 3 categories)
-1. **Established Professions (12 cards):**
-   - `act3-first-office-{1,2}.json` — `1: C+E | 2: L+G`
-   - `act3-guild-member-{1,2}.json` — `1: L+G | 2: C+E`
-   - `act3-journeyman-craft-{1,2}.json` — `1: L+E | 2: C+G`
-   - `act3-own-practice-{1,2}.json` — `1: C+G | 2: L+E`
-   - `act3-scholar-initiate-{1,2}.json` — `1: L+E | 2: C+G`
-   - `act3-sworn-knight-{1,2}.json` — `1: L+G | 2: C+E`
-2. **First Achievements (12 cards):**
-   - `act3-first-acclaim-{1,2}.json` — `1: C+G | 2: L+E`
-   - `act3-first-bargain-{1,2}.json` — `1: L+E | 2: C+G`
-   - `act3-first-discovery-{1,2}.json` — `1: C+G | 2: L+E`
-   - `act3-first-masterwork-{1,2}.json` — `1: L+E | 2: C+G`
-   - `act3-first-rescue-{1,2}.json` — `1: L+G | 2: C+E`
-   - `act3-first-victory-{1,2}.json` — `1: L+G | 2: C+E`
-3. **Things Defeated (12 cards):**
-   - `act3-defeated-blockade-{1,2}.json` — `1: L+G | 2: C+E`
-   - `act3-defeated-curse-{1,2}.json` — `1: L+E | 2: C+G`
-   - `act3-defeated-monster-{1,2}.json` — `1: L+G | 2: C+E`
-   - `act3-defeated-rival-{1,2}.json` — `1: C+E | 2: L+G`
-   - `act3-defeated-overseer-{1,2}.json` — `1: C+G | 2: L+E`
-   - `act3-defeated-shadow-{1,2}.json` — `1: L+E | 2: C+G`
+1. **Established Professions (12 cards):** First Office, Guild Member, Journeyman Craft, Own Practice, Scholar Initiate, Sworn Knight (`2` cards each)
+2. **First Achievements (12 cards):** First Acclaim, First Bargain, First Discovery, First Masterwork, First Rescue, First Victory (`2` cards each)
+3. **Things Defeated (12 cards):** Blockade, Curse, Monster, Rival, Overseer, Shadow (`2` cards each)
 
 ## Balance Checker & Deck Analyzer (Go)
 
@@ -152,7 +116,7 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, prefixed wit
 Validate a single card file:
 
 ```bash
-go run ./beginnings/cmd/checkhooks -card beginnings/cards/act1-born-human-1.json
+go run ./beginnings/cmd/checkhooks -card beginnings/cards/act1-child-of-a-river-town.json
 ```
 
 Validate and analyze the entire `beginnings/cards/` directory:

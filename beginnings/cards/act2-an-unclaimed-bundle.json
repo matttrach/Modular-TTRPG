@@ -1,0 +1,62 @@
+{
+  "id": "act2-an-unclaimed-bundle",
+  "title": "An Unclaimed Bundle",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Test It on Your Own",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Kept a mysterious find secret and tested it alone—nearly causing a disaster before learning one startling trick."
+    },
+    {
+      "name": "Sell It to the Highest Bidder",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Knowingly sold a dangerous find to someone eager to hurt others with it, pocketing the profit without a second thought."
+    }
+  ]
+}

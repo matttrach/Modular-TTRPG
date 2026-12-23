@@ -1,0 +1,52 @@
+{
+  "id": "act1-child-of-a-river-town",
+  "title": "Child of a River Town",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Human",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Grew up by the river locks learning town duties and relying on steady, written schedules."
+    },
+    {
+      "name": "Halfling",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Spent youth ferrying neighbors across high currents and looking out for folks with nobody else."
+    }
+  ]
+}

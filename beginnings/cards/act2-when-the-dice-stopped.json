@@ -1,0 +1,62 @@
+{
+  "id": "act2-when-the-dice-stopped",
+  "title": "When the Dice Stopped",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Pay the Debt in Full",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Lost a boastful wager and earned grudging respect by refusing to duck the terms."
+    },
+    {
+      "name": "Take the Blame for All",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Stepped forward to own the whole dare so younger companions wouldn't face the fallout."
+    }
+  ]
+}

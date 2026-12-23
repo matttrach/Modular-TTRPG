@@ -1,0 +1,72 @@
+{
+  "id": "act1-born-under-long-twilight",
+  "title": "Born Under Long Twilight",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "High Elf",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Slipped away from strict elder decrees to roam twilight ridges freely on their own terms."
+    },
+    {
+      "name": "Wood Elf",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Kept gentle watch over travelers beneath dusk boughs, reluctant to strike unless someone was endangered."
+    }
+  ]
+}

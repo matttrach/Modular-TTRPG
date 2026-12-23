@@ -8,6 +8,19 @@ import (
 	"strings"
 )
 
+func layerRank(layer Layer) int {
+	switch layer {
+	case LayerStatusPool:
+		return 0
+	case LayerAttribute:
+		return 1
+	case LayerSkill:
+		return 2
+	default:
+		return 3
+	}
+}
+
 // targetCategory returns the Character Sheet color/theme category for a target name:
 // "phys" (Crimson Red), "ment" (Slate Blue), or "emot" (Gold/Amber Yellow).
 func targetCategory(target string) string {
@@ -102,8 +115,20 @@ func RenderPrintableHTML(w io.Writer, cards []HookCard) error {
 			} else if p.Check != "" {
 				checkLine = p.Check
 			}
+			sortedMods := make([]Modifier, len(p.Modifiers))
+			copy(sortedMods, p.Modifiers)
+			sort.SliceStable(sortedMods, func(i, j int) bool {
+				li, lj := layerRank(sortedMods[i].Layer), layerRank(sortedMods[j].Layer)
+				if li != lj {
+					return li < lj
+				}
+				if sortedMods[i].Delta != sortedMods[j].Delta {
+					return sortedMods[i].Delta > sortedMods[j].Delta
+				}
+				return sortedMods[i].Target < sortedMods[j].Target
+			})
 			var mods []printMod
-			for _, m := range p.Modifiers {
+			for _, m := range sortedMods {
 				sign := "+"
 				if m.Delta < 0 {
 					sign = ""

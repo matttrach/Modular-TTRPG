@@ -1,0 +1,72 @@
+{
+  "id": "act3-admitted-to-a-guild",
+  "title": "Admitted to a Guild",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Uphold the Charter",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Took the formal oath seriously, earning trust as a dependable keeper of guild standards and fair practice."
+    },
+    {
+      "name": "Protect Smaller Members",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Leadership",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Used new voting standing to shield modest members from crushing dues and quiet bullying."
+    }
+  ]
+}

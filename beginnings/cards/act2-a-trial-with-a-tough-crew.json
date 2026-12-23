@@ -1,0 +1,72 @@
+{
+  "id": "act2-a-trial-with-a-tough-crew",
+  "title": "A Trial With a Tough Crew",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Pull Off a Bold Stunt",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Answered a tough crew's jeers with a wild, unorthodox stunt that silenced the room and earned a nod."
+    },
+    {
+      "name": "Stand Up for the Newcomer",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Stepped between a veteran crew and a nervous newcomer, proving your courage by refusing to join cruel hazing."
+    }
+  ]
+}

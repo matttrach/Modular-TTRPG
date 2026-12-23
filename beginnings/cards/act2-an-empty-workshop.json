@@ -1,0 +1,62 @@
+{
+  "id": "act2-an-empty-workshop",
+  "title": "An Empty Workshop",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Ask Permission First",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Offered extra cleanup chores in exchange for supervised evening access and never misplaced a single tool."
+    },
+    {
+      "name": "Strip the Tools and Frame the Junior",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Persuasion",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Stole valuable tools after closing and pinned the loss on a younger helper, costing them their place and pay."
+    }
+  ]
+}

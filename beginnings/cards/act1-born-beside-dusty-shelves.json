@@ -1,0 +1,62 @@
+{
+  "id": "act1-born-beside-dusty-shelves",
+  "title": "Born Beside Dusty Shelves",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Gnome",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Found comfort in quiet, ordered archive shelves where every volume had a fixed place and rule."
+    },
+    {
+      "name": "Dark Elf",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        }
+      ],
+      "character_hook": "An outcast from the depths who found quiet purpose mending books and helping young readers without judgment."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "act1-behind-tall-estate-walls",
+  "title": "Behind Tall Estate Walls",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Heir to Duty",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Grew up surrounded by strict expectations and formal lessons, carrying the weight of a family name."
+    },
+    {
+      "name": "Quiet Patron",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Used privilege and quiet study to support others whose voices were rarely heard."
+    }
+  ]
+}

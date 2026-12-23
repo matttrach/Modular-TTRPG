@@ -1,0 +1,52 @@
+{
+  "id": "act1-a-demanding-household",
+  "title": "A Demanding Household",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Quiet Rebel",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Chafed under constant oversight and learned to bend rigid schedules whenever no one was looking."
+    },
+    {
+      "name": "Perfectionist Critic",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Intimidation",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Took out harsh demands on younger, weaker peers, humiliating them over tiny flaws until they feared making a sound."
+    }
+  ]
+}

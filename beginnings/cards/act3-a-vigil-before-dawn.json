@@ -1,0 +1,72 @@
+{
+  "id": "act3-a-vigil-before-dawn",
+  "title": "A Vigil Before Dawn",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Swear to the Code",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Knelt to take a lifelong martial oath and stood up determined never to bend duty for convenience."
+    },
+    {
+      "name": "Shield Those Who Cannot Fight",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Defined your oath not by banners or rank, but by putting yourself between danger and the helpless."
+    }
+  ]
+}

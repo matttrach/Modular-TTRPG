@@ -1,0 +1,52 @@
+{
+  "id": "act1-following-the-caravan-track",
+  "title": "Following the Caravan Track",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Disciplined Guide",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Tracked miles, rations, and schedules strictly, keeping the group moving safely through changing seasons."
+    },
+    {
+      "name": "Shrewd Drifter",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Melee",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Accepted shelter from welcoming hosts only to slip out at dawn with the irreplaceable gear they relied on to get by."
+    }
+  ]
+}

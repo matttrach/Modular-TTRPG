@@ -1,0 +1,82 @@
+{
+  "id": "act3-the-final-polish",
+  "title": "The Final Polish",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Perfect Every Single Line",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Finished a first true masterwork worthy of lasting pride, meeting every strict standard without shortcuts."
+    },
+    {
+      "name": "Claim Another's Labor as Yours",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Stamped your own name on an apprentice's masterpiece and had them cast out penniless when they protested."
+    }
+  ]
+}

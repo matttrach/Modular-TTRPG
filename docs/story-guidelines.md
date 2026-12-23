@@ -51,8 +51,8 @@ Do **not** label merely unlawful, mischievous, blunt, or moody behavior as `Evil
 
 ## Act I–III Card Decks (`108` cards)
 
-- **Act I — Child (`36` cards):** Nature (`act1-born-*`, 12), Environment/Socioeconomic (`act1-upbringing-*`, 12), and Nurture (`act1-nurture-*`, 12).
-  - **Heritage-in-Path Origins (`act1-born-*`):** Origin cards name a neutral birth circumstance while each of the 2 paths represents a **distinct race/heritage** (**Human** is the only heritage spanning all `4` alignments; each of the other `10` heritages — High Elf, Wood Elf, Dark Elf, Mountain Dwarf, Hill Dwarf, Halfling, Gnome, Orc, Half-Elf, Half-Orc — appears on `2` paths pairing a traditional D&D lean with an unconventional twist).
+- **Act I — Child (`36` cards):** Nature (`12` cards), Environment/Socioeconomic (`12` cards), and Nurture (`12` cards).
+  - **Heritage-in-Path Origins (`12` Nature cards):** Origin cards name a neutral birth circumstance while each of the 2 paths represents a **distinct race/heritage** (**Human** is the only heritage spanning all `4` alignments; each of the other `10` heritages — High Elf, Wood Elf, Dark Elf, Mountain Dwarf, Hill Dwarf, Halfling, Gnome, Orc, Half-Elf, Half-Orc — appears on `2` paths pairing a traditional D&D lean with an unconventional twist).
 - **Act II — Adolescent (`36` cards):** Trouble & Overconfidence (12), Danger & Escape (12), and Early Craft & Proving Yourself (12).
 - **Act III — Young Adult (`36` cards):** Established Professions (12), First Achievements (12), and Things Defeated (12).
 

@@ -1,0 +1,92 @@
+{
+  "id": "act3-a-vote-in-the-hall",
+  "title": "A Vote in the Hall",
+  "act": 3,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Flout Stuffy Tradition",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Accepted the badge mostly for access, quietly bypassing stuffy guild red tape to get real work done."
+    },
+    {
+      "name": "Extort Struggling Dues-Payers",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Perception",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Abused guild enforcement rights to squeeze extra fees from struggling members who couldn't afford to fight back."
+    }
+  ]
+}

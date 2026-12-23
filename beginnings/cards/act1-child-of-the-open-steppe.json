@@ -1,0 +1,72 @@
+{
+  "id": "act1-child-of-the-open-steppe",
+  "title": "Child of the Open Steppe",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Half-Orc",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Roamed wide border grasslands untamed by camp rules or elders, valuing open skies over anyone's decree."
+    },
+    {
+      "name": "Human",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Saw the harsh steppe as a contest of leverage, taking pride in squeezing smaller camps for every advantage."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "act1-hauling-at-the-docks",
+  "title": "Hauling at the Docks",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Restless Fieldhand",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Always slipped away from strict chores as soon as work allowed, preferring open ground and unplanned days."
+    },
+    {
+      "name": "Hard-Driven Worker",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Dumped the heaviest, most dangerous work onto younger laborers and pocketed their share of the wages."
+    }
+  ]
+}

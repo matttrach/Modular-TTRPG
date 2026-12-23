@@ -1,0 +1,52 @@
+{
+  "id": "act1-summoned-to-the-parlor",
+  "title": "Summoned to the Parlor",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Wayward Scion",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Grew bored with stiff formality and slipped out of lessons to chase thrill and freedom."
+    },
+    {
+      "name": "Spoiled Heir",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Deception",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Used family rank to crush honest complaints and have poorer neighbors driven off whenever they stood in your way."
+    }
+  ]
+}

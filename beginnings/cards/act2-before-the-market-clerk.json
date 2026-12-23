@@ -1,0 +1,62 @@
+{
+  "id": "act2-before-the-market-clerk",
+  "title": "Before the Market Clerk",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Earn a Proper Stamp",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Put aside fast street coins to save up fees, keep honest books, and earn a legitimate right to trade."
+    },
+    {
+      "name": "Share Surplus With Neighbors",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Composure",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Traded fairly with struggling households and gave unsold essentials away rather than let them go to waste."
+    }
+  ]
+}

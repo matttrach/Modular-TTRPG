@@ -1,0 +1,52 @@
+{
+  "id": "act1-taken-in-by-strangers",
+  "title": "Taken In by Strangers",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Self-Reliant Youth",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Learned to slip past awkward notice and rely on quick instincts after losing an early home."
+    },
+    {
+      "name": "Guarded Survivor",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Cornered weaker youths and forced them to surrender what little they had, proving you would never be the helpless one again."
+    }
+  ]
+}

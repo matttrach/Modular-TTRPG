@@ -1,0 +1,92 @@
+{
+  "id": "act2-caught-after-curfew",
+  "title": "Caught After Curfew",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Run the Rooftops",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Turned a late-night chase into a laughing dash across dark eaves, barely slipping home unnoticed."
+    },
+    {
+      "name": "Draw the Watch Away",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Acrobatics",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Stepped into the lantern light on purpose so a friend could slip away untouched."
+    }
+  ]
+}

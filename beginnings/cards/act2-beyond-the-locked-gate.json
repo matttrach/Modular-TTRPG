@@ -1,0 +1,72 @@
+{
+  "id": "act2-beyond-the-locked-gate",
+  "title": "Beyond the Locked Gate",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Dare the Threshold",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Crept past a warning marker on a dare and saw something no youth was meant to witness."
+    },
+    {
+      "name": "Pull a Friend Back",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Fortitude",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Followed a reckless friend into a restricted place only to drag them back to safety."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "act2-cut-off-by-wildfire",
+  "title": "Cut Off by Wildfire",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Clear a Calm Firebreak",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Read the wind direction and dug a tight barrier of bare earth just wide enough for the blaze to turn aside."
+    },
+    {
+      "name": "Bolt the Shelter Shut",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Streetwise",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Tinkering",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Reached a damp stone cellar first and barred the door from inside—leaving coughing stragglers shut out in the drifting smoke."
+    }
+  ]
+}

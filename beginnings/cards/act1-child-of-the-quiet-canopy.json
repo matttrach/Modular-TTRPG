@@ -1,0 +1,92 @@
+{
+  "id": "act1-child-of-the-quiet-canopy",
+  "title": "Child of the Quiet Canopy",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "High Elf",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Devoted to old canopy customs and orderly seasonal watches that keep the realm predictable."
+    },
+    {
+      "name": "Hill Dwarf",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Arcana",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Traded timber for stone and relished driving unfair bargains that squeezed desperate neighbors."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "act1-sleeping-under-canvas",
+  "title": "Sleeping Under Canvas",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Restless Scout",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Always watching the horizon from camp to camp; rarely stayed in one place long enough to settle."
+    },
+    {
+      "name": "Warm Wayfarer",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Insight",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Grew up trading stories and kindness with strangers met along long, winding journeys."
+    }
+  ]
+}

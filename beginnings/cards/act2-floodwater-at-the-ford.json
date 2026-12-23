@@ -1,0 +1,62 @@
+{
+  "id": "act2-floodwater-at-the-ford",
+  "title": "Floodwater at the Ford",
+  "act": 2,
+  "subtype": "EVENT",
+  "paths": [
+    {
+      "name": "Ride the Current on Debris",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Clung to floating driftwood through swirling rapids and lunged onto a low bank with seconds to spare."
+    },
+    {
+      "name": "Take the Only Boat",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Aim",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Exertion",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Cut loose the only raft to save yourself, pushing weaker hands away and leaving others stranded in rising water."
+    }
+  ]
+}

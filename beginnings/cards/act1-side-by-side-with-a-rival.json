@@ -1,0 +1,52 @@
+{
+  "id": "act1-side-by-side-with-a-rival",
+  "title": "Side by Side With a Rival",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Measured Duelist",
+      "alignment": "Law",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Insisted on fair rules and clear scorekeeping, believing a victory only counts when earned cleanly."
+    },
+    {
+      "name": "Encouraging Sparring Partner",
+      "alignment": "Good",
+      "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "skill",
+          "target": "Focus",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Used friendly competition to bring out the best in peers rather than to put anyone down."
+    }
+  ]
+}
