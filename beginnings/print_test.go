@@ -34,6 +34,8 @@ func TestRenderPrintableHTML_FullDeck(t *testing.T) {
 		"width: 61mm;",
 		"height: 86mm;",
 		"width: 50mm;",
+		"font-size: 8pt;",
+		"&#43;1 DEX",
 		"Page 12 / 12",
 		"act3-a-petition-ignored",
 	} {
@@ -123,7 +125,7 @@ func TestRenderPrintableHTML_MatchesJSON(t *testing.T) {
 				if m.Delta < 0 {
 					sign = ""
 				}
-				label := fmt.Sprintf("%s%d %s", sign, m.Delta, m.Target)
+				label := fmt.Sprintf("%s%d %s", sign, m.Delta, displayTarget(m.Target))
 				if !strings.Contains(unescaped, label) {
 					t.Errorf("card %s path %q missing modifier %q in rendered HTML", c.ID, p.Name, label)
 				}

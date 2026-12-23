@@ -21,6 +21,34 @@ func layerRank(layer Layer) int {
 	}
 }
 
+// displayTarget maps the 9 core Attributes to their canonical 3-letter
+// Character Sheet abbreviations (docs/character-sheet.png) so pills stay
+// compact and readable at 8pt+. Status Pools and Skills remain verbatim.
+func displayTarget(target string) string {
+	switch target {
+	case "Strength":
+		return "STR"
+	case "Dexterity":
+		return "DEX"
+	case "Endurance":
+		return "END"
+	case "Intellect":
+		return "INT"
+	case "Wits":
+		return "WIT"
+	case "Resolve":
+		return "RES"
+	case "Charisma":
+		return "CHA"
+	case "Empathy":
+		return "EMP"
+	case "Presence":
+		return "PRE"
+	default:
+		return target
+	}
+}
+
 // targetCategory returns the Character Sheet color/theme category for a target name:
 // "phys" (Crimson Red), "ment" (Slate Blue), or "emot" (Gold/Amber Yellow).
 func targetCategory(target string) string {
@@ -133,7 +161,7 @@ func RenderPrintableHTML(w io.Writer, cards []HookCard) error {
 					sign = ""
 				}
 				mods = append(mods, printMod{
-					Label:    fmt.Sprintf("%s%d %s", sign, m.Delta, m.Target),
+					Label:    fmt.Sprintf("%s%d %s", sign, m.Delta, displayTarget(m.Target)),
 					Category: targetCategory(m.Target),
 					IsNeg:    m.Delta < 0,
 				})
@@ -346,27 +374,27 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     box-sizing: border-box;
     border: 0.5pt dashed #888888;
     border-radius: 0;
-    padding: 2.5mm;
+    padding: 2mm;
     vertical-align: top;
     background: #ffffff;
   }
 
   /* Double-line charcoal frame inset inside 2.5mm safe zone (56mm x 81mm live card area) */
   article.card {
-    width: 56mm;
-    height: 81mm;
-    border: 0.9pt solid #585858;
+    width: 57mm;
+    height: 82mm;
+    border: 0.8pt solid #585858;
     border-radius: 0;
-    padding: 1.5pt;
+    padding: 1.2pt;
     background: #ffffff;
     overflow: hidden;
   }
 
   .card-inner {
     height: 100%;
-    border: 0.4pt solid #999999;
+    border: 0.35pt solid #999999;
     border-radius: 0;
-    padding: 2.8pt 3.2pt 2pt;
+    padding: 2pt 2.2pt 1.5pt;
     position: relative;
     background: #ffffff;
   }
@@ -379,7 +407,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
 
   table.card-top td.subtype-cell {
     text-align: right;
-    font-size: 5.6pt;
+    font-size: 6.5pt;
     font-weight: 700;
     color: #666666;
     letter-spacing: 0.05em;
@@ -388,7 +416,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
 
   .meta-pill {
     display: inline-block;
-    font-size: 5.6pt;
+    font-size: 6.5pt;
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -399,20 +427,20 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   }
 
   .card-title {
-    font-size: 8.8pt;
+    font-size: 9.2pt;
     font-weight: 800;
-    line-height: 1.10;
+    line-height: 1.06;
     color: #222222;
     text-align: center;
     background: #eceae4;
     border-top: 0.6pt solid #585858;
     border-bottom: 0.6pt solid #585858;
-    padding: 2pt 2pt;
-    margin-bottom: 2.2pt;
+    padding: 1.4pt 1.5pt;
+    margin-bottom: 1.8pt;
   }
 
   .req-line {
-    font-size: 5.4pt;
+    font-size: 6.2pt;
     font-style: italic;
     color: #666666;
     text-align: center;
@@ -420,45 +448,45 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   }
 
   .path {
-    border: 0.5pt solid #cccccc;
-    padding: 2.3pt 2.6pt 2pt;
-    margin-bottom: 2.2pt;
+    border: 0.45pt solid #cccccc;
+    padding: 1.6pt 1.8pt 1.4pt;
+    margin-bottom: 1.6pt;
     background: #ffffff;
   }
 
   .path-name {
-    font-size: 7.4pt;
+    font-size: 8.2pt;
     font-weight: 800;
-    line-height: 1.12;
+    line-height: 1.06;
     color: #222222;
-    margin-bottom: 1.2pt;
+    margin-bottom: 1pt;
   }
 
   .check-line {
-    font-size: 5.4pt;
+    font-size: 6.2pt;
     font-weight: 700;
     color: #666666;
     margin-bottom: 1pt;
   }
 
   .hook-text {
-    font-size: 6.4pt;
-    line-height: 1.18;
+    font-size: 7pt;
+    line-height: 1.11;
     color: #2f2f2f;
-    margin-bottom: 2pt;
+    margin-bottom: 1.4pt;
   }
 
   .mods {
-    line-height: 1.28;
+    line-height: 1.15;
   }
 
   .mod {
     display: inline-block;
-    font-size: 5.6pt;
+    font-size: 8pt;
     font-weight: 700;
-    line-height: 1.1;
-    padding: 0.6pt 1.9pt;
-    margin: 0 1.2pt 1.3pt 0;
+    line-height: 1.02;
+    padding: 0.35pt 1.6pt;
+    margin: 0 1pt 1pt 0;
     border: 0.55pt solid #585858;
     background: #f5f5f5;
     color: #222222;
@@ -494,9 +522,9 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
 
   .card-foot {
     position: absolute;
-    right: 3pt;
-    bottom: 1.4pt;
-    font-size: 4.4pt;
+    right: 2pt;
+    bottom: 0.8pt;
+    font-size: 4pt;
     color: #888888;
     letter-spacing: 0.02em;
   }
