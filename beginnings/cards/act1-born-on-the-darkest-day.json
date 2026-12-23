@@ -6,16 +6,16 @@
   "paths": [
     {
       "name": "Mountain Dwarf",
-      "alignment": "Chaos",
+      "alignment": "Law",
       "modifiers": [
         {
           "layer": "status_pool",
-          "target": "Mind",
+          "target": "Body",
           "delta": 1
         },
         {
           "layer": "status_pool",
-          "target": "Body",
+          "target": "Mind",
           "delta": -1
         },
         {
@@ -25,34 +25,34 @@
         },
         {
           "layer": "attribute",
-          "target": "Presence",
+          "target": "Strength",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
           "delta": 1
         },
         {
           "layer": "attribute",
           "target": "Dexterity",
-          "delta": 1
-        },
-        {
-          "layer": "attribute",
-          "target": "Charisma",
           "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Athletics",
+          "target": "Exertion",
           "delta": 1
         }
       ],
-      "character_hook": "Entered the world on the longest winter night, slipping free of rigid clan watches to wander dark side-tunnels on their own terms."
+      "character_hook": "Entered the world on the longest winter night, honoring old hearth vows and disciplined watches until the sun returned."
     },
     {
-      "name": "Dark Elf",
-      "alignment": "Evil",
+      "name": "Orc",
+      "alignment": "Good",
       "modifiers": [
         {
           "layer": "status_pool",
-          "target": "Mind",
+          "target": "Body",
           "delta": 1
         },
         {
@@ -67,7 +67,7 @@
         },
         {
           "layer": "attribute",
-          "target": "Presence",
+          "target": "Strength",
           "delta": 1
         },
         {
@@ -77,16 +77,16 @@
         },
         {
           "layer": "attribute",
-          "target": "Empathy",
+          "target": "Charisma",
           "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Athletics",
+          "target": "Exertion",
           "delta": 1
         }
       ],
-      "character_hook": "Born beneath the deep solstice dark; treated shadow and long winter silence as cover to claim the best finds and push rivals aside."
+      "character_hook": "Born beneath the deep solstice dark; carried heavy firewood and stood quiet guard so weaker folk made it warmly through winter."
     }
   ]
 }

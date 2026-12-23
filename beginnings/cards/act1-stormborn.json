@@ -6,16 +6,16 @@
   "paths": [
     {
       "name": "Half-Orc",
-      "alignment": "Chaos",
+      "alignment": "Law",
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Strength",
+          "target": "Endurance",
           "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Endurance",
+          "target": "Resolve",
           "delta": 1
         },
         {
@@ -25,26 +25,21 @@
         },
         {
           "layer": "attribute",
-          "target": "Presence",
+          "target": "Wits",
           "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Aim",
+          "target": "Melee",
           "delta": 1
         }
       ],
-      "character_hook": "Born as a fierce breaking storm swept the open plains, growing up wild, restless, and impatient with walls or decrees."
+      "character_hook": "Born as a fierce breaking storm swept the land; met wind and rain with strict preparedness, steady watch, and unyielding order."
     },
     {
       "name": "Human",
-      "alignment": "Evil",
+      "alignment": "Good",
       "modifiers": [
-        {
-          "layer": "attribute",
-          "target": "Strength",
-          "delta": 1
-        },
         {
           "layer": "attribute",
           "target": "Endurance",
@@ -52,21 +47,26 @@
         },
         {
           "layer": "attribute",
-          "target": "Presence",
+          "target": "Resolve",
           "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Dexterity",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
           "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Aim",
+          "target": "Melee",
           "delta": 1
         }
       ],
-      "character_hook": "Arrived during a howling tempest that battered the camps; learned to treat chaos as leverage and press smaller folk for every advantage."
+      "character_hook": "Arrived during a howling tempest; learned early to stand calm beside frightened neighbors and shelter anyone caught in the storm."
     }
   ]
 }

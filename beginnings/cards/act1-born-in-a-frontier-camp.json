@@ -6,16 +6,16 @@
   "paths": [
     {
       "name": "Half-Orc",
-      "alignment": "Law",
+      "alignment": "Chaos",
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Endurance",
+          "target": "Strength",
           "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Resolve",
+          "target": "Endurance",
           "delta": 1
         },
         {
@@ -25,21 +25,26 @@
         },
         {
           "layer": "attribute",
-          "target": "Wits",
+          "target": "Presence",
           "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Melee",
+          "target": "Aim",
           "delta": 1
         }
       ],
-      "character_hook": "Kept camp gear, watch rotations, and signal lanterns strictly ordered so nothing caught them off guard."
+      "character_hook": "Grew up on restless camp outskirts, shrugging off watch rosters and camp decrees to roam the open frontier freely."
     },
     {
       "name": "Human",
-      "alignment": "Good",
+      "alignment": "Evil",
       "modifiers": [
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": 1
+        },
         {
           "layer": "attribute",
           "target": "Endurance",
@@ -47,26 +52,21 @@
         },
         {
           "layer": "attribute",
-          "target": "Resolve",
+          "target": "Presence",
           "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Empathy",
-          "delta": 1
-        },
-        {
-          "layer": "attribute",
-          "target": "Wits",
+          "target": "Dexterity",
           "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Melee",
+          "target": "Aim",
           "delta": 1
         }
       ],
-      "character_hook": "Stood calm watch on the camp perimeter, protecting weary travelers while avoiding needless fights."
+      "character_hook": "Treated the rough frontier camp as a contest of leverage, squeezing desperate travelers for favors and turning hard times to personal gain."
     }
   ]
 }
