@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Tore up the safe blueprint and poured wild originality into a piece nobody else could have imagined."
+      "character_hook": "Tore up the safe blueprint and poured wild originality into a piece nobody else could have imagined.",
+      "check": "Persuasion",
+      "dc": 17
     },
     {
       "name": "Gift It Where It's Needed Most",
@@ -66,7 +68,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Turned down a steep buyout so your finest work could go free to a struggling community that depended on it."
+      "character_hook": "Turned down a steep buyout so your finest work could go free to a struggling community that depended on it.",
+      "check": "Persuasion",
+      "dc": 17
     }
   ]
 }

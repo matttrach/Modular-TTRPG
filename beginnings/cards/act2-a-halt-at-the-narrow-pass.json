@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Set your back to a narrow gap and held the line steady until the ambushers decided you were too much trouble."
+      "character_hook": "Set your back to a narrow gap and held the line steady until the ambushers decided you were too much trouble.",
+      "check": "Melee",
+      "dc": 14
     },
     {
       "name": "Signal a Safe Retreat",
@@ -56,7 +58,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Caught the ambush a heartbeat early and quietly led every traveler around the trap before a blow fell."
+      "character_hook": "Caught the ambush a heartbeat early and quietly led every traveler around the trap before a blow fell.",
+      "check": "Melee",
+      "dc": 14
     }
   ]
 }

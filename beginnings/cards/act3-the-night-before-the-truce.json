@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Tossed aside stiff formalities and settled a simmering standoff with a bold joke and a shared handshake."
+      "character_hook": "Tossed aside stiff formalities and settled a simmering standoff with a bold joke and a shared handshake.",
+      "check": "Streetwise",
+      "dc": 17
     },
     {
       "name": "Give Ground for Lasting Harmony",
@@ -66,7 +68,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Gave up personal profit so a fragile truce could finally take root and spare ordinary families years of grief."
+      "character_hook": "Gave up personal profit so a fragile truce could finally take root and spare ordinary families years of grief.",
+      "check": "Streetwise",
+      "dc": 17
     }
   ]
 }

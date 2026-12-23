@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Entered a test far above your rank and stunned onlookers with one outrageous, improvised shot."
+      "character_hook": "Entered a test far above your rank and stunned onlookers with one outrageous, improvised shot.",
+      "check": "Persuasion",
+      "dc": 14
     },
     {
       "name": "Steady the Underdog",
@@ -56,7 +58,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Lost the top prize against seasoned rivals, yet turned a harsh defeat into camaraderie for everyone watching."
+      "character_hook": "Lost the top prize against seasoned rivals, yet turned a harsh defeat into camaraderie for everyone watching.",
+      "check": "Persuasion",
+      "dc": 14
     }
   ]
 }

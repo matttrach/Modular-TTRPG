@@ -39,7 +39,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Toppled the lantern, flung loose dirt, and vanished into the brush before the circle closed."
+      "character_hook": "Toppled the lantern, flung loose dirt, and vanished into the brush before the circle closed.",
+      "check": "Intimidation",
+      "dc": 15
     },
     {
       "name": "Steal the Only Mount",
@@ -66,7 +68,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Shoved a frightened traveler out of the saddle and rode off into the night, leaving them stranded before the ambushers."
+      "character_hook": "Shoved a frightened traveler out of the saddle and rode off into the night, leaving them stranded before the ambushers.",
+      "check": "Intimidation",
+      "dc": 15
     }
   ]
 }

@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Tested every angle twice and documented the find cleanly so nobody could doubt or misuse the proof."
+      "character_hook": "Tested every angle twice and documented the find cleanly so nobody could doubt or misuse the proof.",
+      "check": "Streetwise",
+      "dc": 17
     },
     {
       "name": "Sell Dangerous Secrets for Profit",
@@ -66,7 +68,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Knowingly sold a hazardous discovery to a ruthless buyer eager to exploit innocent people, purely for the gold."
+      "character_hook": "Knowingly sold a hazardous discovery to a ruthless buyer eager to exploit innocent people, purely for the gold.",
+      "check": "Streetwise",
+      "dc": 17
     }
-  ]
+  ],
+  "requirement": "Evil 2+"
 }

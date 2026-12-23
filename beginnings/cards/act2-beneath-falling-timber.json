@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Stayed calm beneath shifting timber, wedged a makeshift brace, and crawled out before the final drop."
+      "character_hook": "Stayed calm beneath shifting timber, wedged a makeshift brace, and crawled out before the final drop.",
+      "check": "Deduction",
+      "dc": 15
     },
     {
       "name": "Bar the Narrow Gap",
@@ -66,7 +68,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Slipped through the last opening and pulled loose stone across it to keep dust back—leaving someone behind trapped in the dark."
+      "character_hook": "Slipped through the last opening and pulled loose stone across it to keep dust back—leaving someone behind trapped in the dark.",
+      "check": "Deduction",
+      "dc": 15
     }
   ]
 }

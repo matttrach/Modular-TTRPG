@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Defeated a fierce rival strictly within the rules, leaving no doubt or bitterness over who earned the victory."
+      "character_hook": "Defeated a fierce rival strictly within the rules, leaving no doubt or bitterness over who earned the victory.",
+      "check": "Leadership",
+      "dc": 16
     },
     {
       "name": "End the Feud and Walk Away",
@@ -66,7 +68,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Won the decisive contest and immediately offered peace, choosing reconciliation over humiliation."
+      "character_hook": "Won the decisive contest and immediately offered peace, choosing reconciliation over humiliation.",
+      "check": "Leadership",
+      "dc": 16
     }
   ]
 }

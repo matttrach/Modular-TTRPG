@@ -138,9 +138,9 @@ func RenderPrintableHTML(w io.Writer, cards []HookCard) error {
 		for _, p := range c.Paths {
 			checkLine := ""
 			if p.Check != "" && p.DC > 0 {
-				checkLine = fmt.Sprintf("%s vs. DC %d", p.Check, p.DC)
+				checkLine = fmt.Sprintf("DC %d · %s", p.DC, displayTarget(p.Check))
 			} else if p.Check != "" {
-				checkLine = p.Check
+				checkLine = displayTarget(p.Check)
 			}
 			sortedMods := make([]Modifier, len(p.Modifiers))
 			copy(sortedMods, p.Modifiers)
@@ -402,7 +402,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   table.card-top {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 2pt;
+    margin-bottom: 1.2pt;
   }
 
   table.card-top td.subtype-cell {
@@ -435,8 +435,8 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     background: #eceae4;
     border-top: 0.6pt solid #585858;
     border-bottom: 0.6pt solid #585858;
-    padding: 1.2pt 1.4pt;
-    margin-bottom: 1.4pt;
+    padding: 0.9pt 1.2pt;
+    margin-bottom: 1.0pt;
   }
 
   .req-line {
@@ -449,35 +449,47 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
 
   .path {
     border: 0.45pt solid #cccccc;
-    padding: 1.2pt 1.6pt 1pt;
-    margin-bottom: 1.2pt;
+    padding: 0.9pt 1.4pt 0.7pt;
+    margin-bottom: 0.9pt;
     background: #ffffff;
   }
 
   .path-name {
     font-size: 8.2pt;
     font-weight: 800;
-    line-height: 1.06;
+    line-height: 1.04;
     color: #222222;
-    margin-bottom: 1pt;
+    margin-bottom: 0.8pt;
   }
 
   .check-line {
     font-size: 8pt;
     font-weight: 700;
-    color: #666666;
-    margin-bottom: 1pt;
+    color: #4a4a4a;
+    background: #f0eee8;
+    border: 0.45pt solid #888888;
+    padding: 0 1.8pt;
+    margin-left: 1.5pt;
+    white-space: nowrap;
+  }
+
+  .req-tag {
+    font-size: 8pt;
+    font-weight: 700;
+    color: #3f3f3f;
+    letter-spacing: 0.01em;
+    text-transform: none;
   }
 
   .hook-text {
     font-size: 8pt;
-    line-height: 1.10;
+    line-height: 1.06;
     color: #2f2f2f;
-    margin-bottom: 1.4pt;
+    margin-bottom: 0.9pt;
   }
 
   .mods {
-    line-height: 1.15;
+    line-height: 1.10;
   }
 
   .mod {
@@ -485,8 +497,8 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     font-size: 8pt;
     font-weight: 700;
     line-height: 1.02;
-    padding: 0.35pt 1.6pt;
-    margin: 0 1pt 1pt 0;
+    padding: 0.25pt 1.4pt;
+    margin: 0 0.8pt 0.8pt 0;
     border: 0.55pt solid #585858;
     background: #f5f5f5;
     color: #222222;
@@ -590,15 +602,13 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
               <table class="card-top">
                 <tr>
                   <td><span class="meta-pill">{{.ActBadge}}</span></td>
-                  <td class="subtype-cell">{{if .Subtype}}{{.Subtype}}{{end}}</td>
+                  <td class="subtype-cell">{{if .Requirement}}<span class="req-tag">Req: {{.Requirement}}</span>{{else if .Subtype}}{{.Subtype}}{{end}}</td>
                 </tr>
               </table>
               <h2 class="card-title">{{.Title}}</h2>
-              {{if .Requirement}}<div class="req-line">Requires: {{.Requirement}}</div>{{end}}
               {{range .Paths}}
               <div class="path">
-                <div class="path-name">{{.Name}}</div>
-                {{if .CheckLine}}<div class="check-line">Check: {{.CheckLine}}</div>{{end}}
+                <div class="path-name">{{.Name}}{{if .CheckLine}} <span class="check-line">{{.CheckLine}}</span>{{end}}</div>
                 {{if .CharacterHook}}<p class="hook-text">{{.CharacterHook}}</p>{{end}}
                 <div class="mods">
                   {{range .Modifiers}}<span class="mod {{.Category}}{{if .IsNeg}} neg{{end}}">{{.Label}}</span>{{end}}

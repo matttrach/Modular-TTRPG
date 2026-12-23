@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Lost a boastful wager and earned grudging respect by refusing to duck the terms."
+      "character_hook": "Lost a boastful wager and earned grudging respect by refusing to duck the terms.",
+      "check": "Leadership",
+      "dc": 14
     },
     {
       "name": "Take the Blame for All",
@@ -56,7 +58,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Stepped forward to own the whole dare so younger companions wouldn't face the fallout."
+      "character_hook": "Stepped forward to own the whole dare so younger companions wouldn't face the fallout.",
+      "check": "Streetwise",
+      "dc": 14
     }
-  ]
+  ],
+  "requirement": "Good 1+"
 }

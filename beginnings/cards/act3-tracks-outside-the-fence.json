@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Stood your ground and drove a dangerous creature far from settled paths so travelers could pass safely."
+      "character_hook": "Stood your ground and drove a dangerous creature far from settled paths so travelers could pass safely.",
+      "check": "Melee",
+      "dc": 18
     },
     {
       "name": "Spare the Creature and Guide It Home",
@@ -66,7 +68,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Subdued a frightened creature without cruelty and steered it back toward its own quiet territory."
+      "character_hook": "Subdued a frightened creature without cruelty and steered it back toward its own quiet territory.",
+      "check": "Melee",
+      "dc": 18
     }
-  ]
+  ],
+  "requirement": "Good 2+"
 }

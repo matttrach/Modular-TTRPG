@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Took an untested crawlspace through falling dust and tumbled out bruised into open air."
+      "character_hook": "Took an untested crawlspace through falling dust and tumbled out bruised into open air.",
+      "check": "Insight",
+      "dc": 15
     },
     {
       "name": "Dig Out a Companion",
@@ -56,7 +58,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Refused to bolt while another voice echoed inside, clawing rubble free until both of you stumbled clear."
+      "character_hook": "Refused to bolt while another voice echoed inside, clawing rubble free until both of you stumbled clear.",
+      "check": "Insight",
+      "dc": 15
     }
   ]
 }

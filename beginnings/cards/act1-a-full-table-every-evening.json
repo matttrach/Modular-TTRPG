@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Grew up surrounded by laughter and loose rules, free to chase curiosity and lively adventures."
+      "character_hook": "Grew up surrounded by laughter and loose rules, free to chase curiosity and lively adventures.",
+      "check": "Wits",
+      "dc": 12
     },
     {
       "name": "Open-Hearted Listener",
@@ -56,7 +58,9 @@
           "delta": -1
         }
       ],
-      "character_hook": "Learned early that listening matters more than winning an argument, drawing comfort from close bonds."
+      "character_hook": "Learned early that listening matters more than winning an argument, drawing comfort from close bonds.",
+      "check": "Wits",
+      "dc": 12
     }
   ]
 }

@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Grew up surrounded by strict expectations and formal lessons, carrying the weight of a family name."
+      "character_hook": "Grew up surrounded by strict expectations and formal lessons, carrying the weight of a family name.",
+      "check": "Resolve",
+      "dc": 12
     },
     {
       "name": "Quiet Patron",
@@ -56,7 +58,9 @@
           "delta": -1
         }
       ],
-      "character_hook": "Used privilege and quiet study to support others whose voices were rarely heard."
+      "character_hook": "Used privilege and quiet study to support others whose voices were rarely heard.",
+      "check": "Wits",
+      "dc": 12
     }
   ]
 }

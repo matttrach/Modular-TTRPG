@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Froze calmly behind cover, matched steady breathing to the quiet, and slipped back once the beast lost interest."
+      "character_hook": "Froze calmly behind cover, matched steady breathing to the quiet, and slipped back once the beast lost interest.",
+      "check": "Melee",
+      "dc": 14
     },
     {
       "name": "Leave a Distraction Behind",
@@ -56,7 +58,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Shoved a stumbling stranger straight into the creature's path and bolted cleanly while they screamed for help."
+      "character_hook": "Shoved a stumbling stranger straight into the creature's path and bolted cleanly while they screamed for help.",
+      "check": "Melee",
+      "dc": 14
     }
-  ]
+  ],
+  "requirement": "Evil 1+"
 }

@@ -116,10 +116,100 @@ func CheckCard(card HookCard) []Issue {
 		})
 	}
 
+	isHeritage := isHeritageOriginCard(card)
 	for _, p := range card.Paths {
+		issues = append(issues, checkPathDifficulty(card.Title, card.Act, isHeritage, p)...)
 		issues = append(issues, CheckPath(card.Title, budget, p)...)
 	}
 
+	return issues
+}
+
+var canonicalHeritages = map[string]bool{
+	"Human":          true,
+	"Dark Elf":       true,
+	"Gnome":          true,
+	"Half-Elf":       true,
+	"Half-Orc":       true,
+	"Halfling":       true,
+	"High Elf":       true,
+	"Hill Dwarf":     true,
+	"Mountain Dwarf": true,
+	"Orc":            true,
+	"Wood Elf":       true,
+}
+
+func isHeritageOriginCard(card HookCard) bool {
+	if card.Act != ActI || len(card.Paths) == 0 {
+		return false
+	}
+	for _, p := range card.Paths {
+		if !canonicalHeritages[p.Name] {
+			return false
+		}
+	}
+	return true
+}
+
+func checkPathDifficulty(cardTitle string, act Act, isHeritage bool, p HookPath) []Issue {
+	var issues []Issue
+	if isHeritage {
+		if p.Check != "" {
+			issues = append(issues, Issue{
+				CardTitle: cardTitle,
+				PathName:  p.Name,
+				Field:     "check",
+				Message:   fmt.Sprintf("Act I heritage origin cards are auto-choice and must not have a check (got %q)", p.Check),
+			})
+		}
+		if p.DC != 0 {
+			issues = append(issues, Issue{
+				CardTitle: cardTitle,
+				PathName:  p.Name,
+				Field:     "dc",
+				Message:   fmt.Sprintf("Act I heritage origin cards are auto-choice and must not have a DC (got %d)", p.DC),
+			})
+		}
+		return issues
+	}
+
+	if !attributeSet[p.Check] && !skillSet[p.Check] {
+		issues = append(issues, Issue{
+			CardTitle: cardTitle,
+			PathName:  p.Name,
+			Field:     "check",
+			Message:   fmt.Sprintf("rollable path check %q must be a valid Attribute or Skill", p.Check),
+		})
+	}
+	switch act {
+	case ActI:
+		if p.DC != 12 {
+			issues = append(issues, Issue{
+				CardTitle: cardTitle,
+				PathName:  p.Name,
+				Field:     "dc",
+				Message:   fmt.Sprintf("Act I event path DC must be 12 (got %d)", p.DC),
+			})
+		}
+	case ActII:
+		if p.DC != 14 && p.DC != 15 {
+			issues = append(issues, Issue{
+				CardTitle: cardTitle,
+				PathName:  p.Name,
+				Field:     "dc",
+				Message:   fmt.Sprintf("Act II path DC must be 14 or 15 (got %d)", p.DC),
+			})
+		}
+	case ActIII:
+		if p.DC < 16 || p.DC > 18 {
+			issues = append(issues, Issue{
+				CardTitle: cardTitle,
+				PathName:  p.Name,
+				Field:     "dc",
+				Message:   fmt.Sprintf("Act III path DC must be 16, 17, or 18 (got %d)", p.DC),
+			})
+		}
+	}
 	return issues
 }
 

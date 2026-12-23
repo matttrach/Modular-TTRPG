@@ -39,7 +39,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Answered a tough crew's jeers with a wild, unorthodox stunt that silenced the room and earned a nod."
+      "character_hook": "Answered a tough crew's jeers with a wild, unorthodox stunt that silenced the room and earned a nod.",
+      "check": "Melee",
+      "dc": 15
     },
     {
       "name": "Stand Up for the Newcomer",
@@ -66,7 +68,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Stepped between a veteran crew and a nervous newcomer, proving your courage by refusing to join cruel hazing."
+      "character_hook": "Stepped between a veteran crew and a nervous newcomer, proving your courage by refusing to join cruel hazing.",
+      "check": "Melee",
+      "dc": 15
     }
   ]
 }

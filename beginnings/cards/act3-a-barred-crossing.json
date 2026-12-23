@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Outlasted a tense standoff with stubborn discipline until the opposing side lowered its arms and retreated."
+      "character_hook": "Outlasted a tense standoff with stubborn discipline until the opposing side lowered its arms and retreated.",
+      "check": "Fortitude",
+      "dc": 16
     },
     {
       "name": "Open a Safe Passage for Everyone",
@@ -66,7 +68,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Ended a bitter blockade by finding common ground and leading stranded families safely through."
+      "character_hook": "Ended a bitter blockade by finding common ground and leading stranded families safely through.",
+      "check": "Fortitude",
+      "dc": 16
     }
-  ]
+  ],
+  "requirement": "Law 2+"
 }

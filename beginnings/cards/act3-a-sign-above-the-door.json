@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Skipped the fixed lease and built a thriving independent name moving wherever curiosity and coin led."
+      "character_hook": "Skipped the fixed lease and built a thriving independent name moving wherever curiosity and coin led.",
+      "check": "Streetwise",
+      "dc": 17
     },
     {
       "name": "Build a Trusted Neighborhood Haven",
@@ -66,7 +68,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Opened your doors with fair prices and an open hearth, becoming the first stop neighbors trust in hard times."
+      "character_hook": "Opened your doors with fair prices and an open hearth, becoming the first stop neighbors trust in hard times.",
+      "check": "Streetwise",
+      "dc": 17
     }
   ]
 }

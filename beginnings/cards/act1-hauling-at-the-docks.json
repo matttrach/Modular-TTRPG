@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Always slipped away from strict chores as soon as work allowed, preferring open ground and unplanned days."
+      "character_hook": "Always slipped away from strict chores as soon as work allowed, preferring open ground and unplanned days.",
+      "check": "Resolve",
+      "dc": 12
     },
     {
       "name": "Hard-Driven Worker",
@@ -56,7 +58,9 @@
           "delta": -1
         }
       ],
-      "character_hook": "Dumped the heaviest, most dangerous work onto younger laborers and pocketed their share of the wages."
+      "character_hook": "Dumped the heaviest, most dangerous work onto younger laborers and pocketed their share of the wages.",
+      "check": "Resolve",
+      "dc": 12
     }
   ]
 }

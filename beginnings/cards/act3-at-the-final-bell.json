@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Won your first serious contest through calm discipline and ended it the moment peace was secured."
+      "character_hook": "Won your first serious contest through calm discipline and ended it the moment peace was secured.",
+      "check": "Melee",
+      "dc": 17
     },
     {
       "name": "Spare Your Rival and Lift Them Up",
@@ -66,7 +68,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Extended a hand to a beaten opponent instead of rubbing it in, turning a bitter rival into a steady ally."
+      "character_hook": "Extended a hand to a beaten opponent instead of rubbing it in, turning a bitter rival into a steady ally.",
+      "check": "Melee",
+      "dc": 17
     }
-  ]
+  ],
+  "requirement": "Good 2+"
 }

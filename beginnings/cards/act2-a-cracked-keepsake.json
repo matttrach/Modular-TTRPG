@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Returned a cracked or missing item right away and vowed never to dodge the cost of a mistake."
+      "character_hook": "Returned a cracked or missing item right away and vowed never to dodge the cost of a mistake.",
+      "check": "Perception",
+      "dc": 14
     },
     {
       "name": "Repair It Yourself",
@@ -66,7 +68,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Spent long nights searching and mending a damaged keepsake before returning it with gratitude."
+      "character_hook": "Spent long nights searching and mending a damaged keepsake before returning it with gratitude.",
+      "check": "Perception",
+      "dc": 14
     }
-  ]
+  ],
+  "requirement": "Good 1+"
 }

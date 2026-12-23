@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Took the formal oath seriously, earning trust as a dependable keeper of guild standards and fair practice."
+      "character_hook": "Took the formal oath seriously, earning trust as a dependable keeper of guild standards and fair practice.",
+      "check": "Persuasion",
+      "dc": 16
     },
     {
       "name": "Protect Smaller Members",
@@ -66,7 +68,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Used new voting standing to shield modest members from crushing dues and quiet bullying."
+      "character_hook": "Used new voting standing to shield modest members from crushing dues and quiet bullying.",
+      "check": "Leadership",
+      "dc": 16
     }
   ]
 }

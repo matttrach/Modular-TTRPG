@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Grew up meeting high household standards through steady discipline and rarely spoke out of turn."
+      "character_hook": "Grew up meeting high household standards through steady discipline and rarely spoke out of turn.",
+      "check": "Resolve",
+      "dc": 12
     },
     {
       "name": "Protector of Younger Kin",
@@ -56,7 +58,9 @@
           "delta": -1
         }
       ],
-      "character_hook": "Took on responsibility for others early, smoothing over strict demands so younger ones felt safe."
+      "character_hook": "Took on responsibility for others early, smoothing over strict demands so younger ones felt safe.",
+      "check": "Resolve",
+      "dc": 12
     }
   ]
 }

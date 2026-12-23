@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Finished a first true masterwork worthy of lasting pride, meeting every strict standard without shortcuts."
+      "character_hook": "Finished a first true masterwork worthy of lasting pride, meeting every strict standard without shortcuts.",
+      "check": "Tinkering",
+      "dc": 18
     },
     {
       "name": "Claim Another's Labor as Yours",
@@ -76,7 +78,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Stamped your own name on an apprentice's masterpiece and had them cast out penniless when they protested."
+      "character_hook": "Stamped your own name on an apprentice's masterpiece and had them cast out penniless when they protested.",
+      "check": "Tinkering",
+      "dc": 18
     }
   ]
 }

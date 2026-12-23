@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Chased an odd rumor off the usual path and stumbled onto a genuine find before anyone else noticed."
+      "character_hook": "Chased an odd rumor off the usual path and stumbled onto a genuine find before anyone else noticed.",
+      "check": "Perception",
+      "dc": 16
     },
     {
       "name": "Share It Openly With Everyone",
@@ -66,7 +68,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Refused to hoard a breakthrough, opening your notes so everyone could benefit safely from what you found."
+      "character_hook": "Refused to hoard a breakthrough, opening your notes so everyone could benefit safely from what you found.",
+      "check": "Perception",
+      "dc": 16
     }
-  ]
+  ],
+  "requirement": "Chaos 2+"
 }

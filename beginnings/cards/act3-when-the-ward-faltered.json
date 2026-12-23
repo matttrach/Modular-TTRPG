@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Ignored careful warnings and shattered a creeping threat in one fearless, improvised stroke."
+      "character_hook": "Ignored careful warnings and shattered a creeping threat in one fearless, improvised stroke.",
+      "check": "Perception",
+      "dc": 18
     },
     {
       "name": "Take the Sting to Spare Another",
@@ -66,7 +68,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Stepped forward to end a spreading threat yourself so vulnerable neighbors would never have to face it."
+      "character_hook": "Stepped forward to end a spreading threat yourself so vulnerable neighbors would never have to face it.",
+      "check": "Perception",
+      "dc": 18
     }
-  ]
+  ],
+  "requirement": "Chaos 2+"
 }

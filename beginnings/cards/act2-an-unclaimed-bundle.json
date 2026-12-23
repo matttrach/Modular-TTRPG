@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Kept a mysterious find secret and tested it alone—nearly causing a disaster before learning one startling trick."
+      "character_hook": "Kept a mysterious find secret and tested it alone—nearly causing a disaster before learning one startling trick.",
+      "check": "Tinkering",
+      "dc": 15
     },
     {
       "name": "Sell It to the Highest Bidder",
@@ -56,7 +58,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Knowingly sold a dangerous find to someone eager to hurt others with it, pocketing the profit without a second thought."
+      "character_hook": "Knowingly sold a dangerous find to someone eager to hurt others with it, pocketing the profit without a second thought.",
+      "check": "Tinkering",
+      "dc": 15
     }
   ]
 }

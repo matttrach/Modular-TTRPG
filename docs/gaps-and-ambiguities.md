@@ -33,8 +33,8 @@ The 4 starter example cards in `beginnings/cards/` (`act1-born-orc.json`, `act1-
 
 - **Cap Overflow Handling:** When a card would push an Attribute above `18` or below `6` (or Status Max outside `7–13`, or Skill Rank above `+3`), the notebook mentions excess points are *"either wasted or redirected to another Attribute in the same category"*, without locking one option.
 - **Pity Margin / Anti-Bad-Luck Rule:** The notebook discussed granting `+2` after two consecutive failed rounds on the same Act slot, alongside spending a Fate token for **+2 Push**. The concise `Beginnings Ruleset & Fixed Act Budgets` markdown lists **Cycle**, **Hold**, and **Push (+2)**, but does not mention the pity margin.
-- **Act I `[ORIGIN]` Auto-Choice vs. Check:** Earlier notes split Act I into `[ORIGIN]` (no roll, max 1 Ancestry card) and `[EVENT]` (roll required). The concise ruleset summary omits this tag distinction.
-- **DC Calibration Table:** No finalized fixed DC table per Act is listed in the concise ruleset summary (earlier 1d10 discussions suggested `DC 12` for Act I events, `DC 14–15` for Act II, `DC 16–18` for Act III).
+- **Act I `[ORIGIN]` Auto-Choice vs. Check:** **[RESOLVED]** The 12 Act I heritage cards are auto-choice (no roll, empty `check`, omitted `dc`). The 24 Act I non-heritage event cards require a check at `DC 12`.
+- **DC Calibration Table:** **[RESOLVED]** Locked across all 108 cards (`1d10 + Stat/Skill`): Act I heritage cards auto-pass; Act I event cards `DC 12`; Act II cards `DC 14` or `DC 15`; Act III cards `DC 16`, `DC 17`, or `DC 18`.
 - **Alignment Resolution at End of Act III:** An earlier proposal suggested `0–1 = Neutral`, `2–3 = Aligned`, `4+ = Zealot/Paragon` based on net difference per axis (`|Law - Chaos|`, `|Good - Evil|`), with narrative permissions/gates. This was not re-confirmed in the concise ruleset summary.
 - **Simultaneous Path Failure / Reshuffle:** Clarify whether a failed check allows retrying a different card in the same round or strictly waits until the next round's reveal (`Player Count + 2` cards).
 

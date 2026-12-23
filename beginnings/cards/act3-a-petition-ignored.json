@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Exposed a pompous local warden through sharp wit and public mockery until they stepped down in embarrassment."
+      "character_hook": "Exposed a pompous local warden through sharp wit and public mockery until they stepped down in embarrassment.",
+      "check": "Streetwise",
+      "dc": 17
     },
     {
       "name": "Stand Up to an Unfair Boss",
@@ -66,7 +68,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Stood up to a harsh local overseer on behalf of mistreated workers and drove them out of the post peacefully."
+      "character_hook": "Stood up to a harsh local overseer on behalf of mistreated workers and drove them out of the post peacefully.",
+      "check": "Streetwise",
+      "dc": 17
     }
-  ]
+  ],
+  "requirement": "Good 2+"
 }

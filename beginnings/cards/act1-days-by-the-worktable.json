@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Held to exacting standards in a demanding workshop where mistakes were never lightly forgiven."
+      "character_hook": "Held to exacting standards in a demanding workshop where mistakes were never lightly forgiven.",
+      "check": "Wits",
+      "dc": 12
     },
     {
       "name": "Bitter Rival",
@@ -56,7 +58,9 @@
           "delta": -1
         }
       ],
-      "character_hook": "Ruined a struggling rival's finished work on purpose so their household lost the payment it depended on."
+      "character_hook": "Ruined a struggling rival's finished work on purpose so their household lost the payment it depended on.",
+      "check": "Wits",
+      "dc": 12
     }
   ]
 }

@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Took a sharp rejection quietly, spent months sharpening every weak spot, and returned ready to pass cleanly."
+      "character_hook": "Took a sharp rejection quietly, spent months sharpening every weak spot, and returned ready to pass cleanly.",
+      "check": "Intimidation",
+      "dc": 15
     },
     {
       "name": "Ruin the Chosen Candidate",
@@ -66,7 +68,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Sabotaged the work of the candidate picked over you, ruining their chance just so the seat would open again."
+      "character_hook": "Sabotaged the work of the candidate picked over you, ruining their chance just so the seat would open again.",
+      "check": "Intimidation",
+      "dc": 15
     }
-  ]
+  ],
+  "requirement": "Evil 1+"
 }

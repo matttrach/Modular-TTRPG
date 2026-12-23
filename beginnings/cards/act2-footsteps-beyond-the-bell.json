@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Got caught breaking curfew and took the extra duty calmly, earning back lost trust step by step."
+      "character_hook": "Got caught breaking curfew and took the extra duty calmly, earning back lost trust step by step.",
+      "check": "Fortitude",
+      "dc": 15
     },
     {
       "name": "Trade Someone's Name",
@@ -56,7 +58,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Sold out an innocent bystander and cornered a weaker witness into silence so someone else took the harsh penalty for your mistake."
+      "character_hook": "Sold out an innocent bystander and cornered a weaker witness into silence so someone else took the harsh penalty for your mistake.",
+      "check": "Fortitude",
+      "dc": 15
     }
   ]
 }

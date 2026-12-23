@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Earned a mentor's quiet pride by memorizing every basic rule and practicing until the work felt effortless."
+      "character_hook": "Earned a mentor's quiet pride by memorizing every basic rule and practicing until the work felt effortless.",
+      "check": "Insight",
+      "dc": 14
     },
     {
       "name": "Care for an Aging Teacher",
@@ -56,7 +58,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Stayed loyal through an aging mentor's hardest season, keeping their workshop running with gentle care."
+      "character_hook": "Stayed loyal through an aging mentor's hardest season, keeping their workshop running with gentle care.",
+      "check": "Insight",
+      "dc": 14
     }
   ]
 }

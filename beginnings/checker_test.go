@@ -25,11 +25,11 @@ func TestCheckCard_AlignmentPairRules(t *testing.T) {
 			Title: "Pair Test",
 			Act:   ActI,
 			Paths: []HookPath{
-				{Name: "P1", Alignment: a, Modifiers: []Modifier{
+				{Name: "P1", Alignment: a, Check: "Strength", DC: 12, Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Strength", Delta: 2},
 					{Layer: LayerSkill, Target: "Melee", Delta: 1},
 				}},
-				{Name: "P2", Alignment: b, Modifiers: []Modifier{
+				{Name: "P2", Alignment: b, Check: "Dexterity", DC: 12, Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Dexterity", Delta: 2},
 					{Layer: LayerSkill, Target: "Aim", Delta: 1},
 				}},
@@ -81,6 +81,8 @@ func TestCheckCard_BornAnOrcParity(t *testing.T) {
 			{
 				Name:      "Path A",
 				Alignment: AlignLaw,
+				Check:     "Strength",
+				DC:        12,
 				Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Strength", Delta: 2},
 					{Layer: LayerAttribute, Target: "Endurance", Delta: 2},
@@ -91,6 +93,8 @@ func TestCheckCard_BornAnOrcParity(t *testing.T) {
 			{
 				Name:      "Path B",
 				Alignment: AlignGood,
+				Check:     "Endurance",
+				DC:        12,
 				Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Endurance", Delta: 2},
 					{Layer: LayerAttribute, Target: "Empathy", Delta: 2},
@@ -172,6 +176,8 @@ func TestCheckCard_RejectsActIGateAndIllegalTuple(t *testing.T) {
 			{
 				Name:      "Illegal Tuple",
 				Alignment: AlignLaw,
+				Check:     "Strength",
+				DC:        12,
 				Modifiers: []Modifier{
 					// Net +2, but (1, 1, 1, 1, -2) is NOT in Act I's legal tuple menu.
 					{Layer: LayerAttribute, Target: "Strength", Delta: 1},
@@ -185,6 +191,8 @@ func TestCheckCard_RejectsActIGateAndIllegalTuple(t *testing.T) {
 			{
 				Name:      "Valid Path",
 				Alignment: AlignGood,
+				Check:     "Charisma",
+				DC:        12,
 				Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Charisma", Delta: 1},
 					{Layer: LayerAttribute, Target: "Empathy", Delta: 1},
@@ -377,5 +385,72 @@ func TestCheckCard_RejectsIdenticalPaths(t *testing.T) {
 	}
 	if !found {
 		t.Fatalf("expected identical_paths error, got issues: %v", issues)
+	}
+}
+
+func TestCheckCard_CheckAndDCRules(t *testing.T) {
+	// Heritage Act I origin cards must NOT have check or DC.
+	heritageBad := HookCard{
+		Title:   "Heritage Test",
+		Act:     ActI,
+		Subtype: "ORIGIN",
+		Paths: []HookPath{
+			{Name: "Human", Alignment: AlignLaw, Check: "Strength", DC: 12, Modifiers: []Modifier{
+				{Layer: LayerAttribute, Target: "Strength", Delta: 2},
+				{Layer: LayerSkill, Target: "Melee", Delta: 1},
+			}},
+			{Name: "Wood Elf", Alignment: AlignGood, Modifiers: []Modifier{
+				{Layer: LayerAttribute, Target: "Dexterity", Delta: 2},
+				{Layer: LayerSkill, Target: "Aim", Delta: 1},
+			}},
+		},
+	}
+	issues := CheckCard(heritageBad)
+	if len(issues) != 2 {
+		t.Fatalf("expected 2 issues for check+dc on heritage origin card, got %d: %v", len(issues), issues)
+	}
+
+	// Act II card with out-of-range DC (12 instead of 14..15) must fail.
+	act2Bad := HookCard{
+		Title: "Act II DC Test",
+		Act:   ActII,
+		Paths: []HookPath{
+			{Name: "A", Alignment: AlignLaw, Check: "Melee", DC: 12, Modifiers: []Modifier{
+				{Layer: LayerAttribute, Target: "Strength", Delta: 2},
+				{Layer: LayerSkill, Target: "Melee", Delta: 2},
+			}},
+			{Name: "B", Alignment: AlignGood, Check: "Aim", DC: 14, Modifiers: []Modifier{
+				{Layer: LayerAttribute, Target: "Dexterity", Delta: 2},
+				{Layer: LayerSkill, Target: "Aim", Delta: 2},
+			}},
+		},
+	}
+	issues = CheckCard(act2Bad)
+	if len(issues) != 1 || issues[0].Field != "dc" {
+		t.Fatalf("expected 1 dc issue for Act II DC 12, got: %v", issues)
+	}
+
+	// Act III card with valid check and DC 17 must pass.
+	act3Good := HookCard{
+		Title:       "Act III DC Test",
+		Act:         ActIII,
+		Requirement: "Law 2+",
+		Paths: []HookPath{
+			{Name: "A", Alignment: AlignLaw, Check: "Melee", DC: 17, Modifiers: []Modifier{
+				{Layer: LayerStatusPool, Target: "Body", Delta: 1},
+				{Layer: LayerAttribute, Target: "Strength", Delta: 1},
+				{Layer: LayerSkill, Target: "Melee", Delta: 2},
+				{Layer: LayerSkill, Target: "Fortitude", Delta: 1},
+			}},
+			{Name: "B", Alignment: AlignGood, Check: "Persuasion", DC: 18, Modifiers: []Modifier{
+				{Layer: LayerStatusPool, Target: "Emotion", Delta: 1},
+				{Layer: LayerAttribute, Target: "Charisma", Delta: 1},
+				{Layer: LayerSkill, Target: "Persuasion", Delta: 2},
+				{Layer: LayerSkill, Target: "Insight", Delta: 1},
+			}},
+		},
+	}
+	if issues := CheckCard(act3Good); len(issues) != 0 {
+		t.Fatalf("expected 0 issues for valid Act III card, got: %v", issues)
 	}
 }

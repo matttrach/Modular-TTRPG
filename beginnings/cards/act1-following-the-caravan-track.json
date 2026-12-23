@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Tracked miles, rations, and schedules strictly, keeping the group moving safely through changing seasons."
+      "character_hook": "Tracked miles, rations, and schedules strictly, keeping the group moving safely through changing seasons.",
+      "check": "Wits",
+      "dc": 12
     },
     {
       "name": "Shrewd Drifter",
@@ -56,7 +58,9 @@
           "delta": -1
         }
       ],
-      "character_hook": "Accepted shelter from welcoming hosts only to slip out at dawn with the irreplaceable gear they relied on to get by."
+      "character_hook": "Accepted shelter from welcoming hosts only to slip out at dawn with the irreplaceable gear they relied on to get by.",
+      "check": "Wits",
+      "dc": 12
     }
   ]
 }

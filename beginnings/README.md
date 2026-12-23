@@ -13,9 +13,9 @@ Solo or cooperative backstory/character-creation module inspired by a simplified
 - **Resolution (`1d10 + Stat/Skill`):** Everyone on a path rolls; the **highest total check** resolves the path for everyone walking it. Passing fills **1 of 3 slots** for the Act and grants all path rewards (creating a shared backstory tie when done together).
 - **End of Round:** Passed cards and unpinned cards shuffle back into the deck.
 - **Acts & Progression:** `3 Acts × 3 Hooks` per character (`9` total):
-  - **Act I (Child):** No alignment gates.
-  - **Act II (Adolescent):** May gate on alignment or specific prior Act I hooks.
-  - **Act III (Young Adult):** May gate on alignment or prior hooks; bridges into campaign entry.
+  - **Act I (Child):** No alignment gates. The **12 heritage cards** are auto-choice (no roll); the **24 event cards** use **`DC 12`**.
+  - **Act II (Adolescent):** Every path uses **`DC 14–15`**; **12 of 36 cards** carry alignment gates (`3` each: `Law 1+`, `Chaos 1+`, `Good 1+`, `Evil 1+`).
+  - **Act III (Young Adult):** Every path uses **`DC 16–18`**; **12 of 36 cards** carry alignment gates (`3` each: `Law 2+`, `Chaos 2+`, `Good 2+`, `Evil 2+`).
 
 ## Creative, Content & Alignment Rules
 

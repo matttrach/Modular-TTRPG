@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Put aside fast street coins to save up fees, keep honest books, and earn a legitimate right to trade."
+      "character_hook": "Put aside fast street coins to save up fees, keep honest books, and earn a legitimate right to trade.",
+      "check": "Insight",
+      "dc": 14
     },
     {
       "name": "Share Surplus With Neighbors",
@@ -56,7 +58,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Traded fairly with struggling households and gave unsold essentials away rather than let them go to waste."
+      "character_hook": "Traded fairly with struggling households and gave unsold essentials away rather than let them go to waste.",
+      "check": "Insight",
+      "dc": 14
     }
   ]
 }

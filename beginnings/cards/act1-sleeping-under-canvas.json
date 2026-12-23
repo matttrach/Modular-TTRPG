@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Always watching the horizon from camp to camp; rarely stayed in one place long enough to settle."
+      "character_hook": "Always watching the horizon from camp to camp; rarely stayed in one place long enough to settle.",
+      "check": "Empathy",
+      "dc": 12
     },
     {
       "name": "Warm Wayfarer",
@@ -56,7 +58,9 @@
           "delta": -1
         }
       ],
-      "character_hook": "Grew up trading stories and kindness with strangers met along long, winding journeys."
+      "character_hook": "Grew up trading stories and kindness with strangers met along long, winding journeys.",
+      "check": "Endurance",
+      "dc": 12
     }
   ]
 }

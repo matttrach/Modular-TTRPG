@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Given broad freedom and few rules, learning to trust personal instincts from an early age."
+      "character_hook": "Given broad freedom and few rules, learning to trust personal instincts from an early age.",
+      "check": "Wits",
+      "dc": 12
     },
     {
       "name": "Self-First Tactician",
@@ -56,7 +58,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Used anyone softer as a stepping stone, abandoning companions in real trouble the moment helping them stopped paying off."
+      "character_hook": "Used anyone softer as a stepping stone, abandoning companions in real trouble the moment helping them stopped paying off.",
+      "check": "Wits",
+      "dc": 12
     }
   ]
 }

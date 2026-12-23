@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Spent quiet years watching the seasons turn and ordering scattered thoughts into careful understanding."
+      "character_hook": "Spent quiet years watching the seasons turn and ordering scattered thoughts into careful understanding.",
+      "check": "Wits",
+      "dc": 12
     },
     {
       "name": "Gentle Watcher",
@@ -56,7 +58,9 @@
           "delta": -1
         }
       ],
-      "character_hook": "Found peace in stillness and carried a gentle, attentive concern for anyone passing nearby."
+      "character_hook": "Found peace in stillness and carried a gentle, attentive concern for anyone passing nearby.",
+      "check": "Wits",
+      "dc": 12
     }
   ]
 }

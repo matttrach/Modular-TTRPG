@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Chafed under constant oversight and learned to bend rigid schedules whenever no one was looking."
+      "character_hook": "Chafed under constant oversight and learned to bend rigid schedules whenever no one was looking.",
+      "check": "Presence",
+      "dc": 12
     },
     {
       "name": "Perfectionist Critic",
@@ -56,7 +58,9 @@
           "delta": -1
         }
       ],
-      "character_hook": "Took out harsh demands on younger, weaker peers, humiliating them over tiny flaws until they feared making a sound."
+      "character_hook": "Took out harsh demands on younger, weaker peers, humiliating them over tiny flaws until they feared making a sound.",
+      "check": "Presence",
+      "dc": 12
     }
   ]
 }

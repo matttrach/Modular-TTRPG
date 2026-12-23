@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Grew bored with stiff formality and slipped out of lessons to chase thrill and freedom."
+      "character_hook": "Grew bored with stiff formality and slipped out of lessons to chase thrill and freedom.",
+      "check": "Presence",
+      "dc": 12
     },
     {
       "name": "Spoiled Heir",
@@ -56,7 +58,9 @@
           "delta": -1
         }
       ],
-      "character_hook": "Used family rank to crush honest complaints and have poorer neighbors driven off whenever they stood in your way."
+      "character_hook": "Used family rank to crush honest complaints and have poorer neighbors driven off whenever they stood in your way.",
+      "check": "Presence",
+      "dc": 12
     }
   ]
 }

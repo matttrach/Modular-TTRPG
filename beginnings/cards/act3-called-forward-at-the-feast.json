@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Met newfound fame with quiet dignity, treating your good name as a trust to protect through every deed."
+      "character_hook": "Met newfound fame with quiet dignity, treating your good name as a trust to protect through every deed.",
+      "check": "Intimidation",
+      "dc": 17
     },
     {
       "name": "Use Fame to Silence Critics",
@@ -76,7 +78,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Turned cheering crowds against honest critics, using your shiny new fame to bully and ruin anyone who questioned you."
+      "character_hook": "Turned cheering crowds against honest critics, using your shiny new fame to bully and ruin anyone who questioned you.",
+      "check": "Intimidation",
+      "dc": 17
     }
-  ]
+  ],
+  "requirement": "Law 2+"
 }

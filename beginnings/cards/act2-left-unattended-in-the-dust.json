@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Discovered something unusual and handed it over unspoiled, though the memory of it still tugs at your thoughts."
+      "character_hook": "Discovered something unusual and handed it over unspoiled, though the memory of it still tugs at your thoughts.",
+      "check": "Perception",
+      "dc": 15
     },
     {
       "name": "Return It to Its Owner",
@@ -56,7 +58,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Tracked down the rightful owner of a strange find despite risk, making an unexpected ally."
+      "character_hook": "Tracked down the rightful owner of a strange find despite risk, making an unexpected ally.",
+      "check": "Perception",
+      "dc": 15
     }
   ]
 }

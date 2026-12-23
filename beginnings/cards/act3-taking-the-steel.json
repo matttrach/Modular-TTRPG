@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Won martial standing through dazzling skill, then promptly broke formation to fight on your own terms."
+      "character_hook": "Won martial standing through dazzling skill, then promptly broke formation to fight on your own terms.",
+      "check": "Tinkering",
+      "dc": 16
     },
     {
       "name": "Enforce Fear Over Peace",
@@ -76,7 +78,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Used armored authority to rough up ordinary folk who couldn't fight back, treating cruelty as a perk of the title."
+      "character_hook": "Used armored authority to rough up ordinary folk who couldn't fight back, treating cruelty as a perk of the title.",
+      "check": "Tinkering",
+      "dc": 16
     }
   ]
 }

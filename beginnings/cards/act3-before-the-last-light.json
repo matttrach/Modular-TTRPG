@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Scrapped the slow rescue plan and pulled everyone out with a wild rope-and-counterweight gamble."
+      "character_hook": "Scrapped the slow rescue plan and pulled everyone out with a wild rope-and-counterweight gamble.",
+      "check": "Tinkering",
+      "dc": 18
     },
     {
       "name": "Save the Valuables, Leave the Trapped",
@@ -76,7 +78,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Walked out carrying precious cargo instead of helping a trapped companion, then lied that they were already lost."
+      "character_hook": "Walked out carrying precious cargo instead of helping a trapped companion, then lied that they were already lost.",
+      "check": "Tinkering",
+      "dc": 18
     }
-  ]
+  ],
+  "requirement": "Evil 2+"
 }

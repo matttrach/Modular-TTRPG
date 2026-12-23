@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Stepped into a contest against older, seasoned challengers and refused to abandon honest form."
+      "character_hook": "Stepped into a contest against older, seasoned challengers and refused to abandon honest form.",
+      "check": "Melee",
+      "dc": 14
     },
     {
       "name": "Strike Below the Mark",
@@ -66,7 +68,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Kept striking a bruised opponent after they had already yielded, using cruel, needless violence just to frighten everyone watching."
+      "character_hook": "Kept striking a bruised opponent after they had already yielded, using cruel, needless violence just to frighten everyone watching.",
+      "check": "Melee",
+      "dc": 14
     }
-  ]
+  ],
+  "requirement": "Law 1+"
 }

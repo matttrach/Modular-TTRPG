@@ -44,7 +44,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Earned formal standing by carefully indexing fragile records so vital knowledge would survive another generation."
+      "character_hook": "Earned formal standing by carefully indexing fragile records so vital knowledge would survive another generation.",
+      "check": "Deduction",
+      "dc": 18
     },
     {
       "name": "Bury a Rival's Career",
@@ -76,7 +78,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Falsified a rival scholar's findings to have them cast out in disgrace and claim their seat for yourself."
+      "character_hook": "Falsified a rival scholar's findings to have them cast out in disgrace and claim their seat for yourself.",
+      "check": "Deduction",
+      "dc": 18
     }
   ]
 }

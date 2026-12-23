@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Brokered your first major truce with clear terms both sides respected long after the ink dried."
+      "character_hook": "Brokered your first major truce with clear terms both sides respected long after the ink dried.",
+      "check": "Persuasion",
+      "dc": 16
     },
     {
       "name": "Rig the Terms to Ruin Them",
@@ -76,7 +78,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Smiled across the table while slipping ruinous penalties into the agreement, stripping a trusting partner of everything."
+      "character_hook": "Smiled across the table while slipping ruinous penalties into the agreement, stripping a trusting partner of everything.",
+      "check": "Persuasion",
+      "dc": 16
     }
-  ]
+  ],
+  "requirement": "Evil 2+"
 }

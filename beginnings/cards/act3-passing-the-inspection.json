@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Stamped every finished piece with pride, earning a reputation for work that outlasted its makers."
+      "character_hook": "Stamped every finished piece with pride, earning a reputation for work that outlasted its makers.",
+      "check": "Tinkering",
+      "dc": 17
     },
     {
       "name": "Sabotage a Peer's Masterwork",
@@ -66,7 +68,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Secretly weakened a rival journeyman's showcase work so they lost their license and livelihood."
+      "character_hook": "Secretly weakened a rival journeyman's showcase work so they lost their license and livelihood.",
+      "check": "Tinkering",
+      "dc": 17
     }
   ]
 }

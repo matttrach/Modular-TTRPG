@@ -39,7 +39,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Waved sparks, shouted wildly, and bluff-charged a cornered beast until it turned and fled."
+      "character_hook": "Waved sparks, shouted wildly, and bluff-charged a cornered beast until it turned and fled.",
+      "check": "Exertion",
+      "dc": 15
     },
     {
       "name": "Draw Its Chase Away",
@@ -66,7 +68,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Whistled and ran the opposite way so a frightened group could scramble to safety unharmed."
+      "character_hook": "Whistled and ran the opposite way so a frightened group could scramble to safety unharmed.",
+      "check": "Exertion",
+      "dc": 15
     }
   ]
 }

@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Built a rock-solid practice through exact accounts, fair contracts, and unwavering daily discipline."
+      "character_hook": "Built a rock-solid practice through exact accounts, fair contracts, and unwavering daily discipline.",
+      "check": "Focus",
+      "dc": 16
     },
     {
       "name": "Corner the Market Through Ruin",
@@ -76,7 +78,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Drove honest small competitors out of business through intimidation and cutthroat rumor until yours was the only door left."
+      "character_hook": "Drove honest small competitors out of business through intimidation and cutthroat rumor until yours was the only door left.",
+      "check": "Focus",
+      "dc": 16
     }
   ]
 }

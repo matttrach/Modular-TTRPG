@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Learned to slip past awkward notice and rely on quick instincts after losing an early home."
+      "character_hook": "Learned to slip past awkward notice and rely on quick instincts after losing an early home.",
+      "check": "Wits",
+      "dc": 12
     },
     {
       "name": "Guarded Survivor",
@@ -56,7 +58,9 @@
           "delta": -1
         }
       ],
-      "character_hook": "Cornered weaker youths and forced them to surrender what little they had, proving you would never be the helpless one again."
+      "character_hook": "Cornered weaker youths and forced them to surrender what little they had, proving you would never be the helpless one again.",
+      "check": "Wits",
+      "dc": 12
     }
   ]
 }

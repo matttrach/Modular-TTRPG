@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Peddled honest handmade goods from a shoulder pack without a permit, folding up fast whenever officials passed."
+      "character_hook": "Peddled honest handmade goods from a shoulder pack without a permit, folding up fast whenever officials passed.",
+      "check": "Streetwise",
+      "dc": 14
     },
     {
       "name": "Peddle Broken Wares to the Desperate",
@@ -66,7 +68,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Knowingly sold defective supplies to struggling buyers who couldn't afford the loss, then vanished with their last coins."
+      "character_hook": "Knowingly sold defective supplies to struggling buyers who couldn't afford the loss, then vanished with their last coins.",
+      "check": "Streetwise",
+      "dc": 14
     }
-  ]
+  ],
+  "requirement": "Chaos 1+"
 }

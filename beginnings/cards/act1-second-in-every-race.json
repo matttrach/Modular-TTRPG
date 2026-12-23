@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Always answered every dare with a grin, turning ordinary afternoons into spirited contests."
+      "character_hook": "Always answered every dare with a grin, turning ordinary afternoons into spirited contests.",
+      "check": "Presence",
+      "dc": 12
     },
     {
       "name": "Bitter Competitor",
@@ -56,7 +58,9 @@
           "delta": -1
         }
       ],
-      "character_hook": "Sabotaged a rival's gear before a crucial contest and laughed when they took a nasty fall, refusing to offer help."
+      "character_hook": "Sabotaged a rival's gear before a crucial contest and laughed when they took a nasty fall, refusing to offer help.",
+      "check": "Resolve",
+      "dc": 12
     }
   ]
 }

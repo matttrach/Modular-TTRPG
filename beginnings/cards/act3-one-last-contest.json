@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Beat a longtime rival not through grudge, but with a daring, unexpected move that left the crowd cheering."
+      "character_hook": "Beat a longtime rival not through grudge, but with a daring, unexpected move that left the crowd cheering.",
+      "check": "Streetwise",
+      "dc": 18
     },
     {
       "name": "Betray a Trusting Friend",
@@ -86,7 +88,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Defeated the rival who mattered most—a trusting friend—by turning their private fears against them to take their place."
+      "character_hook": "Defeated the rival who mattered most—a trusting friend—by turning their private fears against them to take their place.",
+      "check": "Streetwise",
+      "dc": 18
     }
   ]
 }

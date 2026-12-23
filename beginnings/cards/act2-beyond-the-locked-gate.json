@@ -39,7 +39,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Crept past a warning marker on a dare and saw something no youth was meant to witness."
+      "character_hook": "Crept past a warning marker on a dare and saw something no youth was meant to witness.",
+      "check": "Insight",
+      "dc": 14
     },
     {
       "name": "Pull a Friend Back",
@@ -66,7 +68,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Followed a reckless friend into a restricted place only to drag them back to safety."
+      "character_hook": "Followed a reckless friend into a restricted place only to drag them back to safety.",
+      "check": "Insight",
+      "dc": 14
     }
   ]
 }

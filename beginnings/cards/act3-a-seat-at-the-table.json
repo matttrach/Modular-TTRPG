@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Stepped into office and tossed aside dusty procedures to fix long-ignored problems directly."
+      "character_hook": "Stepped into office and tossed aside dusty procedures to fix long-ignored problems directly.",
+      "check": "Persuasion",
+      "dc": 16
     },
     {
       "name": "Drain the Public Coffers",
@@ -76,7 +78,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Used public trust to siphon funds meant for repairs and aid, leaving ordinary households worse off."
+      "character_hook": "Used public trust to siphon funds meant for repairs and aid, leaving ordinary households worse off.",
+      "check": "Persuasion",
+      "dc": 16
     }
   ]
 }

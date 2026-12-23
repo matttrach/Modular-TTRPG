@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Clung to floating driftwood through swirling rapids and lunged onto a low bank with seconds to spare."
+      "character_hook": "Clung to floating driftwood through swirling rapids and lunged onto a low bank with seconds to spare.",
+      "check": "Exertion",
+      "dc": 14
     },
     {
       "name": "Take the Only Boat",
@@ -56,7 +58,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Cut loose the only raft to save yourself, pushing weaker hands away and leaving others stranded in rising water."
+      "character_hook": "Cut loose the only raft to save yourself, pushing weaker hands away and leaving others stranded in rising water.",
+      "check": "Leadership",
+      "dc": 14
     }
   ]
 }

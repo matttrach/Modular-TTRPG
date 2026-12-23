@@ -24,7 +24,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Learned to read crowds, improvise deals, and adapt quickly when plans shifted overnight."
+      "character_hook": "Learned to read crowds, improvise deals, and adapt quickly when plans shifted overnight.",
+      "check": "Wits",
+      "dc": 12
     },
     {
       "name": "Debt-Collector",
@@ -56,7 +58,9 @@
           "delta": -1
         }
       ],
-      "character_hook": "Trapped struggling households in harsh terms and seized the last tools they needed to earn a living."
+      "character_hook": "Trapped struggling households in harsh terms and seized the last tools they needed to earn a living.",
+      "check": "Wits",
+      "dc": 12
     }
   ]
 }

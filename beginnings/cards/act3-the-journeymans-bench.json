@@ -34,7 +34,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Shocked traditionalists by earning journeyman rank with a bold, rule-breaking design no one else dared attempt."
+      "character_hook": "Shocked traditionalists by earning journeyman rank with a bold, rule-breaking design no one else dared attempt.",
+      "check": "Tinkering",
+      "dc": 16
     },
     {
       "name": "Build Free Repairs for the Struggling",
@@ -76,7 +78,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Used your new journeyman standing to mend essentials for families who couldn't pay full price."
+      "character_hook": "Used your new journeyman standing to mend essentials for families who couldn't pay full price.",
+      "check": "Tinkering",
+      "dc": 16
     }
   ]
 }

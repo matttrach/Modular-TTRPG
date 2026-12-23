@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Read the wind direction and dug a tight barrier of bare earth just wide enough for the blaze to turn aside."
+      "character_hook": "Read the wind direction and dug a tight barrier of bare earth just wide enough for the blaze to turn aside.",
+      "check": "Tinkering",
+      "dc": 14
     },
     {
       "name": "Bolt the Shelter Shut",
@@ -56,7 +58,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Reached a damp stone cellar first and barred the door from inside—leaving coughing stragglers shut out in the drifting smoke."
+      "character_hook": "Reached a damp stone cellar first and barred the door from inside—leaving coughing stragglers shut out in the drifting smoke.",
+      "check": "Tinkering",
+      "dc": 14
     }
   ]
 }

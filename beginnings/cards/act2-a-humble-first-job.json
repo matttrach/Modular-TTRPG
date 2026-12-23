@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Treated a small, thankless errand like a vital oath and built a quiet name for total reliability."
+      "character_hook": "Treated a small, thankless errand like a vital oath and built a quiet name for total reliability.",
+      "check": "Deduction",
+      "dc": 15
     },
     {
       "name": "Go the Extra Mile for Someone",
@@ -56,7 +58,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Went out of your way on a humble errand to check on someone lonely, earning a lifelong friend."
+      "character_hook": "Went out of your way on a humble errand to check on someone lonely, earning a lifelong friend.",
+      "check": "Deduction",
+      "dc": 15
     }
   ]
 }

@@ -29,7 +29,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Amazed and exasperated a patient teacher by tossing half the manual aside and inventing a wilder method that worked."
+      "character_hook": "Amazed and exasperated a patient teacher by tossing half the manual aside and inventing a wilder method that worked.",
+      "check": "Streetwise",
+      "dc": 15
     },
     {
       "name": "Take Credit and Walk Out",
@@ -56,7 +58,10 @@
           "delta": 1
         }
       ],
-      "character_hook": "Copied a trusting mentor's finest work, took the credit for yourself, and left them unable to pay their debts."
+      "character_hook": "Copied a trusting mentor's finest work, took the credit for yourself, and left them unable to pay their debts.",
+      "check": "Streetwise",
+      "dc": 15
     }
-  ]
+  ],
+  "requirement": "Chaos 1+"
 }

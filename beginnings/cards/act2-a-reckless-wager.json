@@ -49,7 +49,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Pushed a boast too far and doubled the wager before anyone could call it off."
+      "character_hook": "Pushed a boast too far and doubled the wager before anyone could call it off.",
+      "check": "Intimidation",
+      "dc": 15
     },
     {
       "name": "Rig the Odds",
@@ -96,7 +98,9 @@
           "delta": 1
         }
       ],
-      "character_hook": "Cheated a struggling challenger who couldn't afford the loss and walked off with their family's last savings and tools."
+      "character_hook": "Cheated a struggling challenger who couldn't afford the loss and walked off with their family's last savings and tools.",
+      "check": "Intimidation",
+      "dc": 15
     }
   ]
 }
