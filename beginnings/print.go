@@ -246,7 +246,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Beginnings — Printable Story Hook Cards ({{.CardCount}} Cards, 61×86 mm)</title>
+<title>Beginnings — Printable Story Hook Cards ({{.CardCount}} Cards, 59×84 mm)</title>
 <style>
   * {
     box-sizing: border-box;
@@ -310,12 +310,12 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     letter-spacing: 0.03em;
   }
 
-  /* Exact US Letter (215.9mm x 279.4mm) centering the 183mm x 258mm (3x61 x 3x86) grid */
+  /* Exact US Letter (215.9mm x 279.4mm) centering the 177mm x 252mm (3x59 x 3x84) grid */
   .sheet {
     width: 215.9mm;
     height: 279.4mm;
     margin: 0 auto 14px;
-    padding: 10.7mm 16.45mm;
+    padding: 13.7mm 19.45mm;
     position: relative;
     background: #ffffff;
     overflow: hidden;
@@ -328,12 +328,12 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     break-after: auto;
   }
 
-  /* Placed inside the 10.7mm top margin, outside the 183x258mm cut grid */
+  /* Placed inside the 13.7mm top margin, outside the 177x252mm cut grid */
   .sheet-head {
     position: absolute;
     top: 3.4mm;
-    left: 16.45mm;
-    width: 183mm;
+    left: 19.45mm;
+    width: 177mm;
     border-collapse: collapse;
     font-size: 6pt;
     color: #555555;
@@ -367,26 +367,26 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   }
 
   table.card-grid {
-    width: 183mm;
-    height: 258mm;
+    width: 177mm;
+    height: 252mm;
     border-collapse: collapse;
     table-layout: fixed;
     margin: 0;
   }
 
-  /* Exact 61mm x 86mm sharp-cornered rectangular cut cell for MTG sleeve backing inserts */
+  /* Exact 59mm x 84mm sharp-cornered rectangular cut cell (2mm inset from 63x88mm MTG backing) */
   td.card-cell {
-    width: 61mm;
-    height: 86mm;
+    width: 59mm;
+    height: 84mm;
     box-sizing: border-box;
     border: 0.5pt dashed #888888;
     border-radius: 0;
-    padding: 2mm;
+    padding: 1mm;
     vertical-align: top;
     background: #ffffff;
   }
 
-  /* Double-line charcoal frame inset inside 2.5mm safe zone (56mm x 81mm live card area) */
+  /* Double-line charcoal frame inset inside 1mm safe border (57mm x 82mm card frame, unchanged) */
   article.card {
     width: 57mm;
     height: 82mm;
@@ -579,7 +579,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     <table>
       <tr>
         <td>
-          <strong>Beginnings — Printable Hook Cards (61×86 mm)</strong>
+          <strong>Beginnings — Printable Hook Cards (59×84 mm)</strong>
           <span style="color:#666666;margin-left:6px;">{{.CardCount}} cards · {{.PageCount}} US Letter pages (3×3)</span>
         </td>
         <td class="legend">
@@ -600,7 +600,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   <section class="sheet{{if eq .Number .Total}} last{{end}}">
     <table class="sheet-head">
       <tr>
-        <td>Beginnings · {{.ActTag}} · 61×86 mm cuts</td>
+        <td>Beginnings · {{.ActTag}} · 59×84 mm cuts</td>
         <td class="mid">Print at 100% / Actual Size — 50 mm bar<span class="cal-bar"></span></td>
         <td class="right">Page {{.Number}} / {{.Total}}</td>
       </tr>
