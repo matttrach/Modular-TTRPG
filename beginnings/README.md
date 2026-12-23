@@ -111,6 +111,7 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, named to mat
 - `cmd/simhooks/` — CLI Monte Carlo simulation runner.
 - `cmd/printhooks/` — CLI printable HTML generator (writes `beginnings/print/cards.html`).
 - `print_rules.go` / `cmd/printrules/` — 2-page ink-saving US Letter printable rules HTML generator (writes `beginnings/print/rules.html`).
+- `pregens.go` / `pregens_test.go` / `cmd/printpregens/` — 6 verified, tropey ready-to-play example characters derived from real 9-card runs and 3-page half-sheet US Letter printable HTML generator (writes `beginnings/print/pregens.html`).
 
 ### CLI Usage
 
@@ -150,7 +151,13 @@ Generate the 2-page ink-saving printable player rules sheet (`beginnings/print/r
 go run ./beginnings/cmd/printrules -out beginnings/print/rules.html
 ```
 
-To export `cards.html` (and `rules.html`, when present) to printable PDFs in Codespaces:
+Generate the 3-page printable ready-to-play example characters (`beginnings/print/pregens.html`, 2 half-page characters per US Letter page):
+
+```bash
+go run ./beginnings/cmd/printpregens -dir beginnings/cards -out beginnings/print/pregens.html
+```
+
+To export `cards.html` (plus `rules.html` and `pregens.html`, when present) to printable PDFs in Codespaces:
 
 ```bash
 bash beginnings/print/make_pdf.sh

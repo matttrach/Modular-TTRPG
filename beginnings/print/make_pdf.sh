@@ -80,4 +80,7 @@ else
   if [[ -f "$SCRIPT_DIR/rules.html" ]]; then
     render_one "$SCRIPT_DIR/rules.html" "$SCRIPT_DIR/rules.pdf"
   fi
+  if [[ -f "$SCRIPT_DIR/pregens.html" ]]; then
+    render_one "$SCRIPT_DIR/pregens.html" "$SCRIPT_DIR/pregens.pdf"
+  fi
 fi
