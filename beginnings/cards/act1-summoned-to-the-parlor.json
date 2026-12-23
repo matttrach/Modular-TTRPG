@@ -44,6 +44,16 @@
           "layer": "skill",
           "target": "Deception",
           "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": -1
         }
       ],
       "character_hook": "Used family rank to crush honest complaints and have poorer neighbors driven off whenever they stood in your way."

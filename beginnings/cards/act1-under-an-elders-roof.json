@@ -44,6 +44,16 @@
           "layer": "skill",
           "target": "Arcana",
           "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": -1
         }
       ],
       "character_hook": "Twisted your elder's hard-earned teachings to exploit trusting learners and strip away their confidence for your own gain."

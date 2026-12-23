@@ -44,6 +44,16 @@
           "layer": "skill",
           "target": "Melee",
           "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": -1
         }
       ],
       "character_hook": "Accepted shelter from welcoming hosts only to slip out at dawn with the irreplaceable gear they relied on to get by."

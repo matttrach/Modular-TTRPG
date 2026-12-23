@@ -44,6 +44,16 @@
           "layer": "skill",
           "target": "Streetwise",
           "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": -1
         }
       ],
       "character_hook": "Cornered weaker youths and forced them to surrender what little they had, proving you would never be the helpless one again."

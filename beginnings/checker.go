@@ -108,6 +108,14 @@ func CheckCard(card HookCard) []Issue {
 		})
 	}
 
+	if len(card.Paths) == 2 && pathModifierSignature(card.Paths[0]) == pathModifierSignature(card.Paths[1]) {
+		issues = append(issues, Issue{
+			CardTitle: card.Title,
+			Field:     "identical_paths",
+			Message:   "both paths have the exact same modifier set; differentiate at least one stat modifier",
+		})
+	}
+
 	for _, p := range card.Paths {
 		issues = append(issues, CheckPath(card.Title, budget, p)...)
 	}
@@ -374,4 +382,29 @@ func CheckDeck(cards []HookCard) []Issue {
 		all = append(all, CheckCard(card)...)
 	}
 	return all
+}
+
+// pathModifierSignature returns a canonical string of aggregated non-zero
+// modifiers for a path so order-independent duplicate modifier sets are caught.
+func pathModifierSignature(p HookPath) string {
+	net := make(map[string]int, len(p.Modifiers))
+	for _, m := range p.Modifiers {
+		if m.Delta == 0 {
+			continue
+		}
+		key := fmt.Sprintf("%s:%s", m.Layer, m.Target)
+		net[key] += m.Delta
+	}
+	keys := make([]string, 0, len(net))
+	for k, v := range net {
+		if v != 0 {
+			keys = append(keys, k)
+		}
+	}
+	sort.Strings(keys)
+	out := ""
+	for _, k := range keys {
+		out += fmt.Sprintf("%s=%+d;", k, net[k])
+	}
+	return out
 }

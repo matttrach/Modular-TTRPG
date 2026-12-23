@@ -44,6 +44,16 @@
           "layer": "skill",
           "target": "Fortitude",
           "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": -1
         }
       ],
       "character_hook": "Learned independence early and chose to be the dependable presence that others could lean on."

@@ -44,6 +44,16 @@
           "layer": "skill",
           "target": "Tinkering",
           "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": -1
         }
       ],
       "character_hook": "Spent quiet evenings repairing worn tools and keepsakes for neighbors without asking for pay."

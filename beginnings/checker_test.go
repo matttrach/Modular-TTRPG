@@ -349,3 +349,33 @@ func TestCheckBuild_CatchesGlobalCapExploit(t *testing.T) {
 		t.Errorf("expected both attribute_cap and skill_cap violations, got: %v", issues)
 	}
 }
+
+func TestCheckCard_RejectsIdenticalPaths(t *testing.T) {
+	sameMods := []Modifier{
+		{Layer: LayerAttribute, Target: "Strength", Delta: 1},
+		{Layer: LayerAttribute, Target: "Endurance", Delta: 1},
+		{Layer: LayerSkill, Target: "Melee", Delta: 1},
+	}
+	card := HookCard{
+		Title: "Duplicate Mods Test",
+		Act:   ActI,
+		Paths: []HookPath{
+			{Name: "Path A", Alignment: AlignLaw, Modifiers: sameMods},
+			{Name: "Path B", Alignment: AlignGood, Modifiers: []Modifier{
+				{Layer: LayerSkill, Target: "Melee", Delta: 1},
+				{Layer: LayerAttribute, Target: "Endurance", Delta: 1},
+				{Layer: LayerAttribute, Target: "Strength", Delta: 1},
+			}},
+		},
+	}
+	issues := CheckCard(card)
+	found := false
+	for _, iss := range issues {
+		if iss.Field == "identical_paths" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("expected identical_paths error, got issues: %v", issues)
+	}
+}

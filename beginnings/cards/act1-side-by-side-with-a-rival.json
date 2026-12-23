@@ -44,6 +44,16 @@
           "layer": "skill",
           "target": "Focus",
           "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Intellect",
+          "delta": -1
         }
       ],
       "character_hook": "Used friendly competition to bring out the best in peers rather than to put anyone down."

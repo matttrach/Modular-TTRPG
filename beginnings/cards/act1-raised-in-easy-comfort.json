@@ -44,6 +44,16 @@
           "layer": "skill",
           "target": "Composure",
           "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": -1
         }
       ],
       "character_hook": "Let loyal friends take harsh blame for your cruel pranks, hiding behind affection while others lost their standing."

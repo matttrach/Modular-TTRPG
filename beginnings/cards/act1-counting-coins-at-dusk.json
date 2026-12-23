@@ -44,6 +44,16 @@
           "layer": "skill",
           "target": "Deduction",
           "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": -1
         }
       ],
       "character_hook": "Tried to ensure every trade left both sides better off, valuing goodwill over a quick profit."

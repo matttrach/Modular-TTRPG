@@ -44,6 +44,16 @@
           "layer": "skill",
           "target": "Fortitude",
           "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": -1
         }
       ],
       "character_hook": "Dumped the heaviest, most dangerous work onto younger laborers and pocketed their share of the wages."

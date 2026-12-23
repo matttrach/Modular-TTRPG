@@ -44,6 +44,16 @@
           "layer": "skill",
           "target": "Intimidation",
           "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
+          "delta": -1
         }
       ],
       "character_hook": "Trapped struggling households in harsh terms and seized the last tools they needed to earn a living."

@@ -44,6 +44,16 @@
           "layer": "skill",
           "target": "Athletics",
           "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": -1
         }
       ],
       "character_hook": "Learned early that listening matters more than winning an argument, drawing comfort from close bonds."

@@ -44,6 +44,16 @@
           "layer": "skill",
           "target": "Persuasion",
           "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": -1
         }
       ],
       "character_hook": "Held onto warmth despite an uncertain start, always offering to carry a share of the household burden."
