@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Slipped through the last opening and pulled loose stone across it to keep dust back—leaving someone behind trapped in the dark.",
-      "check": "Deduction",
-      "dc": 15
+      "check": "Deception",
+      "dc": 14
     }
   ]
 }

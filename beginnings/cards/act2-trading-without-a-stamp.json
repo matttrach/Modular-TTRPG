@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Knowingly sold defective supplies to struggling buyers who couldn't afford the loss, then vanished with their last coins.",
-      "check": "Streetwise",
-      "dc": 14
+      "check": "Deception",
+      "dc": 15
     }
   ],
   "requirement": "Chaos 1+"

@@ -26,7 +26,7 @@
       ],
       "character_hook": "With little hand-holding, invented strict daily habits to stay steady, capable, and accountable.",
       "check": "Resolve",
-      "dc": 12
+      "dc": 11
     },
     {
       "name": "Steady Companion",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Learned independence early and chose to be the dependable presence that others could lean on.",
       "check": "Wits",
-      "dc": 12
+      "dc": 13
     }
   ]
 }

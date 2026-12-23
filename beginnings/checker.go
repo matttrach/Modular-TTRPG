@@ -117,6 +117,13 @@ func CheckCard(card HookCard) []Issue {
 	}
 
 	isHeritage := isHeritageOriginCard(card)
+	if !isHeritage && len(card.Paths) == 2 && card.Paths[0].DC > 0 && card.Paths[0].DC == card.Paths[1].DC {
+		issues = append(issues, Issue{
+			CardTitle: card.Title,
+			Field:     "identical_dc",
+			Message:   fmt.Sprintf("both paths have the same DC (%d); vary the DC between paths", card.Paths[0].DC),
+		})
+	}
 	for _, p := range card.Paths {
 		issues = append(issues, checkPathDifficulty(card.Title, card.Act, isHeritage, p)...)
 		issues = append(issues, CheckPath(card.Title, budget, p)...)
@@ -183,12 +190,12 @@ func checkPathDifficulty(cardTitle string, act Act, isHeritage bool, p HookPath)
 	}
 	switch act {
 	case ActI:
-		if p.DC != 12 {
+		if p.DC < 11 || p.DC > 13 {
 			issues = append(issues, Issue{
 				CardTitle: cardTitle,
 				PathName:  p.Name,
 				Field:     "dc",
-				Message:   fmt.Sprintf("Act I event path DC must be 12 (got %d)", p.DC),
+				Message:   fmt.Sprintf("Act I event path DC must be 11, 12, or 13 (got %d)", p.DC),
 			})
 		}
 	case ActII:

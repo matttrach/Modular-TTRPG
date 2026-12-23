@@ -36,7 +36,7 @@
       ],
       "character_hook": "Stopped wrestling with yesterday, packed only what fit in one hand, and walked out toward a completely new chapter.",
       "check": "Insight",
-      "dc": 17
+      "dc": 16
     },
     {
       "name": "Forgive Yourself and Help Others Heal",
@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Made peace with old grief and used what it taught you to steady others struggling with shadows of their own.",
-      "check": "Insight",
-      "dc": 17
+      "check": "Composure",
+      "dc": 18
     }
   ]
 }

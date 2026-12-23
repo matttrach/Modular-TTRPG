@@ -26,7 +26,7 @@
       ],
       "character_hook": "Tracked miles, rations, and schedules strictly, keeping the group moving safely through changing seasons.",
       "check": "Wits",
-      "dc": 12
+      "dc": 13
     },
     {
       "name": "Shrewd Drifter",
@@ -59,7 +59,7 @@
         }
       ],
       "character_hook": "Accepted shelter from welcoming hosts only to slip out at dawn with the irreplaceable gear they relied on to get by.",
-      "check": "Wits",
+      "check": "Resolve",
       "dc": 12
     }
   ]

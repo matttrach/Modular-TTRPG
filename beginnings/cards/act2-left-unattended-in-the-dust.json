@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Tracked down the rightful owner of a strange find despite risk, making an unexpected ally.",
-      "check": "Perception",
-      "dc": 15
+      "check": "Aim",
+      "dc": 14
     }
   ]
 }

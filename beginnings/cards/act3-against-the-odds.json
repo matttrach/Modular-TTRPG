@@ -89,8 +89,8 @@
         }
       ],
       "character_hook": "Refused to stop once the contest was already won, using needless cruelty to make an example of a helpless rival.",
-      "check": "Intimidation",
-      "dc": 17
+      "check": "Aim",
+      "dc": 16
     }
   ]
 }

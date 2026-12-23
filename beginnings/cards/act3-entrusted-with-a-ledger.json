@@ -36,7 +36,7 @@
       ],
       "character_hook": "Earned a quiet name for fairness by holding powerful neighbors to the exact same rules as modest ones.",
       "check": "Leadership",
-      "dc": 16
+      "dc": 18
     },
     {
       "name": "Champion the Forgotten",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Used every ounce of public standing to put shelter, tools, and fair hearings within reach of those who had none.",
       "check": "Persuasion",
-      "dc": 16
+      "dc": 17
     }
   ]
 }

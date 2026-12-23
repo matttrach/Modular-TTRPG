@@ -89,8 +89,8 @@
         }
       ],
       "character_hook": "Stepped into the lantern light on purpose so a friend could slip away untouched.",
-      "check": "Athletics",
-      "dc": 15
+      "check": "Acrobatics",
+      "dc": 14
     }
   ],
   "requirement": "Good 1+"

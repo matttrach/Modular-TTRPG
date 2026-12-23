@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Shoved a frightened traveler out of the saddle and rode off into the night, leaving them stranded before the ambushers.",
-      "check": "Intimidation",
-      "dc": 15
+      "check": "Aim",
+      "dc": 14
     }
   ]
 }

@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Followed a reckless friend into a restricted place only to drag them back to safety.",
-      "check": "Insight",
-      "dc": 14
+      "check": "Fortitude",
+      "dc": 15
     }
   ]
 }

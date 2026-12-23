@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Beginnings — How to Play</title>
+<title>Beginnings</title>
 <style>
   * {
     box-sizing: border-box;
@@ -60,6 +60,13 @@
     position: relative;
     background: #ffffff;
     overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .sheet.last {
+    page-break-after: auto;
+    break-after: auto;
   }
 
   .frame {
@@ -74,7 +81,7 @@
   .frame-inner {
     height: 100%;
     border: 0.5pt solid #999999;
-    padding: 11pt 16pt 18pt;
+    padding: 13pt 18pt 20pt;
     position: relative;
   }
 
@@ -83,41 +90,43 @@
     background: #eceae4;
     border-top: 1.2pt solid #585858;
     border-bottom: 1.2pt solid #585858;
-    padding: 7pt 11pt 6pt;
-    margin-bottom: 8pt;
+    padding: 10pt 12pt 9pt;
+    margin-bottom: 13pt;
   }
 
   .banner h1 {
-    font-size: 18pt;
+    font-size: 23pt;
     font-weight: 800;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     color: #1f1f1f;
     text-transform: uppercase;
-    margin-bottom: 2.5pt;
+    margin: 0;
   }
 
-  .banner .subtitle {
-    font-size: 9.5pt;
-    color: #4d4d4d;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-weight: 700;
+  .banner.compact {
+    padding: 6.5pt 12pt;
+    margin-bottom: 10pt;
+  }
+
+  .banner.compact h1 {
+    font-size: 16pt;
+    letter-spacing: 0.06em;
   }
 
   .goal-box {
     border-left: 3pt solid #585858;
     background: #f8f7f3;
-    padding: 5.5pt 10pt;
-    margin-bottom: 9pt;
-    font-size: 9.8pt;
-    line-height: 1.38;
+    padding: 7pt 11pt;
+    margin-bottom: 14pt;
+    font-size: 10.6pt;
+    line-height: 1.4;
     color: #222222;
   }
 
   .step-table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 7.5pt;
+    margin-bottom: 12pt;
   }
 
   .step-badge-cell {
@@ -140,9 +149,9 @@
 
   .step-body-cell {
     vertical-align: top;
-    padding-left: 6pt;
+    padding-left: 7pt;
     border-bottom: 0.6pt solid #dcd9d0;
-    padding-bottom: 6pt;
+    padding-bottom: 10pt;
   }
 
   .step-table.no-rule .step-body-cell {
@@ -151,17 +160,17 @@
   }
 
   .step-title {
-    font-size: 11.2pt;
+    font-size: 12pt;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: #1f1f1f;
-    margin-bottom: 2.5pt;
+    margin-bottom: 4pt;
   }
 
   p {
-    font-size: 9.2pt;
-    line-height: 1.32;
+    font-size: 10pt;
+    line-height: 1.42;
     color: #2a2a2a;
     margin-bottom: 3pt;
   }
@@ -172,139 +181,379 @@
   }
 
   ul.clean-list li {
-    font-size: 9.2pt;
-    line-height: 1.32;
+    font-size: 10pt;
+    line-height: 1.44;
     color: #2a2a2a;
-    margin-bottom: 2pt;
+    margin-bottom: 3.5pt;
   }
 
   ol.sub-steps {
-    margin: 3pt 0 4pt 16pt;
+    margin: 3pt 0 5pt 16pt;
     padding: 0;
     list-style-type: lower-alpha;
   }
 
   ol.sub-steps li {
-    font-size: 9.2pt;
-    line-height: 1.32;
+    font-size: 10pt;
+    line-height: 1.44;
     color: #2a2a2a;
-    margin-bottom: 3pt;
+    margin-bottom: 5pt;
   }
 
   .fate-strip {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
-    margin: 3pt 0 4pt;
+    margin: 4pt 0 4pt;
   }
 
   .fate-strip td {
     border: 0.65pt solid #b8b5ac;
     background: #faf9f6;
-    padding: 3.5pt 6pt;
+    padding: 5.5pt 7.5pt;
     vertical-align: top;
-    font-size: 8.6pt;
-    line-height: 1.28;
+    font-size: 9.2pt;
+    line-height: 1.32;
   }
 
   .fate-label {
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    font-size: 8.5pt;
+    font-size: 8.8pt;
     color: #222222;
     display: block;
-    margin-bottom: 1.5pt;
+    margin-bottom: 2pt;
   }
 
   .round-note {
-    font-size: 9.2pt;
-    line-height: 1.35;
+    font-size: 9.5pt;
+    line-height: 1.38;
     color: #3d3d3d;
     background: #f5f4ef;
     border: 0.5pt solid #ccc8be;
-    padding: 3pt 7pt;
-    margin-top: 3pt;
+    padding: 5pt 8.5pt;
+    margin-top: 5pt;
   }
 
-  .key-box {
-    margin-top: 6pt;
-    border: 0.9pt solid #585858;
+   
+  table.log-meta {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10pt;
+    table-layout: fixed;
+  }
+
+  table.log-meta td {
+    border: 0.75pt solid #585858;
     background: #faf9f6;
-    padding: 6.5pt 10pt 5.5pt;
+    padding: 5pt 8pt;
+    height: 29pt;
+    vertical-align: top;
   }
 
-  .key-title {
-    font-size: 9.2pt;
+  .meta-label {
+    font-size: 7.4pt;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #222222;
-    margin-bottom: 4pt;
-    border-bottom: 0.6pt solid #c8c5bc;
-    padding-bottom: 2.5pt;
+    color: #555555;
+    display: block;
   }
 
-  .pill-row {
+  table.path-log {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  table.path-log th {
+    font-size: 8.2pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: #eceae4;
+    color: #1f1f1f;
+    border: 0.75pt solid #585858;
+    padding: 4.5pt 6pt;
+    text-align: left;
+  }
+
+  table.path-log td {
+    border: 0.65pt solid #666666;
+    height: 57pt;
+    padding: 4pt 6pt;
+    vertical-align: top;
+    font-size: 8.4pt;
+    color: #333333;
+  }
+
+  table.path-log tr.act-band td {
+    height: 15pt;
+    background: #f3f1ec;
+    border: 0.75pt solid #585858;
+    padding: 2pt 6pt;
+    font-size: 8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #2b2b2b;
+    vertical-align: middle;
+  }
+
+  .slot-num {
+    font-size: 7.4pt;
+    font-weight: 700;
+    color: #777777;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+   
+  .pg-sheet {
+    width: 215.9mm;
+    height: 279.4mm;
+    margin: 0 auto 14px;
+    padding: 9mm 12mm;
+    background: #ffffff;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .pg-sheet.last {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .pg-card-wrap {
+    height: 124mm;
+    border: 1.2pt solid #585858;
+    padding: 2pt;
+    background: #ffffff;
+  }
+
+  .pg-card-inner {
+    height: 100%;
+    border: 0.5pt solid #999999;
+    padding: 7pt 10pt 6pt;
+    position: relative;
+  }
+
+  .cut-line {
+    height: 13mm;
+    text-align: center;
+    vertical-align: middle;
+    position: relative;
+  }
+
+  .cut-rule {
+    border-top: 0.8pt dashed #888888;
+    margin-top: 6mm;
+    width: 100%;
+  }
+
+  .cut-label {
+    font-size: 7pt;
+    color: #777777;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 1.5mm;
+  }
+
+  table.pg-head {
+    width: 100%;
+    border-collapse: collapse;
+    background: #eceae4;
+    border-top: 1pt solid #585858;
+    border-bottom: 1pt solid #585858;
+    margin-bottom: 5pt;
+  }
+
+  table.pg-head td {
+    padding: 3.5pt 7pt;
+    vertical-align: middle;
+  }
+
+  .pg-arch {
+    font-size: 13pt;
+    font-weight: 800;
+    color: #1f1f1f;
+    line-height: 1.1;
+  }
+
+  .pg-name {
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #444444;
+    margin-top: 1pt;
+  }
+
+  .pg-align-cell {
+    text-align: right;
+    width: 34%;
+  }
+
+  .pg-align-badge {
+    display: inline-block;
+    font-size: 8pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #1f1f1f;
+    background: #ffffff;
+    border: 0.8pt solid #3f3f3f;
+    padding: 2pt 6pt;
+  }
+
+  .pg-align-tally {
+    font-size: 7.4pt;
+    color: #555555;
+    margin-top: 1.5pt;
+  }
+
+  .pg-concept {
+    font-size: 8.4pt;
+    font-style: italic;
+    color: #333333;
+    line-height: 1.24;
+    margin-bottom: 5pt;
+  }
+
+  table.stat-grid {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
     margin-bottom: 5pt;
   }
 
-  .pill-row td {
-    vertical-align: middle;
-    font-size: 8pt;
-    color: #333333;
-    padding: 1pt 3pt 1pt 0;
+  table.stat-grid td {
+    vertical-align: top;
+    padding-right: 4pt;
   }
 
-  .mod {
-    display: inline-block;
-    font-size: 8.5pt;
-    font-weight: 700;
-    line-height: 1.1;
-    padding: 1.6pt 4.5pt;
-    margin-right: 4pt;
-    border: 0.75pt solid #585858;
-    background: #f5f5f5;
+  table.stat-grid td:last-child {
+    padding-right: 0;
+  }
+
+  .stat-box {
+    border: 0.7pt solid #666666;
+    padding: 2.8pt 4.5pt;
+    background: #faf9f6;
+  }
+
+  .stat-box.phys {
+    border-color: #9e3c3a;
+    background: #fdf5f5;
+  }
+
+  .stat-box.ment {
+    border-color: #4a6b8a;
+    background: #f3f7fa;
+  }
+
+  .stat-box.emot {
+    border-color: #c48a34;
+    background: #fdf8ed;
+  }
+
+  .stat-box-title {
+    font-size: 7pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #333333;
+    margin-bottom: 1.5pt;
+    border-bottom: 0.45pt solid #bbbbbb;
+    padding-bottom: 1pt;
+  }
+
+  .stat-box.phys .stat-box-title { color: #6b2321; border-bottom-color: #d6a2a1; }
+  .stat-box.ment .stat-box-title { color: #274159; border-bottom-color: #a6bdd1; }
+  .stat-box.emot .stat-box-title { color: #7a5010; border-bottom-color: #dfbe89; }
+
+  table.kv {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  table.kv td {
+    font-size: 7.9pt;
+    line-height: 1.24;
+    padding: 0.3pt 0;
     color: #222222;
   }
 
-  .mod.phys {
-    border-color: #9e3c3a;
-    background: #fdf5f5;
-    color: #6b2321;
+  table.kv td.v {
+    text-align: right;
+    font-weight: 800;
   }
 
-  .mod.ment {
-    border-color: #4a6b8a;
-    background: #f3f7fa;
-    color: #274159;
+  .sub-head {
+    font-size: 7.3pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #333333;
+    margin-bottom: 2.5pt;
   }
 
-  .mod.emot {
-    border-color: #c48a34;
-    background: #fdf8ed;
-    color: #7a5010;
+  .skill-strip {
+    margin-bottom: 5pt;
+    line-height: 1.38;
   }
 
-  .mod.align {
-    border-color: #3f3f3f;
-    background: #efefef;
+  .sk-chip {
+    display: inline-block;
+    font-size: 7.7pt;
+    font-weight: 700;
+    background: #f5f5f5;
+    border: 0.6pt solid #666666;
     color: #1f1f1f;
+    padding: 1pt 3.5pt;
+    margin: 0 2pt 1.8pt 0;
   }
 
-  .mod.neg {
-    border-style: dashed;
+  table.hooks {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
   }
 
-  .key-note {
-    font-size: 8.3pt;
-    line-height: 1.25;
-    color: #444444;
-    font-style: italic;
-    margin-bottom: 0;
+  table.hooks th {
+    font-size: 6.9pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #eceae4;
+    border: 0.5pt solid #666666;
+    padding: 1.5pt 3.5pt;
+    text-align: left;
+    color: #222222;
+  }
+
+  table.hooks td {
+    font-size: 7.2pt;
+    line-height: 1.16;
+    border: 0.45pt solid #bbbbbb;
+    padding: 1.5pt 3.5pt;
+    color: #262626;
+  }
+
+  table.hooks tr.alt td {
+    background: #faf9f6;
+  }
+
+  .card-foot {
+    position: absolute;
+    left: 10pt;
+    right: 10pt;
+    bottom: 4pt;
+    font-size: 6.7pt;
+    color: #666666;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: right;
   }
 
   .page-foot {
@@ -346,7 +595,7 @@
     .toolbar {
       display: none !important;
     }
-    .sheet {
+    .sheet, .pg-sheet {
       margin: 0;
     }
   }
@@ -356,22 +605,22 @@
   <div class="toolbar">
     <table>
       <tr>
-        <td><strong>Beginnings &mdash; How to Play</strong> <span style="color:#666666;margin-left:6px;">1 US Letter page &middot; Ink-saving edition</span></td>
-        <td class="btn-cell"><button type="button" onclick="window.print()">Print Guide</button></td>
+        <td><strong>Beginnings</strong> <span style="color:#666666;margin-left:6px;">5 US Letter pages &middot; Rules, Path Log &amp; 6 Example Builds</span></td>
+        <td class="btn-cell"><button type="button" onclick="window.print()">Print Packet</button></td>
       </tr>
     </table>
   </div>
 
+  
   <section class="sheet">
     <div class="frame">
       <div class="frame-inner">
         <div class="banner">
-          <h1>Beginnings &mdash; How to Play</h1>
-          <div class="subtitle">Player Quick-Start Guide &middot; Core Modular TTRPG</div>
+          <h1>Beginnings</h1>
         </div>
 
         <div class="goal-box">
-          <strong>Goal:</strong> Build your character&rsquo;s backstory and starting stats by playing through <strong>3 Acts</strong> (3 hooks per Act = <strong>9 cards total</strong>).
+          <strong>Goal:</strong> Build your character&rsquo;s backstory and starting stats by playing through <strong>3 Acts</strong> (3 cards per Act = <strong>9 cards total</strong>).
         </div>
 
         <table class="step-table">
@@ -380,9 +629,9 @@
             <td class="step-body-cell">
               <div class="step-title">Set Up</div>
               <ul class="clean-list">
-                <li>Take a blank Character Sheet: <strong>Body / Mind / Emotion = 10</strong>, all <strong>Attributes = 10</strong>, all <strong>Skills = 0</strong>, and all <strong>Alignments = 0</strong>.</li>
+                <li>Take a blank Character Sheet and a copy of the <strong>Path Log Sheet</strong> (next page).</li>
                 <li>Separate the cards into the <strong>Act I</strong>, <strong>Act II</strong>, and <strong>Act III</strong> decks and shuffle each pile.</li>
-                <li>Deal <strong>Players + 2</strong> cards face up from the <strong>Act I</strong> deck to form the row.</li>
+                <li>Flip a number of <strong>Act I</strong> cards face up <strong>equal to the number of players</strong> to form the board.</li>
                 <li>Give each player <strong>3 Fate tokens</strong> (and keep a <strong>d10</strong> handy).</li>
               </ul>
             </td>
@@ -395,21 +644,21 @@
             <td class="step-body-cell">
               <div class="step-title">Take Your Turn</div>
               <ol class="sub-steps">
-                <li><strong>Pick a card</strong> from the face-up row (skip any card whose requirement you don&rsquo;t meet).</li>
+                <li><strong>Pick a card</strong> from the board (skip any card whose requirement you don&rsquo;t meet).</li>
                 <li><strong>Optional &mdash; spend a Fate token</strong> (3 per Act) for one of three effects:
                   <table class="fate-strip">
                     <tr>
-                      <td><span class="fate-label">Cycle</span>Send one card in the row to the bottom of the deck and flip a replacement.</td>
-                      <td><span class="fate-label">Hold</span>Pin a card in the row so it stays out instead of being shuffled back.</td>
+                      <td><span class="fate-label">Search</span>Search the current Act deck, pick a card you like, and add it to the board.</td>
+                      <td><span class="fate-label">Hold</span>Pin a card on the board so it stays out instead of being shuffled back.</td>
                       <td><span class="fate-label">Push</span>Add <strong>+2</strong> to a check roll.</td>
                     </tr>
                   </table>
                 </li>
-                <li><strong>Choose one of the two paths</strong> after reading the circumstance. Multiple players may pick the same path to share a backstory tie. If the path lists a check, roll <strong>1d10 + Stat/Skill</strong> &mdash; when players share a path, the <strong>highest total check</strong> resolves it for everyone walking it.</li>
-                <li><strong>Apply every pill</strong> on your chosen path to your Character Sheet, and add <strong>+1</strong> to that path&rsquo;s Alignment tally.</li>
-                <li><strong>Write a brief hook note</strong> on the back of your sheet to record what happened. That fills <strong>1 of your 3 slots</strong> for the Act.</li>
+                <li><strong>Choose one of the two paths</strong> after reading the circumstance. Multiple players may pick the same path to share a backstory tie. If the path lists a check, roll <strong>1d10 + Stat/Skill</strong> against its DC &mdash; when players share a path, the <strong>highest total check</strong> resolves it for everyone walking it.</li>
+                <li><strong>Apply every stat change</strong> (bonuses and penalties) on your chosen path to your Character Sheet, and add <strong>+1</strong> to that path&rsquo;s Alignment tally.</li>
+                <li><strong>Log your choice</strong> on your Path Log Sheet. That fills <strong>1 of your 3 slots</strong> for the Act.</li>
               </ol>
-              <div class="round-note"><strong>End of Round:</strong> Shuffle passed cards and any unpinned cards back into the current Act&rsquo;s deck, then deal a fresh row of <strong>Players + 2</strong> cards.</div>
+              <div class="round-note"><strong>End of Round:</strong> Shuffle passed cards and any unpinned cards back into the current Act&rsquo;s deck, then flip a fresh board equal to the number of players.</div>
             </td>
           </tr>
         </table>
@@ -419,8 +668,8 @@
             <td class="step-badge-cell"><span class="step-badge">3</span></td>
             <td class="step-body-cell">
               <div class="step-title">Finish an Act</div>
-              <p>Once every player has completed <strong>3 cards</strong> for the current Act, clear the row, reset every player&rsquo;s Fate tokens back to <strong>3</strong>, and deal a new row from the next deck:</p>
-              <p style="text-align:center;margin:5pt 0 2pt;font-size:10.5pt;font-weight:800;letter-spacing:0.03em;color:#1f1f1f;">
+              <p>Once every player has completed <strong>3 cards</strong> for the current Act, clear the board, reset every player&rsquo;s Fate tokens back to <strong>3</strong>, and deal a fresh board equal to the number of players from the next deck:</p>
+              <p style="text-align:center;margin:7pt 0 3pt;font-size:10.8pt;font-weight:800;letter-spacing:0.03em;color:#1f1f1f;">
                 Act I (Child) &nbsp;&rarr;&nbsp; Act II (Adolescent) &nbsp;&rarr;&nbsp; Act III (Young Adult)
               </p>
             </td>
@@ -432,42 +681,958 @@
             <td class="step-badge-cell"><span class="step-badge">4</span></td>
             <td class="step-body-cell">
               <div class="step-title">Finish Your Character</div>
-              <p>After <strong>9 cards total</strong>, add up your final <strong>Status Pools</strong>, <strong>Attributes</strong>, and <strong>Skills</strong>. Compare your Alignment tallies across both axes (<strong>Law vs. Chaos</strong> and <strong>Good vs. Evil</strong>): your highest tally sets your starting alignment &mdash; <strong>ties mean Neutral</strong>.</p>
+              <p>After <strong>9 cards total</strong>, add up your final stats and compare your Alignment tallies across both axes (<strong>Law vs. Chaos</strong> and <strong>Good vs. Evil</strong>). Your highest tally sets your starting alignment &mdash; <strong>ties mean Neutral</strong>.</p>
+              <p style="font-size:9.2pt;font-style:italic;color:#4d4d4d;margin-top:4pt;">Alignment is a running tally across all 9 cards, not a permanent label from any single choice.</p>
             </td>
           </tr>
         </table>
 
-        <div class="key-box">
-          <div class="key-title">Card Key</div>
-          <table class="pill-row">
-            <tr>
-              <td style="width:20%;"><span class="mod phys">Physical</span></td>
-              <td style="width:19%;"><span class="mod ment">Mental</span></td>
-              <td style="width:21%;"><span class="mod emot">Emotional</span></td>
-              <td style="width:20%;"><span class="mod neg">&minus;1 Bane</span></td>
-              <td style="width:20%;"><span class="mod align">+1 Align</span></td>
-            </tr>
-            <tr>
-              <td>Crimson: Body &amp; STR/DEX/END</td>
-              <td>Slate Blue: Mind &amp; INT/WIT/RES</td>
-              <td>Gold: Emotion &amp; CHA/EMP/PRE</td>
-              <td>Dashed border: penalty (&minus;)</td>
-              <td>Charcoal: running tally</td>
-            </tr>
-          </table>
-          <p class="key-note">Alignment is a running tally across all 9 cards &mdash; not a permanent label from any single choice.</p>
-        </div>
-
         <div class="page-foot">
           <table>
             <tr>
-              <td>Beginnings &middot; Core Modular TTRPG</td>
-              <td class="r">Player How-To Guide &middot; Page 1 / 1</td>
+              <td>Beginnings</td>
+              <td class="r">Page 1 / 5</td>
             </tr>
           </table>
         </div>
       </div>
     </div>
   </section>
+
+  
+  <section class="sheet">
+    <div class="frame">
+      <div class="frame-inner">
+        <div class="banner compact">
+          <h1>Path Log Sheet</h1>
+        </div>
+
+        <table class="log-meta">
+          <tr>
+            <td style="width:52%;"><span class="meta-label">Character Name</span></td>
+            <td style="width:24%;"><span class="meta-label">Heritage</span></td>
+            <td style="width:24%;"><span class="meta-label">Final Alignment</span></td>
+          </tr>
+        </table>
+
+        <table class="path-log">
+          <thead>
+            <tr>
+              <th style="width:28%;">Card / Path Chosen</th>
+              <th style="width:26%;">Stat &amp; Alignment Changes</th>
+              <th style="width:46%;">How It Shaped Your Character</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="act-band"><td colspan="3">Act I &mdash; Child</td></tr>
+            <tr><td><span class="slot-num">1</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td><span class="slot-num">2</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td><span class="slot-num">3</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr class="act-band"><td colspan="3">Act II &mdash; Adolescent</td></tr>
+            <tr><td><span class="slot-num">4</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td><span class="slot-num">5</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td><span class="slot-num">6</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr class="act-band"><td colspan="3">Act III &mdash; Young Adult</td></tr>
+            <tr><td><span class="slot-num">7</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td><span class="slot-num">8</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td><span class="slot-num">9</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          </tbody>
+        </table>
+
+        <div class="page-foot">
+          <table>
+            <tr>
+              <td>Beginnings &middot; Path Log</td>
+              <td class="r">Page 2 / 5</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  
+  <section class="pg-sheet">
+    
+<div class="pg-card-wrap">
+  <div class="pg-card-inner">
+    <table class="pg-head">
+      <tr>
+        <td>
+          <div class="pg-arch">The Sworn Knight</div>
+          <div class="pg-name">Sir Aldric Vance &middot; Human</div>
+        </td>
+        <td class="pg-align-cell">
+          <span class="pg-align-badge">Lawful Good</span>
+          <div class="pg-align-tally">Law 7 · Good 2</div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="pg-concept">A river-town youth who forged strict discipline to hold the pass and shield the helpless.</div>
+
+    <table class="stat-grid">
+      <tr>
+        <td style="width:25%;">
+          <div class="stat-box">
+            <div class="stat-box-title">Status Pools</div>
+            <table class="kv">
+              <tr><td>Body</td><td class="v">12</td></tr><tr><td>Mind</td><td class="v">10</td></tr><tr><td>Emotion</td><td class="v">11</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box phys">
+            <div class="stat-box-title">Physical</div>
+            <table class="kv">
+              <tr><td>STR</td><td class="v">14</td></tr><tr><td>DEX</td><td class="v">11</td></tr><tr><td>END</td><td class="v">13</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box ment">
+            <div class="stat-box-title">Mental</div>
+            <table class="kv">
+              <tr><td>INT</td><td class="v">10</td></tr><tr><td>WIT</td><td class="v">11</td></tr><tr><td>RES</td><td class="v">12</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box emot">
+            <div class="stat-box-title">Emotional</div>
+            <table class="kv">
+              <tr><td>CHA</td><td class="v">10</td></tr><tr><td>EMP</td><td class="v">12</td></tr><tr><td>PRE</td><td class="v">12</td></tr>
+            </table>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="sub-head">Trained Skills (Rank)</div>
+    <div class="skill-strip">
+      <span class="sk-chip">Melee +6</span><span class="sk-chip">Leadership +4</span><span class="sk-chip">Fortitude +3</span><span class="sk-chip">Acrobatics +1</span><span class="sk-chip">Athletics +1</span><span class="sk-chip">Insight +1</span><span class="sk-chip">Intimidation +1</span><span class="sk-chip">Perception +1</span>
+    </div>
+
+    <div class="sub-head">9-Card Beginnings Path Trail</div>
+    <table class="hooks">
+      <thead>
+        <tr>
+          <th style="width:8%;">Act</th>
+          <th style="width:40%;">Card Title</th>
+          <th style="width:40%;">Path Chosen</th>
+          <th style="width:12%;">Align</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>I</strong></td>
+          <td>Child of a River Town</td>
+          <td>Human</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>I</strong></td>
+          <td>Following the Caravan Track</td>
+          <td>Disciplined Guide</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr>
+          <td><strong>I</strong></td>
+          <td>Growing Up Unwatched</td>
+          <td>Self-Taught Steward</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>II</strong></td>
+          <td>A Halt at the Narrow Pass</td>
+          <td>Hold the Narrow Pass</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr>
+          <td><strong>II</strong></td>
+          <td>A Challenge Too Big</td>
+          <td>Fight by the Book</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>II</strong></td>
+          <td>A Trial With a Tough Crew</td>
+          <td>Stand Up for the Newcomer</td>
+          <td>Good</td>
+        </tr>
+        
+        <tr>
+          <td><strong>III</strong></td>
+          <td>A Vigil Before Dawn</td>
+          <td>Swear to the Code</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>III</strong></td>
+          <td>At the Final Bell</td>
+          <td>Secure the Peace Cleanly</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr>
+          <td><strong>III</strong></td>
+          <td>When the Ward Faltered</td>
+          <td>Take the Sting to Spare Another</td>
+          <td>Good</td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <div class="card-foot">Derived from 9 validated Beginnings cards</div>
+  </div>
+</div>
+
+    <div class="cut-line">
+      <div class="cut-rule"></div>
+      <div class="cut-label">&#9986; Cut along dashed line &middot; Example Builds &middot; Page 1 / 3 &#9986;</div>
+    </div>
+    
+    
+<div class="pg-card-wrap">
+  <div class="pg-card-inner">
+    <table class="pg-head">
+      <tr>
+        <td>
+          <div class="pg-arch">The Street-Smart Rogue</div>
+          <div class="pg-name">Pip Nimblefoot &middot; Halfling</div>
+        </td>
+        <td class="pg-align-cell">
+          <span class="pg-align-badge">Chaotic Evil</span>
+          <div class="pg-align-tally">Chaos 8 · Evil 1</div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="pg-concept">A quick-fingered scoundrel who laughs off curfews, runs the rooftops, and never folds a wager.</div>
+
+    <table class="stat-grid">
+      <tr>
+        <td style="width:25%;">
+          <div class="stat-box">
+            <div class="stat-box-title">Status Pools</div>
+            <table class="kv">
+              <tr><td>Body</td><td class="v">11</td></tr><tr><td>Mind</td><td class="v">11</td></tr><tr><td>Emotion</td><td class="v">11</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box phys">
+            <div class="stat-box-title">Physical</div>
+            <table class="kv">
+              <tr><td>STR</td><td class="v">10</td></tr><tr><td>DEX</td><td class="v">16</td></tr><tr><td>END</td><td class="v">11</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box ment">
+            <div class="stat-box-title">Mental</div>
+            <table class="kv">
+              <tr><td>INT</td><td class="v">11</td></tr><tr><td>WIT</td><td class="v">14</td></tr><tr><td>RES</td><td class="v">8</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box emot">
+            <div class="stat-box-title">Emotional</div>
+            <table class="kv">
+              <tr><td>CHA</td><td class="v">13</td></tr><tr><td>EMP</td><td class="v">9</td></tr><tr><td>PRE</td><td class="v">13</td></tr>
+            </table>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="sub-head">Trained Skills (Rank)</div>
+    <div class="skill-strip">
+      <span class="sk-chip">Acrobatics +4</span><span class="sk-chip">Deception +4</span><span class="sk-chip">Streetwise +3</span><span class="sk-chip">Intimidation +2</span><span class="sk-chip">Aim +1</span><span class="sk-chip">Athletics +1</span><span class="sk-chip">Deduction +1</span><span class="sk-chip">Insight +1</span><span class="sk-chip">Tinkering +1</span>
+    </div>
+
+    <div class="sub-head">9-Card Beginnings Path Trail</div>
+    <table class="hooks">
+      <thead>
+        <tr>
+          <th style="width:8%;">Act</th>
+          <th style="width:40%;">Card Title</th>
+          <th style="width:40%;">Path Chosen</th>
+          <th style="width:12%;">Align</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>I</strong></td>
+          <td>Child of a Tinker&#39;s Burrow</td>
+          <td>Halfling</td>
+          <td>Evil</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>I</strong></td>
+          <td>Taken In by Strangers</td>
+          <td>Self-Reliant Youth</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr>
+          <td><strong>I</strong></td>
+          <td>Summoned to the Parlor</td>
+          <td>Wayward Scion</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>II</strong></td>
+          <td>A Reckless Wager</td>
+          <td>Double or Nothing</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr>
+          <td><strong>II</strong></td>
+          <td>Trading Without a Stamp</td>
+          <td>Hawk Goods From a Pack</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>II</strong></td>
+          <td>Caught After Curfew</td>
+          <td>Run the Rooftops</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr>
+          <td><strong>III</strong></td>
+          <td>One Last Contest</td>
+          <td>Outshine Them With Bold Style</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>III</strong></td>
+          <td>A Name in the Crowd</td>
+          <td>Slip Out of the Spotlight</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr>
+          <td><strong>III</strong></td>
+          <td>Before the Last Light</td>
+          <td>Improvise a Daring Extraction</td>
+          <td>Chaos</td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <div class="card-foot">Derived from 9 validated Beginnings cards</div>
+  </div>
+</div>
+
+    
+  </section>
+  
+  <section class="pg-sheet">
+    
+<div class="pg-card-wrap">
+  <div class="pg-card-inner">
+    <table class="pg-head">
+      <tr>
+        <td>
+          <div class="pg-arch">The Bookish Arcanist</div>
+          <div class="pg-name">Lyra Starwell &middot; High Elf</div>
+        </td>
+        <td class="pg-align-cell">
+          <span class="pg-align-badge">Lawful</span>
+          <div class="pg-align-tally">Law 9</div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="pg-concept">A meticulous scholar who copies every seal, records every detail, and never trusts an untested rune.</div>
+
+    <table class="stat-grid">
+      <tr>
+        <td style="width:25%;">
+          <div class="stat-box">
+            <div class="stat-box-title">Status Pools</div>
+            <table class="kv">
+              <tr><td>Body</td><td class="v">8</td></tr><tr><td>Mind</td><td class="v">13</td></tr><tr><td>Emotion</td><td class="v">12</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box phys">
+            <div class="stat-box-title">Physical</div>
+            <table class="kv">
+              <tr><td>STR</td><td class="v">9</td></tr><tr><td>DEX</td><td class="v">11</td></tr><tr><td>END</td><td class="v">11</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box ment">
+            <div class="stat-box-title">Mental</div>
+            <table class="kv">
+              <tr><td>INT</td><td class="v">16</td></tr><tr><td>WIT</td><td class="v">11</td></tr><tr><td>RES</td><td class="v">15</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box emot">
+            <div class="stat-box-title">Emotional</div>
+            <table class="kv">
+              <tr><td>CHA</td><td class="v">10</td></tr><tr><td>EMP</td><td class="v">11</td></tr><tr><td>PRE</td><td class="v">11</td></tr>
+            </table>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="sub-head">Trained Skills (Rank)</div>
+    <div class="skill-strip">
+      <span class="sk-chip">Arcana +6</span><span class="sk-chip">Deduction +4</span><span class="sk-chip">Deception +2</span><span class="sk-chip">Perception +2</span><span class="sk-chip">Focus +1</span><span class="sk-chip">Insight +1</span><span class="sk-chip">Streetwise +1</span><span class="sk-chip">Tinkering +1</span>
+    </div>
+
+    <div class="sub-head">9-Card Beginnings Path Trail</div>
+    <table class="hooks">
+      <thead>
+        <tr>
+          <th style="width:8%;">Act</th>
+          <th style="width:40%;">Card Title</th>
+          <th style="width:40%;">Path Chosen</th>
+          <th style="width:12%;">Align</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>I</strong></td>
+          <td>Child of the Quiet Canopy</td>
+          <td>High Elf</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>I</strong></td>
+          <td>Under an Elder&#39;s Roof</td>
+          <td>Devoted Pupil</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr>
+          <td><strong>I</strong></td>
+          <td>Counting Coins at Dusk</td>
+          <td>Ledger Keeper</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>II</strong></td>
+          <td>A Door Marked Off-Limits</td>
+          <td>Study the Seals</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr>
+          <td><strong>II</strong></td>
+          <td>A Place by the Master</td>
+          <td>Master the Fundamentals</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>II</strong></td>
+          <td>Left Unattended in the Dust</td>
+          <td>Turn It Over Intact</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr>
+          <td><strong>III</strong></td>
+          <td>Access to the Reading Room</td>
+          <td>Preserve Forgotten Knowledge</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>III</strong></td>
+          <td>An Old Memory Returns</td>
+          <td>Face Old Doubts With Resolve</td>
+          <td>Law</td>
+        </tr>
+        
+        <tr>
+          <td><strong>III</strong></td>
+          <td>A Finding Nobody Expected</td>
+          <td>Verify and Record Every Detail</td>
+          <td>Law</td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <div class="card-foot">Derived from 9 validated Beginnings cards</div>
+  </div>
+</div>
+
+    <div class="cut-line">
+      <div class="cut-rule"></div>
+      <div class="cut-label">&#9986; Cut along dashed line &middot; Example Builds &middot; Page 2 / 3 &#9986;</div>
+    </div>
+    
+    
+<div class="pg-card-wrap">
+  <div class="pg-card-inner">
+    <table class="pg-head">
+      <tr>
+        <td>
+          <div class="pg-arch">The Woods-Wise Ranger</div>
+          <div class="pg-name">Sylva Greenbough &middot; Wood Elf</div>
+        </td>
+        <td class="pg-align-cell">
+          <span class="pg-align-badge">Chaotic Good</span>
+          <div class="pg-align-tally">Chaos 5 · Good 4</div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="pg-concept">An eclipse-born trailblazer who watches over lost travelers and slips away before anyone says thanks.</div>
+
+    <table class="stat-grid">
+      <tr>
+        <td style="width:25%;">
+          <div class="stat-box">
+            <div class="stat-box-title">Status Pools</div>
+            <table class="kv">
+              <tr><td>Body</td><td class="v">13</td></tr><tr><td>Mind</td><td class="v">9</td></tr><tr><td>Emotion</td><td class="v">11</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box phys">
+            <div class="stat-box-title">Physical</div>
+            <table class="kv">
+              <tr><td>STR</td><td class="v">10</td></tr><tr><td>DEX</td><td class="v">16</td></tr><tr><td>END</td><td class="v">9</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box ment">
+            <div class="stat-box-title">Mental</div>
+            <table class="kv">
+              <tr><td>INT</td><td class="v">10</td></tr><tr><td>WIT</td><td class="v">13</td></tr><tr><td>RES</td><td class="v">9</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box emot">
+            <div class="stat-box-title">Emotional</div>
+            <table class="kv">
+              <tr><td>CHA</td><td class="v">13</td></tr><tr><td>EMP</td><td class="v">13</td></tr><tr><td>PRE</td><td class="v">12</td></tr>
+            </table>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="sub-head">Trained Skills (Rank)</div>
+    <div class="skill-strip">
+      <span class="sk-chip">Perception +5</span><span class="sk-chip">Aim +4</span><span class="sk-chip">Acrobatics +3</span><span class="sk-chip">Athletics +3</span><span class="sk-chip">Fortitude +2</span><span class="sk-chip">Insight +1</span>
+    </div>
+
+    <div class="sub-head">9-Card Beginnings Path Trail</div>
+    <table class="hooks">
+      <thead>
+        <tr>
+          <th style="width:8%;">Act</th>
+          <th style="width:40%;">Card Title</th>
+          <th style="width:40%;">Path Chosen</th>
+          <th style="width:12%;">Align</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>I</strong></td>
+          <td>Born Under the Harvest Eclipse</td>
+          <td>Wood Elf</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>I</strong></td>
+          <td>A Full Table Every Evening</td>
+          <td>Open-Hearted Listener</td>
+          <td>Good</td>
+        </tr>
+        
+        <tr>
+          <td><strong>I</strong></td>
+          <td>A Quiet Childhood Corner</td>
+          <td>Gentle Watcher</td>
+          <td>Good</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>II</strong></td>
+          <td>Left Unattended in the Dust</td>
+          <td>Return It to Its Owner</td>
+          <td>Good</td>
+        </tr>
+        
+        <tr>
+          <td><strong>II</strong></td>
+          <td>Caught After Curfew</td>
+          <td>Draw the Watch Away</td>
+          <td>Good</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>II</strong></td>
+          <td>A Simple Delivery</td>
+          <td>Take a Wild Shortcut</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr>
+          <td><strong>III</strong></td>
+          <td>When the Ward Faltered</td>
+          <td>Shatter It With a Wild Gamble</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>III</strong></td>
+          <td>A Vote in the Hall</td>
+          <td>Flout Stuffy Tradition</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr>
+          <td><strong>III</strong></td>
+          <td>A Name in the Crowd</td>
+          <td>Slip Out of the Spotlight</td>
+          <td>Chaos</td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <div class="card-foot">Derived from 9 validated Beginnings cards</div>
+  </div>
+</div>
+
+    
+  </section>
+  
+  <section class="pg-sheet last">
+    
+<div class="pg-card-wrap">
+  <div class="pg-card-inner">
+    <table class="pg-head">
+      <tr>
+        <td>
+          <div class="pg-arch">The Charming Troubadour</div>
+          <div class="pg-name">Julian Fairweather &middot; Half-Elf</div>
+        </td>
+        <td class="pg-align-cell">
+          <span class="pg-align-badge">Chaotic Good</span>
+          <div class="pg-align-tally">Chaos 4 · Good 4 · Evil 1</div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="pg-concept">A warm-voiced wanderer who turns rivals into allies and champions whoever got left behind.</div>
+
+    <table class="stat-grid">
+      <tr>
+        <td style="width:25%;">
+          <div class="stat-box">
+            <div class="stat-box-title">Status Pools</div>
+            <table class="kv">
+              <tr><td>Body</td><td class="v">10</td></tr><tr><td>Mind</td><td class="v">10</td></tr><tr><td>Emotion</td><td class="v">13</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box phys">
+            <div class="stat-box-title">Physical</div>
+            <table class="kv">
+              <tr><td>STR</td><td class="v">11</td></tr><tr><td>DEX</td><td class="v">13</td></tr><tr><td>END</td><td class="v">11</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box ment">
+            <div class="stat-box-title">Mental</div>
+            <table class="kv">
+              <tr><td>INT</td><td class="v">10</td></tr><tr><td>WIT</td><td class="v">9</td></tr><tr><td>RES</td><td class="v">11</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box emot">
+            <div class="stat-box-title">Emotional</div>
+            <table class="kv">
+              <tr><td>CHA</td><td class="v">15</td></tr><tr><td>EMP</td><td class="v">15</td></tr><tr><td>PRE</td><td class="v">10</td></tr>
+            </table>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="sub-head">Trained Skills (Rank)</div>
+    <div class="skill-strip">
+      <span class="sk-chip">Insight +5</span><span class="sk-chip">Persuasion +4</span><span class="sk-chip">Leadership +2</span><span class="sk-chip">Streetwise +2</span><span class="sk-chip">Arcana +1</span><span class="sk-chip">Deception +1</span><span class="sk-chip">Deduction +1</span><span class="sk-chip">Fortitude +1</span><span class="sk-chip">Tinkering +1</span>
+    </div>
+
+    <div class="sub-head">9-Card Beginnings Path Trail</div>
+    <table class="hooks">
+      <thead>
+        <tr>
+          <th style="width:8%;">Act</th>
+          <th style="width:40%;">Card Title</th>
+          <th style="width:40%;">Path Chosen</th>
+          <th style="width:12%;">Align</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>I</strong></td>
+          <td>Born on the Border Road</td>
+          <td>Half-Elf</td>
+          <td>Evil</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>I</strong></td>
+          <td>Sleeping Under Canvas</td>
+          <td>Warm Wayfarer</td>
+          <td>Good</td>
+        </tr>
+        
+        <tr>
+          <td><strong>I</strong></td>
+          <td>Taught at the Hearthside</td>
+          <td>Compassionate Heir</td>
+          <td>Good</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>II</strong></td>
+          <td>Before the Market Clerk</td>
+          <td>Share Surplus With Neighbors</td>
+          <td>Good</td>
+        </tr>
+        
+        <tr>
+          <td><strong>II</strong></td>
+          <td>An Unclaimed Bundle</td>
+          <td>Test It on Your Own</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>II</strong></td>
+          <td>Beyond the Locked Gate</td>
+          <td>Dare the Threshold</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr>
+          <td><strong>III</strong></td>
+          <td>The Night Before the Truce</td>
+          <td>Strike an Unlikely Handshake</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>III</strong></td>
+          <td>A Petition Ignored</td>
+          <td>Outwit a Petty Warden</td>
+          <td>Chaos</td>
+        </tr>
+        
+        <tr>
+          <td><strong>III</strong></td>
+          <td>Entrusted With a Ledger</td>
+          <td>Champion the Forgotten</td>
+          <td>Good</td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <div class="card-foot">Derived from 9 validated Beginnings cards</div>
+  </div>
+</div>
+
+    <div class="cut-line">
+      <div class="cut-rule"></div>
+      <div class="cut-label">&#9986; Cut along dashed line &middot; Example Builds &middot; Page 3 / 3 &#9986;</div>
+    </div>
+    
+    
+<div class="pg-card-wrap">
+  <div class="pg-card-inner">
+    <table class="pg-head">
+      <tr>
+        <td>
+          <div class="pg-arch">The Hard-Bitten Sellsword</div>
+          <div class="pg-name">Korgath Ironscar &middot; Orc</div>
+        </td>
+        <td class="pg-align-cell">
+          <span class="pg-align-badge">Lawful Evil</span>
+          <div class="pg-align-tally">Law 1 · Good 1 · Evil 7</div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="pg-concept">A winter-born mercenary who trusts only steel, endurance, and the weight of a sworn contract.</div>
+
+    <table class="stat-grid">
+      <tr>
+        <td style="width:25%;">
+          <div class="stat-box">
+            <div class="stat-box-title">Status Pools</div>
+            <table class="kv">
+              <tr><td>Body</td><td class="v">13</td></tr><tr><td>Mind</td><td class="v">9</td></tr><tr><td>Emotion</td><td class="v">11</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box phys">
+            <div class="stat-box-title">Physical</div>
+            <table class="kv">
+              <tr><td>STR</td><td class="v">15</td></tr><tr><td>DEX</td><td class="v">13</td></tr><tr><td>END</td><td class="v">14</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box ment">
+            <div class="stat-box-title">Mental</div>
+            <table class="kv">
+              <tr><td>INT</td><td class="v">10</td></tr><tr><td>WIT</td><td class="v">9</td></tr><tr><td>RES</td><td class="v">14</td></tr>
+            </table>
+          </div>
+        </td>
+        <td style="width:25%;">
+          <div class="stat-box emot">
+            <div class="stat-box-title">Emotional</div>
+            <table class="kv">
+              <tr><td>CHA</td><td class="v">11</td></tr><tr><td>EMP</td><td class="v">9</td></tr><tr><td>PRE</td><td class="v">10</td></tr>
+            </table>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="sub-head">Trained Skills (Rank)</div>
+    <div class="skill-strip">
+      <span class="sk-chip">Melee +5</span><span class="sk-chip">Fortitude +4</span><span class="sk-chip">Intimidation +3</span><span class="sk-chip">Aim +1</span><span class="sk-chip">Athletics +1</span><span class="sk-chip">Composure +1</span><span class="sk-chip">Deduction +1</span><span class="sk-chip">Exertion +1</span><span class="sk-chip">Tinkering +1</span>
+    </div>
+
+    <div class="sub-head">9-Card Beginnings Path Trail</div>
+    <table class="hooks">
+      <thead>
+        <tr>
+          <th style="width:8%;">Act</th>
+          <th style="width:40%;">Card Title</th>
+          <th style="width:40%;">Path Chosen</th>
+          <th style="width:12%;">Align</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>I</strong></td>
+          <td>Born on the Darkest Day</td>
+          <td>Orc</td>
+          <td>Good</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>I</strong></td>
+          <td>Following the Caravan Track</td>
+          <td>Shrewd Drifter</td>
+          <td>Evil</td>
+        </tr>
+        
+        <tr>
+          <td><strong>I</strong></td>
+          <td>Hauling at the Docks</td>
+          <td>Hard-Driven Worker</td>
+          <td>Evil</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>II</strong></td>
+          <td>A Challenge Too Big</td>
+          <td>Strike Below the Mark</td>
+          <td>Evil</td>
+        </tr>
+        
+        <tr>
+          <td><strong>II</strong></td>
+          <td>Tested by the Veterans</td>
+          <td>Crush a Rival Recruit</td>
+          <td>Evil</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>II</strong></td>
+          <td>Footsteps Beyond the Bell</td>
+          <td>Trade Someone&#39;s Name</td>
+          <td>Evil</td>
+        </tr>
+        
+        <tr>
+          <td><strong>III</strong></td>
+          <td>A Presence in the Hollow</td>
+          <td>Overthrow a Gentle Guardian</td>
+          <td>Evil</td>
+        </tr>
+        
+        <tr class="alt">
+          <td><strong>III</strong></td>
+          <td>The Closed Gatehouse</td>
+          <td>Shatter a Peaceful Sanctuary&#39;s Gate</td>
+          <td>Evil</td>
+        </tr>
+        
+        <tr>
+          <td><strong>III</strong></td>
+          <td>A Vigil Before Dawn</td>
+          <td>Swear to the Code</td>
+          <td>Law</td>
+        </tr>
+        
+      </tbody>
+    </table>
+
+    <div class="card-foot">Derived from 9 validated Beginnings cards</div>
+  </div>
+</div>
+
+    
+  </section>
+  
 </body>
 </html>
+
+

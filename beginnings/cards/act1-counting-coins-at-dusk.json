@@ -26,7 +26,7 @@
       ],
       "character_hook": "Kept tidy records and honest weights, trusting order and fair measure to build lasting respect.",
       "check": "Resolve",
-      "dc": 12
+      "dc": 11
     },
     {
       "name": "Fair Broker",
@@ -59,7 +59,7 @@
         }
       ],
       "character_hook": "Tried to ensure every trade left both sides better off, valuing goodwill over a quick profit.",
-      "check": "Resolve",
+      "check": "Presence",
       "dc": 12
     }
   ]

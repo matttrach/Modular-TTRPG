@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Whistled and ran the opposite way so a frightened group could scramble to safety unharmed.",
-      "check": "Exertion",
-      "dc": 15
+      "check": "Acrobatics",
+      "dc": 14
     }
   ]
 }

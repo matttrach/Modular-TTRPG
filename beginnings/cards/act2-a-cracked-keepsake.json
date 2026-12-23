@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Spent long nights searching and mending a damaged keepsake before returning it with gratitude.",
-      "check": "Perception",
-      "dc": 14
+      "check": "Focus",
+      "dc": 15
     }
   ],
   "requirement": "Good 1+"

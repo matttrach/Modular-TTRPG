@@ -89,8 +89,8 @@
         }
       ],
       "character_hook": "Drove out a gentle creature defending its young just to claim the quiet den and prize it protected.",
-      "check": "Tinkering",
-      "dc": 18
+      "check": "Melee",
+      "dc": 16
     }
   ]
 }

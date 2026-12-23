@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Took an urgent packet and advance pay from a desperate household, then dumped the errand and kept every coin.",
-      "check": "Perception",
-      "dc": 14
+      "check": "Athletics",
+      "dc": 15
     }
   ]
 }

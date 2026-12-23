@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Refused to bolt while another voice echoed inside, clawing rubble free until both of you stumbled clear.",
-      "check": "Insight",
-      "dc": 15
+      "check": "Athletics",
+      "dc": 14
     }
   ]
 }

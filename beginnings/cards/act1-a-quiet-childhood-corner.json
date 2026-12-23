@@ -26,7 +26,7 @@
       ],
       "character_hook": "Spent quiet years watching the seasons turn and ordering scattered thoughts into careful understanding.",
       "check": "Wits",
-      "dc": 12
+      "dc": 13
     },
     {
       "name": "Gentle Watcher",
@@ -59,7 +59,7 @@
         }
       ],
       "character_hook": "Found peace in stillness and carried a gentle, attentive concern for anyone passing nearby.",
-      "check": "Wits",
+      "check": "Presence",
       "dc": 12
     }
   ]

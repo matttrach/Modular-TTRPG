@@ -4,18 +4,18 @@ Solo or cooperative backstory/character-creation module inspired by a simplified
 
 ## Locked-In Core Loop
 
-- **Row Size:** Flip **Player Count + 2** Story Hook cards per round.
+- **Row Size:** Flip a number of Story Hook cards **equal to the number of players** at the start of each Act/round.
 - **Fate Tokens:** **3 Fate tokens per Act** per player. Spend 1 token to:
-  - **Cycle:** Send an unwanted card from the row to the bottom of the deck and flip a replacement.
+  - **Search:** Search the current Act deck, pick a card you like, and add it to the board.
   - **Hold:** Pin a card in the row so it is **not** shuffled back at the end of the round.
   - **Push:** Add **+2** to a check.
 - **Simultaneous Path Selection:** Players pick an eligible Hook card and one of its two alignment-tied paths (`Law` / `Chaos` / `Good` / `Evil`). Multiple players may share a path.
 - **Resolution (`1d10 + Stat/Skill`):** Everyone on a path rolls; the **highest total check** resolves the path for everyone walking it. Passing fills **1 of 3 slots** for the Act and grants all path rewards (creating a shared backstory tie when done together).
 - **End of Round:** Passed cards and unpinned cards shuffle back into the deck.
 - **Acts & Progression:** `3 Acts × 3 Hooks` per character (`9` total):
-  - **Act I (Child):** No alignment gates. The **12 heritage cards** are auto-choice (no roll); the **24 event cards** use **`DC 12`**.
-  - **Act II (Adolescent):** Every path uses **`DC 14–15`**; **12 of 36 cards** carry alignment gates (`3` each: `Law 1+`, `Chaos 1+`, `Good 1+`, `Evil 1+`).
-  - **Act III (Young Adult):** Every path uses **`DC 16–18`**; **12 of 36 cards** carry alignment gates (`3` each: `Law 2+`, `Chaos 2+`, `Good 2+`, `Evil 2+`).
+  - **Act I (Child):** No alignment gates. The **12 heritage cards** are auto-choice (no roll); the **24 event cards** use **`DC 11–13`** (distinct DC per path, avg `12.0`).
+  - **Act II (Adolescent):** Every card pairs **`DC 14` vs. `DC 15`** (avg `14.5`); **12 of 36 cards** carry alignment gates (`3` each: `Law 1+`, `Chaos 1+`, `Good 1+`, `Evil 1+`).
+  - **Act III (Young Adult):** Every card pairs two distinct DCs from **`DC 16–18`** (avg `17.0`); **12 of 36 cards** carry alignment gates (`3` each: `Law 2+`, `Chaos 2+`, `Good 2+`, `Evil 2+`).
 
 ## Creative, Content & Alignment Rules
 
@@ -110,7 +110,7 @@ Store one Story Hook card per JSON file inside `beginnings/cards/`, named to mat
 - `print.go` / `print_test.go` — Ink-saving US Letter (`3×3`) printable HTML card sheet generator matching `docs/character-sheet.png`.
 - `cmd/simhooks/` — CLI Monte Carlo simulation runner.
 - `cmd/printhooks/` — CLI printable HTML generator (writes `beginnings/print/cards.html`).
-- `print_rules.go` / `cmd/printrules/` — 2-page ink-saving US Letter printable rules HTML generator (writes `beginnings/print/rules.html`).
+- `print_rules.go` / `cmd/printrules/` — 5-page ink-saving US Letter printable Beginnings packet generator (Page 1 rules, Page 2 Path Log Sheet, Pages 3–5 6 example builds; writes `beginnings/print/rules.html`).
 - `pregens.go` / `pregens_test.go` / `cmd/printpregens/` — 6 verified, tropey ready-to-play example characters derived from real 9-card runs and 3-page half-sheet US Letter printable HTML generator (writes `beginnings/print/pregens.html`).
 
 ### CLI Usage
@@ -145,7 +145,7 @@ Generate the ink-saving printable HTML sheet for all 108 cards (`12` US Letter p
 go run ./beginnings/cmd/printhooks -dir beginnings/cards -out beginnings/print/cards.html
 ```
 
-Generate the 2-page ink-saving printable player rules sheet (`beginnings/print/rules.html`):
+Generate the 5-page ink-saving printable Beginnings packet (`beginnings/print/rules.html` — rules, path log, and 6 example builds):
 
 ```bash
 go run ./beginnings/cmd/printrules -out beginnings/print/rules.html

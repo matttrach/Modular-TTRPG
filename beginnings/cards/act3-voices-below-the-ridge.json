@@ -36,7 +36,7 @@
       ],
       "character_hook": "Held a shaky rescue line together with clear orders and brought every single person home safely.",
       "check": "Focus",
-      "dc": 17
+      "dc": 16
     },
     {
       "name": "Carry the Last One Out Yourself",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Went back in alone after everyone else stopped, dragging the last stranded soul out to safety.",
       "check": "Exertion",
-      "dc": 17
+      "dc": 18
     }
   ],
   "requirement": "Law 2+"

@@ -99,8 +99,8 @@
         }
       ],
       "character_hook": "Cheated a struggling challenger who couldn't afford the loss and walked off with their family's last savings and tools.",
-      "check": "Intimidation",
-      "dc": 15
+      "check": "Deception",
+      "dc": 14
     }
   ]
 }

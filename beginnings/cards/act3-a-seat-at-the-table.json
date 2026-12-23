@@ -79,8 +79,8 @@
         }
       ],
       "character_hook": "Used public trust to siphon funds meant for repairs and aid, leaving ordinary households worse off.",
-      "check": "Persuasion",
-      "dc": 16
+      "check": "Aim",
+      "dc": 17
     }
   ]
 }

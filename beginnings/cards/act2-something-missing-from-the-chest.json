@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Framed an innocent, vulnerable peer with planted proof and watched them face exile and lasting ruin so you stayed clean.",
-      "check": "Focus",
-      "dc": 15
+      "check": "Deduction",
+      "dc": 14
     }
   ]
 }

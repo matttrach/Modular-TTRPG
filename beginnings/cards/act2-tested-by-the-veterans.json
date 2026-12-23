@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Beat down an outmatched recruit during trials just to impress the toughest members and claim their spot.",
-      "check": "Fortitude",
-      "dc": 15
+      "check": "Aim",
+      "dc": 14
     }
   ]
 }

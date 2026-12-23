@@ -60,7 +60,7 @@
       ],
       "character_hook": "Waded back into waist-deep current to haul a trapped neighbor up onto dry stone.",
       "check": "Exertion",
-      "dc": 15
+      "dc": 14
     }
   ],
   "requirement": "Law 1+"

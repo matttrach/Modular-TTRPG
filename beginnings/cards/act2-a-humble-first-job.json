@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Went out of your way on a humble errand to check on someone lonely, earning a lifelong friend.",
-      "check": "Deduction",
-      "dc": 15
+      "check": "Aim",
+      "dc": 14
     }
   ]
 }

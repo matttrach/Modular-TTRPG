@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Gave up personal profit so a fragile truce could finally take root and spare ordinary families years of grief.",
-      "check": "Streetwise",
-      "dc": 17
+      "check": "Persuasion",
+      "dc": 16
     }
   ]
 }

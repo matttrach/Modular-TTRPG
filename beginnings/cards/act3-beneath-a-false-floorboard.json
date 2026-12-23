@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Refused to hoard a breakthrough, opening your notes so everyone could benefit safely from what you found.",
-      "check": "Perception",
-      "dc": 16
+      "check": "Athletics",
+      "dc": 17
     }
   ],
   "requirement": "Chaos 2+"

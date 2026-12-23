@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Sold out an innocent bystander and cornered a weaker witness into silence so someone else took the harsh penalty for your mistake.",
-      "check": "Fortitude",
-      "dc": 15
+      "check": "Composure",
+      "dc": 14
     }
   ]
 }

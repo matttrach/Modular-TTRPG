@@ -89,8 +89,8 @@
         }
       ],
       "character_hook": "Defeated the rival who mattered most—a trusting friend—by turning their private fears against them to take their place.",
-      "check": "Streetwise",
-      "dc": 18
+      "check": "Deception",
+      "dc": 16
     }
   ]
 }

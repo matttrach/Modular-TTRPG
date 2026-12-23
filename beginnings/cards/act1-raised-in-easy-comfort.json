@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Let loyal friends take harsh blame for your cruel pranks, hiding behind affection while others lost their standing.",
-      "check": "Resolve",
-      "dc": 12
+      "check": "Endurance",
+      "dc": 13
     }
   ]
 }

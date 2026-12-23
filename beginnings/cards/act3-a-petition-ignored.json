@@ -36,7 +36,7 @@
       ],
       "character_hook": "Exposed a pompous local warden through sharp wit and public mockery until they stepped down in embarrassment.",
       "check": "Streetwise",
-      "dc": 17
+      "dc": 16
     },
     {
       "name": "Stand Up to an Unfair Boss",
@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Stood up to a harsh local overseer on behalf of mistreated workers and drove them out of the post peacefully.",
-      "check": "Streetwise",
-      "dc": 17
+      "check": "Persuasion",
+      "dc": 18
     }
   ],
   "requirement": "Good 2+"

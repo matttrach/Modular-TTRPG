@@ -26,7 +26,7 @@
       ],
       "character_hook": "Learned to read crowds, improvise deals, and adapt quickly when plans shifted overnight.",
       "check": "Wits",
-      "dc": 12
+      "dc": 13
     },
     {
       "name": "Debt-Collector",
@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Trapped struggling households in harsh terms and seized the last tools they needed to earn a living.",
-      "check": "Wits",
-      "dc": 12
+      "check": "Resolve",
+      "dc": 11
     }
   ]
 }

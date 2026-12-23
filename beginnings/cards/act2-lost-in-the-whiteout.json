@@ -60,7 +60,7 @@
       ],
       "character_hook": "Snatched the only working lantern and warm cloak while a weary companion slept, leaving them alone in the howling dark.",
       "check": "Persuasion",
-      "dc": 14
+      "dc": 15
     }
   ]
 }

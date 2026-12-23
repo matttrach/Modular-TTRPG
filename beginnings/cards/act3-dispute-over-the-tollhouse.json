@@ -36,7 +36,7 @@
       ],
       "character_hook": "Uncovered undeniable proof of skimming and formally had a corrupt local steward removed from the post.",
       "check": "Intimidation",
-      "dc": 18
+      "dc": 17
     },
     {
       "name": "Cast Out a Fair Caretaker",
@@ -89,7 +89,7 @@
         }
       ],
       "character_hook": "Ousted a fair, kindly local caretaker—or parent-like guardian—who stood in your way, just to claim their small seat of authority.",
-      "check": "Intimidation",
+      "check": "Deduction",
       "dc": 18
     }
   ]

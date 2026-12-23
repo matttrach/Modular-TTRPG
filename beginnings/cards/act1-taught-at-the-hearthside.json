@@ -26,7 +26,7 @@
       ],
       "character_hook": "Constantly interrupted careful explanations to ask why, eager to test every idea firsthand.",
       "check": "Empathy",
-      "dc": 12
+      "dc": 11
     },
     {
       "name": "Compassionate Heir",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Remembered an elder's quiet kindness most of all and tries to pass that same patience on to others.",
       "check": "Resolve",
-      "dc": 12
+      "dc": 13
     }
   ]
 }

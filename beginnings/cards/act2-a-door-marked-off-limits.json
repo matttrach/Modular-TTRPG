@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Broke the barrier protecting others from harm and roughed up an unarmed caretaker just to grab a valuable keepsake.",
-      "check": "Tinkering",
-      "dc": 15
+      "check": "Acrobatics",
+      "dc": 14
     }
   ],
   "requirement": "Evil 1+"

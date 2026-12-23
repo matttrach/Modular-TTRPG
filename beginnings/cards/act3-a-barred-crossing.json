@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Ended a bitter blockade by finding common ground and leading stranded families safely through.",
-      "check": "Fortitude",
-      "dc": 16
+      "check": "Exertion",
+      "dc": 17
     }
   ],
   "requirement": "Law 2+"

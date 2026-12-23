@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Knowingly sold a dangerous find to someone eager to hurt others with it, pocketing the profit without a second thought.",
-      "check": "Tinkering",
-      "dc": 15
+      "check": "Leadership",
+      "dc": 14
     }
   ]
 }

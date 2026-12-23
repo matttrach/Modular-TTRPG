@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Ruined a struggling rival's finished work on purpose so their household lost the payment it depended on.",
-      "check": "Wits",
-      "dc": 12
+      "check": "Presence",
+      "dc": 13
     }
   ]
 }

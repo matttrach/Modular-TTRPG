@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Shoved a stumbling stranger straight into the creature's path and bolted cleanly while they screamed for help.",
-      "check": "Melee",
-      "dc": 14
+      "check": "Arcana",
+      "dc": 15
     }
   ],
   "requirement": "Evil 1+"

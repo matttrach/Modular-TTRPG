@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Pitched in on tough chores for households that needed an extra pair of hands.",
-      "check": "Resolve",
-      "dc": 12
+      "check": "Presence",
+      "dc": 11
     }
   ]
 }

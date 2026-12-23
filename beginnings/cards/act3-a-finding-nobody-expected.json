@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Knowingly sold a hazardous discovery to a ruthless buyer eager to exploit innocent people, purely for the gold.",
-      "check": "Streetwise",
-      "dc": 17
+      "check": "Perception",
+      "dc": 16
     }
   ],
   "requirement": "Evil 2+"

@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Used family rank to crush honest complaints and have poorer neighbors driven off whenever they stood in your way.",
-      "check": "Presence",
-      "dc": 12
+      "check": "Empathy",
+      "dc": 11
     }
   ]
 }

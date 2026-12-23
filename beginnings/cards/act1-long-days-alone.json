@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Treated other people's losses as weakness and left hurting neighbors without aid simply because helping felt inconvenient.",
-      "check": "Resolve",
-      "dc": 12
+      "check": "Endurance",
+      "dc": 11
     }
   ]
 }

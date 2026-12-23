@@ -29,7 +29,7 @@ func TestCheckCard_AlignmentPairRules(t *testing.T) {
 					{Layer: LayerAttribute, Target: "Strength", Delta: 2},
 					{Layer: LayerSkill, Target: "Melee", Delta: 1},
 				}},
-				{Name: "P2", Alignment: b, Check: "Dexterity", DC: 12, Modifiers: []Modifier{
+				{Name: "P2", Alignment: b, Check: "Dexterity", DC: 13, Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Dexterity", Delta: 2},
 					{Layer: LayerSkill, Target: "Aim", Delta: 1},
 				}},
@@ -94,7 +94,7 @@ func TestCheckCard_BornAnOrcParity(t *testing.T) {
 				Name:      "Path B",
 				Alignment: AlignGood,
 				Check:     "Endurance",
-				DC:        12,
+				DC:        13,
 				Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Endurance", Delta: 2},
 					{Layer: LayerAttribute, Target: "Empathy", Delta: 2},
@@ -192,7 +192,7 @@ func TestCheckCard_RejectsActIGateAndIllegalTuple(t *testing.T) {
 				Name:      "Valid Path",
 				Alignment: AlignGood,
 				Check:     "Charisma",
-				DC:        12,
+				DC:        13,
 				Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Charisma", Delta: 1},
 					{Layer: LayerAttribute, Target: "Empathy", Delta: 1},

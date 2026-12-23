@@ -119,7 +119,7 @@ func TestAnalyzeDeck_RejectsBrokenInlineDeck(t *testing.T) {
 					{Layer: LayerAttribute, Target: "Strength", Delta: 1}, // Net +1, want +2
 					{Layer: LayerSkill, Target: "Melee", Delta: 1},
 				}},
-				{Name: "Bad Skill & Opposite", Alignment: AlignChaos, Check: "Dexterity", DC: 12, Modifiers: []Modifier{
+				{Name: "Bad Skill & Opposite", Alignment: AlignChaos, Check: "Dexterity", DC: 13, Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Dexterity", Delta: 2},
 					{Layer: LayerSkill, Target: "Archery", Delta: 1}, // Legacy name
 				}},
@@ -241,7 +241,7 @@ func TestAnalyzeDeck_TopThreeDistinctCardsSelection(t *testing.T) {
 			Act:   ActI,
 			Paths: []HookPath{
 				{Name: "A", Alignment: AlignLaw, Check: "Melee", DC: 12, Modifiers: mods},
-				{Name: "B", Alignment: AlignGood, Check: "Aim", DC: 12, Modifiers: []Modifier{
+				{Name: "B", Alignment: AlignGood, Check: "Aim", DC: 13, Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Dexterity", Delta: 2},
 					{Layer: LayerSkill, Target: "Aim", Delta: 1},
 				}},
@@ -277,7 +277,7 @@ func TestAnalyzeDeck_RejectsDuplicateTitles(t *testing.T) {
 					{Layer: LayerAttribute, Target: "Strength", Delta: 2},
 					{Layer: LayerSkill, Target: "Melee", Delta: 1},
 				}},
-				{Name: "B", Alignment: AlignGood, Check: "Aim", DC: 12, Modifiers: []Modifier{
+				{Name: "B", Alignment: AlignGood, Check: "Aim", DC: 13, Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Dexterity", Delta: 2},
 					{Layer: LayerSkill, Target: "Aim", Delta: 1},
 				}},

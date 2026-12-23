@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Held onto warmth despite an uncertain start, always offering to carry a share of the household burden.",
-      "check": "Wits",
-      "dc": 12
+      "check": "Resolve",
+      "dc": 13
     }
   ]
 }

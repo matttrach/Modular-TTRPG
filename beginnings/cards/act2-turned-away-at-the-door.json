@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Sabotaged the work of the candidate picked over you, ruining their chance just so the seat would open again.",
-      "check": "Intimidation",
-      "dc": 15
+      "check": "Focus",
+      "dc": 14
     }
   ],
   "requirement": "Evil 1+"

@@ -36,7 +36,7 @@
       ],
       "character_hook": "Brokered your first major truce with clear terms both sides respected long after the ink dried.",
       "check": "Persuasion",
-      "dc": 16
+      "dc": 18
     },
     {
       "name": "Rig the Terms to Ruin Them",
@@ -79,8 +79,8 @@
         }
       ],
       "character_hook": "Smiled across the table while slipping ruinous penalties into the agreement, stripping a trusting partner of everything.",
-      "check": "Persuasion",
-      "dc": 16
+      "check": "Deception",
+      "dc": 17
     }
   ],
   "requirement": "Evil 2+"

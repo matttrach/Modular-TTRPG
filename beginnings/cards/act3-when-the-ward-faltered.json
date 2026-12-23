@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Stepped forward to end a spreading threat yourself so vulnerable neighbors would never have to face it.",
-      "check": "Perception",
-      "dc": 18
+      "check": "Leadership",
+      "dc": 16
     }
   ],
   "requirement": "Chaos 2+"

@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Reached a damp stone cellar first and barred the door from inside—leaving coughing stragglers shut out in the drifting smoke.",
-      "check": "Tinkering",
-      "dc": 14
+      "check": "Arcana",
+      "dc": 15
     }
   ]
 }

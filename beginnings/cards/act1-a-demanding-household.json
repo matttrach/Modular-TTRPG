@@ -26,7 +26,7 @@
       ],
       "character_hook": "Chafed under constant oversight and learned to bend rigid schedules whenever no one was looking.",
       "check": "Presence",
-      "dc": 12
+      "dc": 11
     },
     {
       "name": "Perfectionist Critic",
@@ -59,7 +59,7 @@
         }
       ],
       "character_hook": "Took out harsh demands on younger, weaker peers, humiliating them over tiny flaws until they feared making a sound.",
-      "check": "Presence",
+      "check": "Empathy",
       "dc": 12
     }
   ]

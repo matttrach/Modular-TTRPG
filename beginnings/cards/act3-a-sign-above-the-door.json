@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Opened your doors with fair prices and an open hearth, becoming the first stop neighbors trust in hard times.",
-      "check": "Streetwise",
-      "dc": 17
+      "check": "Perception",
+      "dc": 16
     }
   ]
 }

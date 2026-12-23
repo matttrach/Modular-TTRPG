@@ -79,8 +79,8 @@
         }
       ],
       "character_hook": "Used your new journeyman standing to mend essentials for families who couldn't pay full price.",
-      "check": "Tinkering",
-      "dc": 16
+      "check": "Exertion",
+      "dc": 17
     }
   ]
 }

@@ -46,7 +46,7 @@
       ],
       "character_hook": "Accepted the badge mostly for access, quietly bypassing stuffy guild red tape to get real work done.",
       "check": "Perception",
-      "dc": 16
+      "dc": 18
     },
     {
       "name": "Extort Struggling Dues-Payers",
@@ -89,8 +89,8 @@
         }
       ],
       "character_hook": "Abused guild enforcement rights to squeeze extra fees from struggling members who couldn't afford to fight back.",
-      "check": "Perception",
-      "dc": 16
+      "check": "Fortitude",
+      "dc": 17
     }
   ]
 }

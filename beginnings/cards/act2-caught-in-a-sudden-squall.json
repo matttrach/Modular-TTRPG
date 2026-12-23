@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Huddled under one tattered cloak through a freezing night, keeping a shivering companion awake until morning.",
-      "check": "Persuasion",
-      "dc": 14
+      "check": "Composure",
+      "dc": 15
     }
   ],
   "requirement": "Law 1+"

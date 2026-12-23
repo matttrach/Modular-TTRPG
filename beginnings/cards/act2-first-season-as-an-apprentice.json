@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Copied a trusting mentor's finest work, took the credit for yourself, and left them unable to pay their debts.",
-      "check": "Streetwise",
-      "dc": 15
+      "check": "Exertion",
+      "dc": 14
     }
   ],
   "requirement": "Chaos 1+"

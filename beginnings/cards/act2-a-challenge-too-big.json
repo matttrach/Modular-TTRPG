@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Kept striking a bruised opponent after they had already yielded, using cruel, needless violence just to frighten everyone watching.",
-      "check": "Melee",
-      "dc": 14
+      "check": "Intimidation",
+      "dc": 15
     }
   ],
   "requirement": "Law 1+"

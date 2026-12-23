@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Turned your own disappointment into kindness, helping another hopeful prepare so they succeeded where you didn't.",
-      "check": "Streetwise",
-      "dc": 15
+      "check": "Perception",
+      "dc": 14
     }
   ],
   "requirement": "Chaos 1+"

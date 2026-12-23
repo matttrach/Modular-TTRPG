@@ -36,7 +36,7 @@
       ],
       "character_hook": "Earned formal standing and immediately pushed past approved texts, running wild field experiments of your own.",
       "check": "Leadership",
-      "dc": 18
+      "dc": 17
     },
     {
       "name": "Teach Those Kept Outside",
@@ -69,7 +69,7 @@
         }
       ],
       "character_hook": "Shared guarded lessons quietly with eager learners who could never afford formal tuition.",
-      "check": "Leadership",
+      "check": "Insight",
       "dc": 18
     }
   ]

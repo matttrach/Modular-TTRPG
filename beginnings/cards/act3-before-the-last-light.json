@@ -79,8 +79,8 @@
         }
       ],
       "character_hook": "Walked out carrying precious cargo instead of helping a trapped companion, then lied that they were already lost.",
-      "check": "Tinkering",
-      "dc": 18
+      "check": "Intimidation",
+      "dc": 16
     }
   ],
   "requirement": "Evil 2+"

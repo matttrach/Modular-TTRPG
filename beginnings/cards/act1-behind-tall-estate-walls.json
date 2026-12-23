@@ -26,7 +26,7 @@
       ],
       "character_hook": "Grew up surrounded by strict expectations and formal lessons, carrying the weight of a family name.",
       "check": "Resolve",
-      "dc": 12
+      "dc": 11
     },
     {
       "name": "Quiet Patron",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Used privilege and quiet study to support others whose voices were rarely heard.",
       "check": "Wits",
-      "dc": 12
+      "dc": 13
     }
   ]
 }

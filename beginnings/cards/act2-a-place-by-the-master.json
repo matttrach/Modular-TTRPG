@@ -59,8 +59,8 @@
         }
       ],
       "character_hook": "Stayed loyal through an aging mentor's hardest season, keeping their workshop running with gentle care.",
-      "check": "Insight",
-      "dc": 14
+      "check": "Composure",
+      "dc": 15
     }
   ]
 }

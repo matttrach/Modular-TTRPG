@@ -36,7 +36,7 @@
       ],
       "character_hook": "Won your first serious contest through calm discipline and ended it the moment peace was secured.",
       "check": "Melee",
-      "dc": 17
+      "dc": 16
     },
     {
       "name": "Spare Your Rival and Lift Them Up",
@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Extended a hand to a beaten opponent instead of rubbing it in, turning a bitter rival into a steady ally.",
-      "check": "Melee",
-      "dc": 17
+      "check": "Leadership",
+      "dc": 18
     }
   ],
   "requirement": "Good 2+"

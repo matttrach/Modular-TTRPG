@@ -69,8 +69,8 @@
         }
       ],
       "character_hook": "Secretly weakened a rival journeyman's showcase work so they lost their license and livelihood.",
-      "check": "Tinkering",
-      "dc": 17
+      "check": "Perception",
+      "dc": 16
     }
   ]
 }

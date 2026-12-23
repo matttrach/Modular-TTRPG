@@ -79,8 +79,8 @@
         }
       ],
       "character_hook": "Stamped your own name on an apprentice's masterpiece and had them cast out penniless when they protested.",
-      "check": "Tinkering",
-      "dc": 18
+      "check": "Streetwise",
+      "dc": 16
     }
   ]
 }

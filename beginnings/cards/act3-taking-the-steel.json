@@ -36,7 +36,7 @@
       ],
       "character_hook": "Won martial standing through dazzling skill, then promptly broke formation to fight on your own terms.",
       "check": "Tinkering",
-      "dc": 16
+      "dc": 18
     },
     {
       "name": "Enforce Fear Over Peace",
@@ -79,8 +79,8 @@
         }
       ],
       "character_hook": "Used armored authority to rough up ordinary folk who couldn't fight back, treating cruelty as a perk of the title.",
-      "check": "Tinkering",
-      "dc": 16
+      "check": "Melee",
+      "dc": 17
     }
   ]
 }
