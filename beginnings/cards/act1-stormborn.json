@@ -1,31 +1,21 @@
 {
-  "id": "act1-born-beneath-deep-stone",
-  "title": "Born Beneath Deep Stone",
+  "id": "act1-stormborn",
+  "title": "Stormborn",
   "act": 1,
   "subtype": "ORIGIN",
   "paths": [
     {
-      "name": "Mountain Dwarf",
+      "name": "Half-Orc",
       "alignment": "Chaos",
       "modifiers": [
         {
-          "layer": "status_pool",
-          "target": "Mind",
+          "layer": "attribute",
+          "target": "Strength",
           "delta": 1
-        },
-        {
-          "layer": "status_pool",
-          "target": "Body",
-          "delta": -1
         },
         {
           "layer": "attribute",
           "target": "Endurance",
-          "delta": 1
-        },
-        {
-          "layer": "attribute",
-          "target": "Presence",
           "delta": 1
         },
         {
@@ -35,30 +25,25 @@
         },
         {
           "layer": "attribute",
-          "target": "Charisma",
+          "target": "Presence",
           "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Athletics",
+          "target": "Aim",
           "delta": 1
         }
       ],
-      "character_hook": "Strayed from rigid clan rosters to explore winding side-tunnels and answer to no overseer."
+      "character_hook": "Born as a fierce breaking storm swept the open plains, growing up wild, restless, and impatient with walls or decrees."
     },
     {
-      "name": "Dark Elf",
+      "name": "Human",
       "alignment": "Evil",
       "modifiers": [
         {
-          "layer": "status_pool",
-          "target": "Mind",
+          "layer": "attribute",
+          "target": "Strength",
           "delta": 1
-        },
-        {
-          "layer": "status_pool",
-          "target": "Emotion",
-          "delta": -1
         },
         {
           "layer": "attribute",
@@ -73,20 +58,15 @@
         {
           "layer": "attribute",
           "target": "Dexterity",
-          "delta": 1
-        },
-        {
-          "layer": "attribute",
-          "target": "Empathy",
           "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Athletics",
+          "target": "Aim",
           "delta": 1
         }
       ],
-      "character_hook": "Turned deep, dark corridors to selfish advantage, claiming the best finds and pushing rivals aside."
+      "character_hook": "Arrived during a howling tempest that battered the camps; learned to treat chaos as leverage and press smaller folk for every advantage."
     }
   ]
 }

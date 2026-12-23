@@ -1,72 +1,72 @@
 {
-  "id": "act1-child-of-the-open-steppe",
-  "title": "Child of the Open Steppe",
+  "id": "act1-born-under-the-pink-moon",
+  "title": "Born Under the Pink Moon",
   "act": 1,
   "subtype": "ORIGIN",
   "paths": [
     {
-      "name": "Half-Orc",
+      "name": "High Elf",
       "alignment": "Chaos",
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Strength",
-          "delta": 1
-        },
-        {
-          "layer": "attribute",
-          "target": "Endurance",
-          "delta": 1
-        },
-        {
-          "layer": "attribute",
           "target": "Dexterity",
           "delta": 1
         },
         {
           "layer": "attribute",
-          "target": "Presence",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Wits",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
           "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Aim",
+          "target": "Composure",
           "delta": 1
         }
       ],
-      "character_hook": "Roamed wide border grasslands untamed by camp rules or elders, valuing open skies over anyone's decree."
+      "character_hook": "Born beneath the bright spring full moon, leaving strict elder decrees behind to chase new blossoms and open trails on their own terms."
     },
     {
-      "name": "Human",
-      "alignment": "Evil",
+      "name": "Wood Elf",
+      "alignment": "Good",
       "modifiers": [
         {
           "layer": "attribute",
-          "target": "Strength",
-          "delta": 1
-        },
-        {
-          "layer": "attribute",
-          "target": "Endurance",
-          "delta": 1
-        },
-        {
-          "layer": "attribute",
-          "target": "Presence",
-          "delta": 1
-        },
-        {
-          "layer": "attribute",
           "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Resolve",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Strength",
           "delta": -1
         },
         {
           "layer": "skill",
-          "target": "Aim",
+          "target": "Composure",
           "delta": 1
         }
       ],
-      "character_hook": "Saw the harsh steppe as a contest of leverage, taking pride in squeezing smaller camps for every advantage."
+      "character_hook": "Entered the world under the soft spring moon; kept gentle watch over travelers on thawing forest paths, reluctant to strike unless someone was endangered."
     }
   ]
 }

@@ -1,0 +1,92 @@
+{
+  "id": "act1-born-on-the-darkest-day",
+  "title": "Born on the Darkest Day",
+  "act": 1,
+  "subtype": "ORIGIN",
+  "paths": [
+    {
+      "name": "Mountain Dwarf",
+      "alignment": "Chaos",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Body",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Charisma",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Entered the world on the longest winter night, slipping free of rigid clan watches to wander dark side-tunnels on their own terms."
+    },
+    {
+      "name": "Dark Elf",
+      "alignment": "Evil",
+      "modifiers": [
+        {
+          "layer": "status_pool",
+          "target": "Mind",
+          "delta": 1
+        },
+        {
+          "layer": "status_pool",
+          "target": "Emotion",
+          "delta": -1
+        },
+        {
+          "layer": "attribute",
+          "target": "Endurance",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Presence",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Dexterity",
+          "delta": 1
+        },
+        {
+          "layer": "attribute",
+          "target": "Empathy",
+          "delta": -1
+        },
+        {
+          "layer": "skill",
+          "target": "Athletics",
+          "delta": 1
+        }
+      ],
+      "character_hook": "Born beneath the deep solstice dark; treated shadow and long winter silence as cover to claim the best finds and push rivals aside."
+    }
+  ]
+}

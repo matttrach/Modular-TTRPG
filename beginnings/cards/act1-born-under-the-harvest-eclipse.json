@@ -1,6 +1,6 @@
 {
-  "id": "act1-child-of-the-rolling-hills",
-  "title": "Child of the Rolling Hills",
+  "id": "act1-born-under-the-harvest-eclipse",
+  "title": "Born Under the Harvest Eclipse",
   "act": 1,
   "subtype": "ORIGIN",
   "paths": [
@@ -34,7 +34,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Roamed open pastures far from walls or decrees, valuing freedom and unscheduled days above all."
+      "character_hook": "Born as the moon passed over the autumn harvest star, roaming open hills far from walls or decrees and valuing unscheduled days above all."
     },
     {
       "name": "Hill Dwarf",
@@ -56,7 +56,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Tended small hillside terraces and shared harvests freely with travelers passing through."
+      "character_hook": "Arrived during the quiet hush of the harvest eclipse; tended terraced autumn plots and shared the season's yield freely with passersby."
     }
   ]
 }
