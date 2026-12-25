@@ -1,5 +1,7 @@
 // Command printrules generates the 4-page ink-saving US Letter printable
 // Beginnings booklet (rules, Beginnings worksheet, and 4 non-Evil example builds).
+// Pass -booklet to emit pages in saddle-stitch order (4, 1, 2, 3) with mirrored
+// spine/outer margins and outer-corner page numbers for pasting onto spreads.
 package main
 
 import (
@@ -14,6 +16,7 @@ import (
 func main() {
 	dir := flag.String("dir", "beginnings/cards", "directory containing Story Hook card JSON files")
 	outPath := flag.String("out", "beginnings/print/rules.html", "output path for printable rules packet HTML")
+	booklet := flag.Bool("booklet", false, "emit pages in saddle-stitch booklet order (4, 1, 2, 3) with mirrored margins")
 	flag.Parse()
 
 	cards, err := beginnings.LoadCardsFromDir(*dir)
@@ -39,10 +42,14 @@ func main() {
 	}
 	defer f.Close()
 
-	if err := beginnings.RenderRulesPacketWithCardsHTML(f, cards, pregens); err != nil {
+	if err := beginnings.RenderRulesPacketBookletHTML(f, cards, pregens, *booklet); err != nil {
 		fmt.Fprintf(os.Stderr, "error rendering rules HTML: %v\n", err)
 		os.Exit(1)
 	}
 
-	fmt.Printf("Generated %s (%d total pre-gen(s); Evil-aligned examples omitted from booklet).\n", *outPath, len(pregens))
+	mode := "reading order (1, 2, 3, 4)"
+	if *booklet {
+		mode = "booklet order (4, 1, 2, 3)"
+	}
+	fmt.Printf("Generated %s in %s (%d total pre-gen(s); Evil-aligned examples omitted).\n", *outPath, mode, len(pregens))
 }

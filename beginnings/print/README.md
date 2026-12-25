@@ -6,7 +6,8 @@ This directory holds the print-ready PDFs, HTML generators, and 3D-printable MTG
 
 - **`Card.stl`** — 3D-printable backing card with 4 corner tuck slots for holding cut paper inserts inside standard MTG sleeves.
 - **`cards.html` / `cards.pdf`** — Complete 108-card Story Hook deck (`12` US Letter pages, `3×3` grid, `59 × 84 mm` sharp rectangular cuts, `2 mm` safe border, `55 × 80 mm` inner card frame, `50 mm` calibration bar).
-- **`rules.html` / `rules.pdf`** — 4-page *Beginnings* player booklet (Page 1: rules, Page 2: 1-page Beginnings Worksheet, Pages 3–4: 4 non-Evil example builds).
+- **`rules.html` / `rules.pdf`** — 4-page *Beginnings* player booklet in reading order (`1, 2, 3, 4`: rules, worksheet, 4 non-Evil example builds).
+- **`rules-booklet.html` / `rules-booklet.pdf`** — Same 4 full US Letter portrait pages imposed in saddle-stitch booklet order (`4, 1, 2, 3`) with mirrored margins (`12.5 mm` spine / `7.5 mm` outer) and outer-corner page numbers for pasting onto facing spreads: **Sheet 1 (outside):** `PDF 1 | PDF 2` (`Page 4 | Page 1`), **Sheet 2 (inside):** `PDF 3 | PDF 4` (`Page 2 | Page 3`).
 - **`pregens.html` / `pregens.pdf`** — Standalone 3-page printable sheet of the 6 verified example characters (`2` half-page cards per page).
 - **`worksheet.html` / `worksheet.pdf`** — 1-page single-sided *Beginnings* checklist worksheet listing all `216` path names (`108` cards, 4 columns by Act) plus color-coded tally boxes for Status Pools, Attributes, Skills, and Alignment.
 - **`make_pdf.sh`** — Helper script to regenerate `cards.pdf`, `rules.pdf`, `pregens.pdf`, `worksheet.pdf`, and `docs/character-sheet.pdf` from their HTML files via WeasyPrint, Chromium, or `wkhtmltopdf`.
@@ -37,6 +38,7 @@ From the repository root:
 ```bash
 go run ./beginnings/cmd/printhooks -dir beginnings/cards -out beginnings/print/cards.html
 go run ./beginnings/cmd/printrules -dir beginnings/cards -out beginnings/print/rules.html
+go run ./beginnings/cmd/printrules -dir beginnings/cards -booklet -out beginnings/print/rules-booklet.html
 go run ./beginnings/cmd/printpregens -dir beginnings/cards -out beginnings/print/pregens.html
 go run ./beginnings/cmd/printworksheet -dir beginnings/cards -out beginnings/print/worksheet.html
 go run ./beginnings/cmd/printsheet -out docs/character-sheet.html

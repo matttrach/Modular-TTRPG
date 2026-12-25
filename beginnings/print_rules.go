@@ -12,6 +12,9 @@ type rulesPreGenPage struct {
 	CutLabel   string
 	Top        PreGenCharacter
 	Bottom     *PreGenCharacter
+	IsVerso    bool
+	IsRecto    bool
+	IsLast     bool
 }
 
 type rulesPacketData struct {
@@ -19,6 +22,26 @@ type rulesPacketData struct {
 	PreGenPages       []rulesPreGenPage
 	TotalPages        int
 	ExampleCount      int
+	Booklet           bool
+	Page1             rulesPageSlot
+	Page2             rulesPageSlot
+	Page3             rulesPreGenPage
+	Page4             rulesPreGenPage
+	OrderedPages      []rulesOrderedPage
+}
+
+type rulesPageSlot struct {
+	IsVerso bool
+	IsRecto bool
+	IsLast  bool
+}
+
+type rulesOrderedPage struct {
+	Kind   string // "rules", "worksheet", "pregen"
+	IsLast bool
+	IsVerso bool
+	IsRecto bool
+	PreGen *rulesPreGenPage
 }
 
 // RenderRulesHTML renders the Beginnings player booklet with no card/pre-gen
@@ -42,6 +65,15 @@ func RenderRulesPacketHTML(w io.Writer, pregens []PreGenCharacter) error {
 //
 // Uses WeasyPrint 61-safe HTML tables only.
 func RenderRulesPacketWithCardsHTML(w io.Writer, cards []HookCard, pregens []PreGenCharacter) error {
+	return RenderRulesPacketBookletHTML(w, cards, pregens, false)
+}
+
+// RenderRulesPacketBookletHTML renders the 4-page US Letter Beginnings booklet.
+// When booklet is false, pages are in reading order (1, 2, 3, 4) with uniform
+// margins. When booklet is true, pages are imposed in saddle-stitch spread order
+// (4, 1, 2, 3) with mirrored spine/outer margins (12.5mm spine, 7.5mm outer)
+// and outer-corner page numbers for pasting onto facing spreads.
+func RenderRulesPacketBookletHTML(w io.Writer, cards []HookCard, pregens []PreGenCharacter, booklet bool) error {
 	var filtered []PreGenCharacter
 	for _, pg := range pregens {
 		if strings.Contains(pg.AlignSummary, "Evil") {
@@ -59,6 +91,8 @@ func RenderRulesPacketWithCardsHTML(w io.Writer, cards []HookCard, pregens []Pre
 			TotalPages: totalPages,
 			CutLabel:   "Cut along dashed line",
 			Top:        filtered[i],
+			IsVerso:    booklet && pageNum%2 == 0,
+			IsRecto:    booklet && pageNum%2 == 1,
 		}
 		if i+1 < len(filtered) {
 			hasBot := filtered[i+1]
@@ -67,11 +101,38 @@ func RenderRulesPacketWithCardsHTML(w io.Writer, cards []HookCard, pregens []Pre
 		pages = append(pages, p)
 	}
 
+	var ordered []rulesOrderedPage
+	if booklet && len(pages) == 2 {
+		p3 := pages[0]
+		p4 := pages[1]
+		ordered = []rulesOrderedPage{
+			{Kind: "pregen", IsVerso: true, PreGen: &p4},
+			{Kind: "rules", IsRecto: true},
+			{Kind: "worksheet", IsVerso: true},
+			{Kind: "pregen", IsRecto: true, IsLast: true, PreGen: &p3},
+		}
+	} else {
+		ordered = []rulesOrderedPage{
+			{Kind: "rules"},
+			{Kind: "worksheet"},
+		}
+		for i := range pages {
+			p := pages[i]
+			ordered = append(ordered, rulesOrderedPage{
+				Kind:   "pregen",
+				IsLast: i == len(pages)-1,
+				PreGen: &p,
+			})
+		}
+	}
+
 	return rulesTmpl.Execute(w, rulesPacketData{
 		WorksheetSections: buildWorksheetSections(cards),
 		PreGenPages:       pages,
 		TotalPages:        totalPages,
 		ExampleCount:      len(filtered),
+		Booklet:           booklet,
+		OrderedPages:      ordered,
 	})
 }
 
@@ -132,6 +193,13 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
   .bk-page.last {
     page-break-after: auto;
     break-after: auto;
+  }
+  /* Booklet mirrored margins: 12.5mm spine (gutter) / 7.5mm outer */
+  .bk-page.verso {
+    padding: 8mm 12.5mm 8mm 7.5mm;
+  }
+  .bk-page.recto {
+    padding: 8mm 7.5mm 8mm 12.5mm;
   }
 
   .bk-frame {
@@ -241,6 +309,16 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
     text-align: right;
     font-weight: 700;
     color: #444444;
+  }
+  .bk-foot td.l-pg {
+    text-align: left;
+    font-weight: 700;
+    color: #444444;
+  }
+  .bk-foot td.r-lbl {
+    text-align: right;
+    font-weight: 400;
+    color: #606060;
   }
 
   /* === PAGE 1: RULES BODY === */
@@ -591,14 +669,15 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
   <div class="toolbar">
     <table>
       <tr>
-        <td><strong>Beginnings</strong> <span style="color:#666666;margin-left:6px;">{{.TotalPages}} US Letter pages &middot; Rules + Supplemental Worksheet &amp; {{.ExampleCount}} Example Builds</span></td>
+        <td><strong>Beginnings</strong> <span style="color:#666666;margin-left:6px;">{{.TotalPages}} US Letter pages &middot; Rules + Supplemental Worksheet &amp; {{.ExampleCount}} Example Builds{{if .Booklet}} &middot; Booklet Order (4, 1, 2, 3){{end}}</span></td>
         <td class="btn-cell"><button type="button" onclick="window.print()">Print Booklet</button></td>
       </tr>
     </table>
   </div>
 
-  <!-- PAGE 1: RULES (STANDALONE FRONT SHEET) -->
-  <section class="bk-page">
+  {{range .OrderedPages}}
+  {{if eq .Kind "rules"}}
+  <section class="bk-page{{if .IsVerso}} verso{{end}}{{if .IsRecto}} recto{{end}}{{if .IsLast}} last{{end}}">
     <div class="bk-frame">
       <div class="bk-frame-inner rules-inner">
         <div class="bk-banner">
@@ -677,16 +756,15 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
           <table>
             <tr>
               <td>Modular TTRPG &middot; Beginnings &middot; Rules</td>
-              <td class="r">Page 1 / {{.TotalPages}}</td>
+              <td class="r">Page 1 / {{$.TotalPages}}</td>
             </tr>
           </table>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- PAGE 2: BEGINNINGS WORKSHEET (SUPPLEMENTAL) -->
-  <section class="bk-page">
+  {{else if eq .Kind "worksheet"}}
+  <section class="bk-page{{if .IsVerso}} verso{{end}}{{if .IsRecto}} recto{{end}}{{if .IsLast}} last{{end}}">
     <div class="bk-frame">
       <div class="bk-frame-inner">
         <table class="supp-band">
@@ -699,7 +777,7 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
           </tr>
         </table>
 
-        {{range .WorksheetSections}}
+        {{range $.WorksheetSections}}
         <div class="ws-section">
           <table class="sec-bar">
             <tr>
@@ -837,18 +915,21 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
         <div class="bk-foot">
           <table>
             <tr>
+              {{if .IsVerso}}
+              <td class="l-pg">Page 2 / {{$.TotalPages}}</td>
+              <td class="r-lbl">Modular TTRPG &middot; Beginnings &middot; Supplemental &middot; Worksheet</td>
+              {{else}}
               <td>Modular TTRPG &middot; Beginnings &middot; Supplemental &middot; Worksheet</td>
-              <td class="r">Page 2 / {{.TotalPages}}</td>
+              <td class="r">Page 2 / {{$.TotalPages}}</td>
+              {{end}}
             </tr>
           </table>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- PAGES 3-4: EXAMPLE BUILDS (SUPPLEMENTAL) -->
-  {{range .PreGenPages}}
-  <section class="bk-page{{if eq .PageNumber .TotalPages}} last{{end}}">
+  {{else if eq .Kind "pregen"}}
+  <section class="bk-page{{if .IsVerso}} verso{{end}}{{if .IsRecto}} recto{{end}}{{if .IsLast}} last{{end}}">
     <div class="bk-frame">
       <div class="bk-frame-inner">
         <table class="supp-band">
@@ -858,26 +939,32 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
           </tr>
         </table>
 
-        {{template "pgCardRules" .Top}}
+        {{template "pgCardRules" .PreGen.Top}}
         <div class="cut-line">
           <div class="cut-rule"></div>
-          <div class="cut-label">&#9986; {{.CutLabel}} &#9986;</div>
+          <div class="cut-label">&#9986; {{.PreGen.CutLabel}} &#9986;</div>
         </div>
-        {{if .Bottom}}
-        {{template "pgCardRules" .Bottom}}
+        {{if .PreGen.Bottom}}
+        {{template "pgCardRules" .PreGen.Bottom}}
         {{end}}
 
         <div class="bk-foot">
           <table>
             <tr>
+              {{if .IsVerso}}
+              <td class="l-pg">Page {{.PreGen.PageNumber}} / {{.PreGen.TotalPages}}</td>
+              <td class="r-lbl">Modular TTRPG &middot; Beginnings &middot; Supplemental &middot; Example Builds</td>
+              {{else}}
               <td>Modular TTRPG &middot; Beginnings &middot; Supplemental &middot; Example Builds</td>
-              <td class="r">Page {{.PageNumber}} / {{.TotalPages}}</td>
+              <td class="r">Page {{.PreGen.PageNumber}} / {{.PreGen.TotalPages}}</td>
+              {{end}}
             </tr>
           </table>
         </div>
       </div>
     </div>
   </section>
+  {{end}}
   {{end}}
 </body>
 </html>
