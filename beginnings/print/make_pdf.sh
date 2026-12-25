@@ -83,6 +83,9 @@ else
   if [[ -f "$SCRIPT_DIR/pregens.html" ]]; then
     render_one "$SCRIPT_DIR/pregens.html" "$SCRIPT_DIR/pregens.pdf"
   fi
+  if [[ -f "$SCRIPT_DIR/worksheet.html" ]]; then
+    render_one "$SCRIPT_DIR/worksheet.html" "$SCRIPT_DIR/worksheet.pdf"
+  fi
   DOCS_SHEET="$SCRIPT_DIR/../../docs/character-sheet.html"
   if [[ -f "$DOCS_SHEET" ]]; then
     render_one "$DOCS_SHEET" "$SCRIPT_DIR/../../docs/character-sheet.pdf"
