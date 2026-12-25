@@ -37,5 +37,6 @@ From the repository root:
 go run ./beginnings/cmd/printhooks -dir beginnings/cards -out beginnings/print/cards.html
 go run ./beginnings/cmd/printrules -dir beginnings/cards -out beginnings/print/rules.html
 go run ./beginnings/cmd/printpregens -dir beginnings/cards -out beginnings/print/pregens.html
+go run ./beginnings/cmd/printsheet -out docs/character-sheet.html
 bash beginnings/print/make_pdf.sh
 ```
