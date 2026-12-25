@@ -7,10 +7,11 @@ import (
 )
 
 type rulesPreGenPage struct {
-	Number int
-	Total  int
-	Top    PreGenCharacter
-	Bottom *PreGenCharacter
+	PageNumber int
+	TotalPages int
+	CutLabel   string
+	Top        PreGenCharacter
+	Bottom     *PreGenCharacter
 }
 
 type rulesPacketData struct {
@@ -20,23 +21,24 @@ type rulesPacketData struct {
 	ExampleCount      int
 }
 
-// RenderRulesHTML renders the Beginnings player packet with no card/pre-gen
+// RenderRulesHTML renders the Beginnings player booklet with no card/pre-gen
 // data. Prefer RenderRulesPacketWithCardsHTML.
 func RenderRulesHTML(w io.Writer) error {
 	return RenderRulesPacketWithCardsHTML(w, nil, nil)
 }
 
-// RenderRulesPacketHTML renders the Beginnings packet without embedded card
+// RenderRulesPacketHTML renders the Beginnings booklet without embedded card
 // worksheet data. Prefer RenderRulesPacketWithCardsHTML.
 func RenderRulesPacketHTML(w io.Writer, pregens []PreGenCharacter) error {
 	return RenderRulesPacketWithCardsHTML(w, nil, pregens)
 }
 
-// RenderRulesPacketWithCardsHTML renders a crisp, ink-saving, 4-page US Letter
-// printable Beginnings booklet:
-//   - Page 1: BEGINNINGS rules (no jargon, no color legend, no sheet explainer)
-//   - Page 2: 1-page Beginnings Worksheet (216 path checkboxes + tally tracker)
-//   - Pages 3-4: 4 non-Evil verified example builds (2 per page with cut lines)
+// RenderRulesPacketWithCardsHTML renders a cohesive, ink-saving, 4-page US Letter
+// printable Beginnings booklet with unified margins, double-line charcoal frame,
+// typography, header bands, and footers (Page 1/4 through Page 4/4):
+//   - Page 1: BEGINNINGS rules (standalone front sheet)
+//   - Page 2: BEGINNINGS WORKSHEET (216 path checkboxes + tally tracker)
+//   - Pages 3-4: 4 non-Evil verified example builds (2 per page with cut line)
 //
 // Uses WeasyPrint 61-safe HTML tables only.
 func RenderRulesPacketWithCardsHTML(w io.Writer, cards []HookCard, pregens []PreGenCharacter) error {
@@ -49,11 +51,14 @@ func RenderRulesPacketWithCardsHTML(w io.Writer, cards []HookCard, pregens []Pre
 	}
 
 	var pages []rulesPreGenPage
+	totalPages := 2 + (len(filtered)+1)/2
 	for i := 0; i < len(filtered); i += 2 {
+		pageNum := 3 + i/2
 		p := rulesPreGenPage{
-			Number: i/2 + 1,
-			Total:  (len(filtered) + 1) / 2,
-			Top:    filtered[i],
+			PageNumber: pageNum,
+			TotalPages: totalPages,
+			CutLabel:   "Cut along dashed line",
+			Top:        filtered[i],
 		}
 		if i+1 < len(filtered) {
 			hasBot := filtered[i+1]
@@ -65,7 +70,7 @@ func RenderRulesPacketWithCardsHTML(w io.Writer, cards []HookCard, pregens []Pre
 	return rulesTmpl.Execute(w, rulesPacketData{
 		WorksheetSections: buildWorksheetSections(cards),
 		PreGenPages:       pages,
-		TotalPages:        2 + len(pages),
+		TotalPages:        totalPages,
 		ExampleCount:      len(filtered),
 	})
 }
@@ -85,11 +90,12 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
   html, body {
     margin: 0;
     padding: 0;
-    font-family: "Trebuchet MS", "Liberation Sans", "DejaVu Sans", sans-serif;
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, Helvetica, sans-serif;
     background: #f4f3ef;
-    color: #222222;
+    color: #202020;
   }
 
+  /* Browser-only print toolbar */
   .toolbar {
     width: 215.9mm;
     margin: 12px auto 10px;
@@ -98,21 +104,9 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
     border: 1px solid #d4d1c9;
     font-size: 11px;
   }
-
-  .toolbar table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  .toolbar td {
-    vertical-align: middle;
-  }
-
-  .toolbar .btn-cell {
-    text-align: right;
-    width: 110px;
-  }
-
+  .toolbar table { width: 100%; border-collapse: collapse; }
+  .toolbar td { vertical-align: middle; }
+  .toolbar .btn-cell { text-align: right; width: 110px; }
   .toolbar button {
     background: #2b2b2b;
     color: #ffffff;
@@ -124,89 +118,156 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
     letter-spacing: 0.03em;
   }
 
-  .sheet {
+  /* === Unified Page Shell & Double-Line Charcoal Frame (ALL 4 PAGES) === */
+  .bk-page {
     width: 215.9mm;
     height: 279.4mm;
     margin: 0 auto 14px;
-    padding: 11mm 13mm 11mm;
+    padding: 8mm 9.5mm 8mm 9.5mm;
     position: relative;
     background: #ffffff;
-    overflow: hidden;
     page-break-after: always;
     break-after: page;
   }
-
-  .sheet.last {
+  .bk-page.last {
     page-break-after: auto;
     break-after: auto;
   }
 
-  .frame {
+  .bk-frame {
     width: 100%;
-    height: 257.4mm;
-    border: 1.2pt solid #585858;
-    padding: 2.2pt;
+    height: 263.4mm;
+    border: 1.2pt solid #4d4d4d;
+    padding: 2pt;
     background: #ffffff;
     position: relative;
   }
 
-  .frame-inner {
-    height: 100%;
+  .bk-frame-inner {
+    height: 258.5mm;
     border: 0.5pt solid #999999;
-    padding: 13pt 18pt 20pt;
+    padding: 7pt 10pt 17pt 10pt;
     position: relative;
   }
 
-  .banner {
+  /* === Unified Header Band === */
+  .bk-banner {
+    background: #f1f0ec;
+    border-top: 1.1pt solid #4d4d4d;
+    border-bottom: 1.1pt solid #4d4d4d;
+    padding: 8pt 12pt 7.5pt;
+    margin-bottom: 12pt;
     text-align: center;
-    background: #eceae4;
-    border-top: 1.2pt solid #585858;
-    border-bottom: 1.2pt solid #585858;
-    padding: 10pt 12pt 9pt;
-    margin-bottom: 13pt;
   }
-
-  .banner h1 {
-    font-size: 23pt;
+  .bk-banner h1 {
+    font-size: 22pt;
     font-weight: 800;
-    letter-spacing: 0.08em;
-    color: #1f1f1f;
+    letter-spacing: 0.1em;
+    color: #1c1c1c;
     text-transform: uppercase;
     margin: 0;
+    line-height: 1.04;
   }
 
-  .banner.compact {
-    padding: 6.5pt 12pt;
-    margin-bottom: 10pt;
+  table.supp-band {
+    width: 100%;
+    border-collapse: collapse;
+    background: #f1f0ec;
+    border-top: 1.1pt solid #4d4d4d;
+    border-bottom: 1.1pt solid #4d4d4d;
+    margin-bottom: 4pt;
   }
-
-  .banner.compact h1 {
-    font-size: 16pt;
+  table.supp-band td {
+    padding: 4.5pt 8pt;
+    vertical-align: middle;
+  }
+  .supp-title {
+    font-size: 11.5pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #1c1c1c;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+  .supp-sub {
+    font-size: 6.5pt;
+    color: #4f4f4f;
+    margin-top: 1.2pt;
+  }
+  .supp-right {
+    text-align: right;
+    vertical-align: middle;
+    font-size: 7pt;
+    font-weight: 700;
+    color: #3a3a3a;
     letter-spacing: 0.06em;
+  }
+  .supp-tag {
+    display: inline-block;
+    border: 0.7pt solid #666666;
+    background: #ffffff;
+    padding: 1.5pt 5pt;
+    font-size: 6.2pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #444444;
+  }
+  .ws-line {
+    display: inline-block;
+    width: 118pt;
+    border-bottom: 0.85pt solid #444444;
+    margin-left: 3pt;
+    height: 8pt;
+  }
+
+  /* === Unified Footer Bar (ALL 4 PAGES) === */
+  .bk-foot {
+    position: absolute;
+    left: 11pt;
+    right: 11pt;
+    bottom: 5pt;
+    border-top: 0.5pt solid #c6c6c6;
+    padding-top: 2.8pt;
+  }
+  .bk-foot table { width: 100%; border-collapse: collapse; }
+  .bk-foot td {
+    font-size: 6.8pt;
+    color: #606060;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .bk-foot td.r {
+    text-align: right;
+    font-weight: 700;
+    color: #444444;
+  }
+
+  /* === PAGE 1: RULES BODY === */
+  .rules-inner {
+    padding: 13pt 16pt 22pt 16pt;
   }
 
   .goal-box {
-    border-left: 3pt solid #585858;
+    border-left: 3pt solid #4d4d4d;
     background: #f8f7f3;
-    padding: 7pt 11pt;
-    margin-bottom: 14pt;
+    padding: 8pt 12pt;
+    margin-bottom: 16pt;
     font-size: 10.6pt;
     line-height: 1.4;
-    color: #222222;
+    color: #202020;
   }
 
   .step-table {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 12pt;
+    margin-bottom: 14pt;
   }
-
   .step-badge-cell {
     width: 34pt;
     vertical-align: top;
     padding-top: 1pt;
   }
-
   .step-badge {
     display: inline-block;
     width: 24pt;
@@ -218,351 +279,249 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
     font-size: 12.5pt;
     font-weight: 800;
   }
-
   .step-body-cell {
     vertical-align: top;
     padding-left: 7pt;
-    border-bottom: 0.6pt solid #dcd9d0;
-    padding-bottom: 10pt;
+    border-bottom: 0.6pt solid #dad7cf;
+    padding-bottom: 11pt;
   }
-
   .step-table.no-rule .step-body-cell {
     border-bottom: none;
     padding-bottom: 2pt;
   }
-
   .step-title {
-    font-size: 12pt;
+    font-size: 11.8pt;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #1f1f1f;
-    margin-bottom: 4pt;
+    letter-spacing: 0.05em;
+    color: #1c1c1c;
+    margin-bottom: 4.5pt;
   }
 
   p {
     font-size: 10pt;
-    line-height: 1.42;
-    color: #2a2a2a;
-    margin-bottom: 3pt;
-  }
-
-  ul.clean-list {
-    margin: 2pt 0 0 15pt;
-    padding: 0;
-  }
-
-  ul.clean-list li {
-    font-size: 10pt;
     line-height: 1.44;
-    color: #2a2a2a;
+    color: #262626;
     margin-bottom: 3.5pt;
   }
-
-  ol.sub-steps {
-    margin: 3pt 0 5pt 16pt;
-    padding: 0;
-    list-style-type: lower-alpha;
-  }
-
-  ol.sub-steps li {
-    font-size: 10pt;
-    line-height: 1.44;
-    color: #2a2a2a;
-    margin-bottom: 5pt;
-  }
+  ul.clean-list { margin: 2pt 0 0 15pt; padding: 0; }
+  ul.clean-list li { font-size: 10pt; line-height: 1.46; color: #262626; margin-bottom: 4pt; }
+  ol.sub-steps { margin: 3pt 0 5pt 16pt; padding: 0; list-style-type: lower-alpha; }
+  ol.sub-steps li { font-size: 10pt; line-height: 1.46; color: #262626; margin-bottom: 5.5pt; }
 
   .fate-strip {
     width: 100%;
     border-collapse: collapse;
-    table-layout: fixed;
-    margin: 4pt 0 4pt;
+    margin: 5pt 0 5pt;
+    background: #f8f7f3;
+    border: 0.6pt solid #c9c6be;
   }
-
   .fate-strip td {
-    border: 0.65pt solid #b8b5ac;
-    background: #faf9f6;
-    padding: 5.5pt 7.5pt;
+    width: 33.33%;
     vertical-align: top;
-    font-size: 9.2pt;
-    line-height: 1.32;
+    padding: 5.5pt 8pt;
+    border-right: 0.6pt solid #d8d5cd;
+    font-size: 9pt;
+    line-height: 1.36;
   }
-
+  .fate-strip td:last-child { border-right: none; }
   .fate-label {
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    font-size: 8.8pt;
-    color: #222222;
+    letter-spacing: 0.05em;
+    font-size: 8.6pt;
+    color: #1c1c1c;
     display: block;
-    margin-bottom: 2pt;
+    margin-bottom: 1.5pt;
   }
 
   .round-note {
-    font-size: 9.5pt;
-    line-height: 1.38;
-    color: #3d3d3d;
-    background: #f5f4ef;
-    border: 0.5pt solid #ccc8be;
-    padding: 5pt 8.5pt;
-    margin-top: 5pt;
+    margin-top: 6pt;
+    padding: 6pt 9pt;
+    border: 0.6pt solid #c9c6be;
+    background: #f8f7f3;
+    font-size: 9.4pt;
+    line-height: 1.4;
+    color: #262626;
   }
 
-  /* Page 2: Path Log Sheet */
-  table.log-meta {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 10pt;
-    table-layout: fixed;
-  }
-
-  table.log-meta td {
-    border: 0.75pt solid #585858;
-    background: #faf9f6;
-    padding: 5pt 8pt;
-    height: 29pt;
-    vertical-align: top;
-  }
-
-  .meta-label {
-    font-size: 7.4pt;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #555555;
-    display: block;
-  }
-
-  table.path-log {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-  }
-
-  table.path-log th {
-    font-size: 8.2pt;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    background: #eceae4;
-    color: #1f1f1f;
-    border: 0.75pt solid #585858;
-    padding: 4.5pt 6pt;
-    text-align: left;
-  }
-
-  table.path-log td {
-    border: 0.65pt solid #666666;
-    height: 57pt;
-    padding: 4pt 6pt;
-    vertical-align: top;
-    font-size: 8.4pt;
-    color: #333333;
-  }
-
-  table.path-log tr.act-band td {
-    height: 15pt;
-    background: #f3f1ec;
-    border: 0.75pt solid #585858;
-    padding: 2pt 6pt;
-    font-size: 8pt;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #2b2b2b;
+  /* === PAGE 2: BEGINNINGS WORKSHEET === */
+  .ws-section { margin-bottom: 2.2pt; }
+  table.sec-bar { width: 100%; border-collapse: collapse; margin-bottom: 1.3pt; }
+  table.sec-bar td {
+    background: #f1f0ec;
+    border-top: 0.8pt solid #4d4d4d;
+    border-bottom: 0.8pt solid #4d4d4d;
+    padding: 0.9pt 4.5pt;
     vertical-align: middle;
   }
+  .sec-title { font-size: 7pt; font-weight: 800; letter-spacing: 0.07em; color: #1c1c1c; }
+  .sec-meta { text-align: right; font-size: 6pt; font-weight: 600; color: #555555; }
 
-  .slot-num {
-    font-size: 7.4pt;
-    font-weight: 700;
-    color: #777777;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
+  table.four-col { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.four-col > tbody > tr > td.ws-col { width: 25%; vertical-align: top; padding: 0 2.4pt; }
+  table.four-col > tbody > tr > td.ws-col:first-child { padding: 0 3.6pt 0 0; }
+  table.four-col > tbody > tr > td.ws-col:last-child { padding: 0 0 0 3.6pt; }
 
-  /* Pages 3-5: 6 Example Builds (half-page cards with dashed cut line) */
-  .pg-sheet {
-    width: 215.9mm;
-    height: 279.4mm;
-    margin: 0 auto 14px;
-    padding: 9mm 12mm;
+  table.card-pair { width: 100%; border-collapse: collapse; border-bottom: 0.6pt solid #c2c2c2; font-size: 6.0pt; line-height: 1.0; }
+  table.card-pair tr.second td { border-top: 0.4pt dotted #e2e2e2; }
+  table.card-pair td.cb-cell { width: 9.0pt; vertical-align: middle; padding: 0.45pt 0 0.45pt 0.2pt; font-size: 6.0pt; line-height: 1.0; }
+  .checkbox {
+    display: inline-block;
+    width: 6.1pt;
+    height: 6.1pt;
+    border: 0.8pt solid #333333;
+    border-radius: 0.8pt;
     background: #ffffff;
-    overflow: hidden;
-    page-break-after: always;
-    break-after: page;
+    vertical-align: middle;
+  }
+  table.card-pair td.name-cell {
+    vertical-align: middle;
+    padding: 0.45pt 0.3pt 0.45pt 0.3pt;
+    font-size: 6.15pt;
+    font-weight: 600;
+    color: #1c1c1c;
+    line-height: 1.02;
+    white-space: nowrap;
   }
 
-  .pg-sheet.last {
-    page-break-after: auto;
-    break-after: auto;
+  .tally-header {
+    margin-top: 2.5pt;
+    margin-bottom: 2pt;
+    border-top: 1.1pt solid #4d4d4d;
+    border-bottom: 0.7pt solid #666666;
+    background: #f1f0ec;
+    padding: 2pt 5pt;
   }
+  table.tally-head-tbl { width: 100%; border-collapse: collapse; }
+  .tally-title { font-size: 7.4pt; font-weight: 800; letter-spacing: 0.07em; color: #1c1c1c; }
+  .tally-hint { text-align: right; font-size: 6pt; color: #4a4a4a; }
 
-  .pg-card-wrap {
-    height: 124mm;
-    border: 1.2pt solid #585858;
-    padding: 2pt;
+  table.tally-cols { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 3.5pt; }
+  table.tally-cols > tbody > tr > td.t-col { width: 33.33%; vertical-align: top; padding: 0 2.5pt; }
+  table.tally-cols > tbody > tr > td.t-col:first-child { padding: 0 4pt 0 0; }
+  table.tally-cols > tbody > tr > td.t-col:last-child { padding: 0 0 0 4pt; }
+
+  .t-group { border: 0.9pt solid #555555; border-radius: 2pt; }
+  .t-group.phys { border-color: #9e3c3a; }
+  .t-group.ment { border-color: #4a6b8a; }
+  .t-group.emot { border-color: #c48a34; }
+
+  .t-group-head { font-size: 6.9pt; font-weight: 800; letter-spacing: 0.07em; text-align: center; padding: 1.8pt 3pt; border-bottom: 0.7pt solid #888888; }
+  .phys .t-group-head { background: #f5e6e5; color: #7e2826; border-bottom-color: #c89a99; }
+  .ment .t-group-head { background: #e8f0f6; color: #314d68; border-bottom-color: #9fb5ca; }
+  .emot .t-group-head { background: #faf1df; color: #8c5f18; border-bottom-color: #d9bd8a; }
+
+  table.t-grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.t-grid td { border-right: 0.55pt solid #cccccc; border-bottom: 0.55pt solid #cccccc; padding: 1.8pt 3pt 1.4pt 3pt; vertical-align: top; background: #ffffff; }
+  table.t-grid td:last-child { border-right: none; }
+  table.t-grid tr.last-row td { border-bottom: none; }
+  .t-subhead td { background: #fafafa; font-size: 5.5pt; font-weight: 700; letter-spacing: 0.05em; color: #555555; padding: 1.1pt 3pt; border-bottom: 0.55pt solid #d0d0d0; }
+  .t-label { font-size: 6.2pt; font-weight: 800; color: #222222; line-height: 1.05; }
+  .phys .t-label { color: #7e2826; }
+  .ment .t-label { color: #314d68; }
+  .emot .t-label { color: #8c5f18; }
+  .t-base { font-size: 5.2pt; font-weight: 400; color: #666666; float: right; }
+  .t-box-pool { height: 24pt; }
+  .t-box-attr { height: 26pt; }
+  .t-box-skill { height: 23pt; }
+  .t-sign { font-size: 5.3pt; color: #999999; margin-top: 1pt; }
+
+  .align-group { border: 0.9pt solid #4d4d4d; border-radius: 2pt; }
+  table.align-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.align-tbl td { width: 25%; border-right: 0.55pt solid #cccccc; padding: 1.8pt 4pt; vertical-align: top; height: 28pt; }
+  table.align-tbl td:last-child { border-right: none; }
+  .align-head { background: #f1f0ec; font-size: 6.4pt; font-weight: 800; letter-spacing: 0.06em; color: #2a2a2a; padding: 1.5pt 5pt; border-bottom: 0.65pt solid #b8b8b8; }
+  .align-lbl { font-size: 6.6pt; font-weight: 800; color: #222222; }
+
+  /* === PAGES 3-4: EXAMPLE BUILDS === */
+  .pg-card {
+    border: 0.9pt solid #666666;
+    border-radius: 2pt;
+    padding: 9pt 11pt 10pt;
     background: #ffffff;
-  }
-
-  .pg-card-inner {
-    height: 100%;
-    border: 0.5pt solid #999999;
-    padding: 7pt 10pt 6pt;
+    height: 112mm;
     position: relative;
   }
 
   .cut-line {
-    height: 13mm;
-    text-align: center;
-    vertical-align: middle;
+    height: 8.5mm;
     position: relative;
+    text-align: center;
   }
-
   .cut-rule {
     border-top: 0.8pt dashed #888888;
-    margin-top: 6mm;
-    width: 100%;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 4.2mm;
   }
-
   .cut-label {
-    font-size: 7pt;
-    color: #777777;
+    display: inline-block;
+    background: #ffffff;
+    padding: 0 7pt;
+    font-size: 6.5pt;
+    color: #666666;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-top: 1.5mm;
+    position: relative;
+    top: 2.3mm;
   }
 
   table.pg-head {
     width: 100%;
     border-collapse: collapse;
-    background: #eceae4;
-    border-top: 1pt solid #585858;
-    border-bottom: 1pt solid #585858;
+    border-bottom: 1pt solid #4d4d4d;
+    padding-bottom: 4pt;
     margin-bottom: 5pt;
   }
-
-  table.pg-head td {
-    padding: 3.5pt 7pt;
-    vertical-align: middle;
-  }
-
-  .pg-arch {
-    font-size: 13pt;
-    font-weight: 800;
-    color: #1f1f1f;
-    line-height: 1.1;
-  }
-
-  .pg-name {
-    font-size: 8.6pt;
-    font-weight: 700;
-    color: #444444;
-    margin-top: 1pt;
-  }
-
-  .pg-align-cell {
-    text-align: right;
-    width: 34%;
-  }
-
+  table.pg-head td { vertical-align: top; padding-bottom: 3.5pt; }
+  .pg-arch { font-size: 13pt; font-weight: 800; color: #1c1c1c; letter-spacing: 0.01em; line-height: 1.1; }
+  .pg-name { font-size: 8.6pt; font-weight: 700; color: #4a4a4a; margin-top: 1.5pt; }
+  .pg-align-cell { text-align: right; width: 138pt; }
   .pg-align-badge {
     display: inline-block;
-    font-size: 8pt;
+    border: 0.9pt solid #333333;
+    background: #f1f0ec;
+    font-size: 7.8pt;
     font-weight: 800;
-    text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #1f1f1f;
-    background: #ffffff;
-    border: 0.8pt solid #3f3f3f;
-    padding: 2pt 6pt;
+    text-transform: uppercase;
+    padding: 1.5pt 6pt;
+    color: #1c1c1c;
   }
+  .pg-align-tally { font-size: 7pt; color: #555555; margin-top: 2pt; }
 
-  .pg-align-tally {
-    font-size: 7.4pt;
-    color: #555555;
-    margin-top: 1.5pt;
-  }
+  .pg-concept { font-size: 8.3pt; font-style: italic; color: #363636; margin-bottom: 6pt; line-height: 1.3; }
 
-  .pg-concept {
-    font-size: 8.4pt;
-    font-style: italic;
-    color: #333333;
-    line-height: 1.24;
-    margin-bottom: 5pt;
-  }
+  table.stat-grid { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 6pt; }
+  table.stat-grid td { vertical-align: top; padding-right: 4pt; }
+  table.stat-grid td:last-child { padding-right: 0; }
 
-  table.stat-grid {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-    margin-bottom: 5pt;
-  }
-
-  table.stat-grid td {
-    vertical-align: top;
-    padding-right: 4pt;
-  }
-
-  table.stat-grid td:last-child {
-    padding-right: 0;
-  }
-
-  .stat-box {
-    border: 0.7pt solid #666666;
-    padding: 2.8pt 4.5pt;
-    background: #faf9f6;
-  }
-
-  .stat-box.phys {
-    border-color: #9e3c3a;
-    background: #fdf5f5;
-  }
-
-  .stat-box.ment {
-    border-color: #4a6b8a;
-    background: #f3f7fa;
-  }
-
-  .stat-box.emot {
-    border-color: #c48a34;
-    background: #fdf8ed;
-  }
-
+  .stat-box { border: 0.8pt solid #555555; border-radius: 2pt; padding: 3pt 4.5pt; background: #f8f7f3; }
+  .stat-box.phys { border-color: #9e3c3a; background: #fcf5f5; }
+  .stat-box.ment { border-color: #4a6b8a; background: #f3f7fa; }
+  .stat-box.emot { border-color: #c48a34; background: #fdf8ed; }
   .stat-box-title {
-    font-size: 7pt;
+    font-size: 6.7pt;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: #333333;
     margin-bottom: 1.5pt;
-    border-bottom: 0.45pt solid #bbbbbb;
+    border-bottom: 0.5pt solid #bbbbbb;
     padding-bottom: 1pt;
   }
+  .stat-box.phys .stat-box-title { color: #7e2826; border-bottom-color: #d6a2a1; }
+  .stat-box.ment .stat-box-title { color: #314d68; border-bottom-color: #a6bdd1; }
+  .stat-box.emot .stat-box-title { color: #8c5f18; border-bottom-color: #dfbe89; }
 
-  .stat-box.phys .stat-box-title { color: #6b2321; border-bottom-color: #d6a2a1; }
-  .stat-box.ment .stat-box-title { color: #274159; border-bottom-color: #a6bdd1; }
-  .stat-box.emot .stat-box-title { color: #7a5010; border-bottom-color: #dfbe89; }
-
-  table.kv {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  table.kv td {
-    font-size: 7.9pt;
-    line-height: 1.24;
-    padding: 0.3pt 0;
-    color: #222222;
-  }
-
-  table.kv td.v {
-    text-align: right;
-    font-weight: 800;
-  }
+  table.kv { width: 100%; border-collapse: collapse; }
+  table.kv td { font-size: 7.7pt; line-height: 1.24; padding: 0.3pt 0; color: #222222; }
+  table.kv td.v { text-align: right; font-weight: 800; }
 
   .sub-head {
-    font-size: 7.3pt;
+    font-size: 7pt;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -570,177 +529,51 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
     margin-bottom: 2.5pt;
   }
 
-  .skill-strip {
-    margin-bottom: 5pt;
-    line-height: 1.38;
-  }
-
+  .skill-strip { margin-bottom: 5.5pt; line-height: 1.4; }
   .sk-chip {
     display: inline-block;
-    font-size: 7.7pt;
+    font-size: 7.4pt;
     font-weight: 700;
     background: #f5f5f5;
     border: 0.6pt solid #666666;
+    border-radius: 1.5pt;
     color: #1f1f1f;
-    padding: 1pt 3.5pt;
+    padding: 0.9pt 3.5pt;
     margin: 0 2pt 1.8pt 0;
   }
 
-  table.hooks {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-  }
-
+  table.hooks { width: 100%; border-collapse: collapse; table-layout: fixed; }
   table.hooks th {
-    font-size: 6.9pt;
+    font-size: 6.6pt;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    background: #eceae4;
+    background: #f1f0ec;
     border: 0.5pt solid #666666;
-    padding: 1.5pt 3.5pt;
+    padding: 1.6pt 3.5pt;
     text-align: left;
     color: #222222;
   }
-
   table.hooks td {
-    font-size: 7.2pt;
-    line-height: 1.16;
-    border: 0.45pt solid #bbbbbb;
-    padding: 1.5pt 3.5pt;
+    font-size: 7pt;
+    line-height: 1.18;
+    border: 0.45pt solid #c0c0c0;
+    padding: 1.6pt 3.5pt;
     color: #262626;
   }
-
-  table.hooks tr.alt td {
-    background: #faf9f6;
-  }
+  table.hooks tr.alt td { background: #faf9f6; }
 
   .card-foot {
     position: absolute;
-    left: 10pt;
-    right: 10pt;
-    bottom: 4pt;
-    font-size: 6.7pt;
-    color: #666666;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    text-align: right;
-  }
-
-  .page-foot {
-    position: absolute;
-    left: 18pt;
-    right: 18pt;
-    bottom: 7pt;
-    border-top: 0.5pt solid #cccccc;
-    padding-top: 3pt;
-  }
-
-  .page-foot table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  .page-foot td {
-    font-size: 7.6pt;
+    left: 11pt;
+    right: 11pt;
+    bottom: 4.5pt;
+    font-size: 6.2pt;
     color: #666666;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-  }
-
-  .page-foot td.r {
     text-align: right;
   }
-
-
-  /* === Embedded Page 2: Beginnings Worksheet (scoped under .ws-sheet) === */
-  .ws-sheet {
-    width: 215.9mm;
-    height: 279.4mm;
-    margin: 0 auto 14px;
-    padding: 0.22in 0.26in 0.20in 0.26in;
-    position: relative;
-    background: #ffffff;
-    font-family: "Liberation Sans", "DejaVu Sans", Arial, Helvetica, sans-serif;
-    color: #1c1c1c;
-    font-size: 6.2pt;
-    line-height: 1.05;
-    page-break-after: always;
-    break-after: page;
-  }
-
-  .ws-sheet table.ws-header {
-    width: 100%;
-    border-collapse: collapse;
-    border-bottom: 1.4pt solid #2a2a2a;
-    margin-bottom: 3.5pt;
-  }
-  .ws-sheet table.ws-header td { vertical-align: bottom; padding: 0 0 3pt 0; }
-  .ws-sheet .ws-title { font-size: 13pt; font-weight: 800; letter-spacing: 0.08em; color: #1a1a1a; line-height: 1.02; }
-  .ws-sheet .ws-sub { font-size: 6.8pt; color: #4a4a4a; margin-top: 1.5pt; }
-  .ws-sheet .ws-player-cell { text-align: right; width: 215pt; font-size: 7.4pt; font-weight: 700; color: #2a2a2a; }
-  .ws-sheet .ws-line { display: inline-block; width: 126pt; border-bottom: 0.85pt solid #444444; margin-left: 3pt; height: 8pt; }
-
-  .ws-sheet .ws-section { margin-bottom: 2.8pt; }
-  .ws-sheet table.sec-bar { width: 100%; border-collapse: collapse; margin-bottom: 1.2pt; }
-  .ws-sheet table.sec-bar td { background: #f2f2f2; border-top: 0.85pt solid #333333; border-bottom: 0.85pt solid #333333; padding: 1.1pt 4pt; vertical-align: middle; }
-  .ws-sheet .sec-title { font-size: 7.2pt; font-weight: 800; letter-spacing: 0.07em; color: #1a1a1a; }
-  .ws-sheet .sec-meta { text-align: right; font-size: 6.2pt; font-weight: 600; color: #555555; }
-
-  .ws-sheet table.four-col { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  .ws-sheet table.four-col > tbody > tr > td.ws-col { width: 25%; vertical-align: top; padding: 0 3pt; }
-  .ws-sheet table.four-col > tbody > tr > td.ws-col:first-child { padding: 0 4.5pt 0 0; }
-  .ws-sheet table.four-col > tbody > tr > td.ws-col:last-child { padding: 0 0 0 4.5pt; }
-
-  .ws-sheet table.card-pair { width: 100%; border-collapse: collapse; border-bottom: 0.65pt solid #c0c0c0; margin-bottom: 0; }
-  .ws-sheet table.card-pair tr.second td { border-top: 0.45pt dotted #e2e2e2; }
-  .ws-sheet table.card-pair td.cb-cell { width: 10.2pt; vertical-align: middle; padding: 0.5pt 0 0.5pt 0.2pt; }
-  .ws-sheet .checkbox { display: inline-block; width: 6.7pt; height: 6.7pt; border: 0.85pt solid #2f2f2f; border-radius: 0.8pt; background: #ffffff; vertical-align: middle; }
-  .ws-sheet table.card-pair td.name-cell { vertical-align: middle; padding: 0.55pt 0.5pt 0.55pt 0.3pt; font-size: 6.7pt; font-weight: 600; color: #1c1c1c; line-height: 1.0; white-space: nowrap; }
-
-  .ws-sheet .tally-header { margin-top: 3pt; margin-bottom: 2.5pt; border-top: 1.4pt solid #2a2a2a; border-bottom: 0.75pt solid #555555; background: #f2f2f2; padding: 2pt 5pt; }
-  .ws-sheet table.tally-head-tbl { width: 100%; border-collapse: collapse; }
-  .ws-sheet .tally-title { font-size: 7.8pt; font-weight: 800; letter-spacing: 0.07em; color: #1a1a1a; }
-  .ws-sheet .tally-hint { text-align: right; font-size: 6.3pt; color: #4a4a4a; }
-
-  .ws-sheet table.tally-cols { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 3pt; }
-  .ws-sheet table.tally-cols > tbody > tr > td.t-col { width: 33.33%; vertical-align: top; padding: 0 2.5pt; }
-  .ws-sheet table.tally-cols > tbody > tr > td.t-col:first-child { padding: 0 4pt 0 0; }
-  .ws-sheet table.tally-cols > tbody > tr > td.t-col:last-child { padding: 0 0 0 4pt; }
-
-  .ws-sheet .t-group { border: 1pt solid #555555; border-radius: 3pt; }
-  .ws-sheet .t-group.phys { border-color: #9e3c3a; }
-  .ws-sheet .t-group.ment { border-color: #4a6b8a; }
-  .ws-sheet .t-group.emot { border-color: #c48a34; }
-
-  .ws-sheet .t-group-head { font-size: 7.2pt; font-weight: 800; letter-spacing: 0.07em; text-align: center; padding: 2pt 3pt; border-bottom: 0.8pt solid #888888; }
-  .ws-sheet .phys .t-group-head { background: #f5e6e5; color: #7e2826; border-bottom-color: #c89a99; }
-  .ws-sheet .ment .t-group-head { background: #e8f0f6; color: #314d68; border-bottom-color: #9fb5ca; }
-  .ws-sheet .emot .t-group-head { background: #faf1df; color: #8c5f18; border-bottom-color: #d9bd8a; }
-
-  .ws-sheet table.t-grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  .ws-sheet table.t-grid td { border-right: 0.6pt solid #cccccc; border-bottom: 0.6pt solid #cccccc; padding: 2pt 3pt 1.5pt 3pt; vertical-align: top; background: #ffffff; }
-  .ws-sheet table.t-grid td:last-child { border-right: none; }
-  .ws-sheet table.t-grid tr.last-row td { border-bottom: none; }
-
-  .ws-sheet .t-subhead td { background: #fafafa; font-size: 5.7pt; font-weight: 700; letter-spacing: 0.05em; color: #555555; padding: 1.2pt 3pt; border-bottom: 0.6pt solid #d0d0d0; }
-  .ws-sheet .t-label { font-size: 6.4pt; font-weight: 800; color: #222222; line-height: 1.05; }
-  .ws-sheet .phys .t-label { color: #7e2826; }
-  .ws-sheet .ment .t-label { color: #314d68; }
-  .ws-sheet .emot .t-label { color: #8c5f18; }
-  .ws-sheet .t-base { font-size: 5.4pt; font-weight: 400; color: #666666; float: right; }
-  .ws-sheet .t-box-pool { height: 26pt; }
-  .ws-sheet .t-box-attr { height: 28pt; }
-  .ws-sheet .t-box-skill { height: 25pt; }
-  .ws-sheet .t-sign { font-size: 5.5pt; color: #999999; margin-top: 1pt; }
-
-  .ws-sheet .align-group { border: 1pt solid #444444; border-radius: 3pt; }
-  .ws-sheet table.align-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  .ws-sheet table.align-tbl td { width: 25%; border-right: 0.6pt solid #cccccc; padding: 2pt 4pt 2pt 4pt; vertical-align: top; height: 31pt; }
-  .ws-sheet table.align-tbl td:last-child { border-right: none; }
-  .ws-sheet .align-head { background: #ededed; font-size: 6.6pt; font-weight: 800; letter-spacing: 0.06em; color: #2a2a2a; padding: 1.6pt 5pt; border-bottom: 0.7pt solid #b8b8b8; }
-  .ws-sheet .align-lbl { font-size: 6.8pt; font-weight: 800; color: #222222; }
 
   @page {
     size: 215.9mm 279.4mm;
@@ -748,17 +581,9 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
   }
 
   @media print {
-    html, body {
-      background: #ffffff;
-      margin: 0;
-      padding: 0;
-    }
-    .toolbar {
-      display: none !important;
-    }
-    .sheet, .ws-sheet, .pg-sheet {
-      margin: 0;
-    }
+    html, body { background: #ffffff; margin: 0; padding: 0; }
+    .toolbar { display: none !important; }
+    .bk-page { margin: 0; }
   }
 </style>
 </head>
@@ -766,17 +591,17 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
   <div class="toolbar">
     <table>
       <tr>
-        <td><strong>Beginnings</strong> <span style="color:#666666;margin-left:6px;">{{.TotalPages}} US Letter pages &middot; Rules, Beginnings Worksheet &amp; {{.ExampleCount}} Example Builds</span></td>
-        <td class="btn-cell"><button type="button" onclick="window.print()">Print Packet</button></td>
+        <td><strong>Beginnings</strong> <span style="color:#666666;margin-left:6px;">{{.TotalPages}} US Letter pages &middot; Rules + Supplemental Worksheet &amp; {{.ExampleCount}} Example Builds</span></td>
+        <td class="btn-cell"><button type="button" onclick="window.print()">Print Booklet</button></td>
       </tr>
     </table>
   </div>
 
-  <!-- PAGE 1: RULES -->
-  <section class="sheet">
-    <div class="frame">
-      <div class="frame-inner">
-        <div class="banner">
+  <!-- PAGE 1: RULES (STANDALONE FRONT SHEET) -->
+  <section class="bk-page">
+    <div class="bk-frame">
+      <div class="bk-frame-inner rules-inner">
+        <div class="bk-banner">
           <h1>Beginnings</h1>
         </div>
 
@@ -830,7 +655,7 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
             <td class="step-body-cell">
               <div class="step-title">Finish an Act</div>
               <p>Once every player has completed <strong>3 cards</strong> for the current Act, clear the board, reset every player&rsquo;s Fate tokens back to <strong>3</strong>, and deal a fresh board equal to the number of players from the next deck:</p>
-              <p style="text-align:center;margin:7pt 0 3pt;font-size:10.8pt;font-weight:800;letter-spacing:0.03em;color:#1f1f1f;">
+              <p style="text-align:center;margin:7pt 0 3pt;font-size:10.8pt;font-weight:800;letter-spacing:0.03em;color:#1c1c1c;">
                 Act I (Child) &nbsp;&rarr;&nbsp; Act II (Adolescent) &nbsp;&rarr;&nbsp; Act III (Young Adult)
               </p>
             </td>
@@ -848,10 +673,10 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
           </tr>
         </table>
 
-        <div class="page-foot">
+        <div class="bk-foot">
           <table>
             <tr>
-              <td>Beginnings</td>
+              <td>Modular TTRPG &middot; Beginnings &middot; Rules</td>
               <td class="r">Page 1 / {{.TotalPages}}</td>
             </tr>
           </table>
@@ -860,254 +685,285 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- PAGE 2: BEGINNINGS WORKSHEET -->
-  <section class="ws-sheet">
-    <table class="ws-header">
-      <tr>
-        <td>
-          <div class="ws-title">BEGINNINGS WORKSHEET</div>
-          <div class="ws-sub">Check each path taken; tally bonuses below. Hand a copy to your GM to look up hooks.</div>
-        </td>
-        <td class="ws-player-cell">Player / Character:<span class="ws-line"></span></td>
-      </tr>
-    </table>
+  <!-- PAGE 2: BEGINNINGS WORKSHEET (SUPPLEMENTAL) -->
+  <section class="bk-page">
+    <div class="bk-frame">
+      <div class="bk-frame-inner">
+        <table class="supp-band">
+          <tr>
+            <td>
+              <div class="supp-title">Beginnings Worksheet</div>
+              <div class="supp-sub">Check each path taken; tally bonuses below. Hand a copy to your GM to look up hooks.</div>
+            </td>
+            <td class="supp-right" style="width:205pt;">Player / Character:<span class="ws-line"></span></td>
+          </tr>
+        </table>
 
-    {{range .WorksheetSections}}
-    <div class="ws-section">
-      <table class="sec-bar">
-        <tr>
-          <td class="sec-title">{{.Title}}</td>
-          <td class="sec-meta">{{.Count}} paths</td>
-        </tr>
-      </table>
-      <table class="four-col">
-        <tr>
-          {{range .Cols}}
-          <td class="ws-col">
-            {{range .}}
-            <table class="card-pair">
-              <tr>
-                <td class="cb-cell"><span class="checkbox"></span></td>
-                <td class="name-cell">{{.PathA}}</td>
-              </tr>
-              <tr class="second">
-                <td class="cb-cell"><span class="checkbox"></span></td>
-                <td class="name-cell">{{.PathB}}</td>
-              </tr>
-            </table>
-            {{end}}
-          </td>
-          {{end}}
-        </tr>
-      </table>
-    </div>
-    {{end}}
+        {{range .WorksheetSections}}
+        <div class="ws-section">
+          <table class="sec-bar">
+            <tr>
+              <td class="sec-title">{{.Title}}</td>
+              <td class="sec-meta">{{.Count}} paths</td>
+            </tr>
+          </table>
+          <table class="four-col">
+            <tr>
+              {{range .Cols}}
+              <td class="ws-col">
+                {{range .}}
+                <table class="card-pair">
+                  <tr>
+                    <td class="cb-cell"><span class="checkbox"></span></td>
+                    <td class="name-cell">{{.PathA}}</td>
+                  </tr>
+                  <tr class="second">
+                    <td class="cb-cell"><span class="checkbox"></span></td>
+                    <td class="name-cell">{{.PathB}}</td>
+                  </tr>
+                </table>
+                {{end}}
+              </td>
+              {{end}}
+            </tr>
+          </table>
+        </div>
+        {{end}}
 
-    <div class="tally-header">
-      <table class="tally-head-tbl">
-        <tr>
-          <td class="tally-title">TALLY TRACKER</td>
-          <td class="tally-hint">Mark tally lines (+ / &minus;) from each path you checked above</td>
-        </tr>
-      </table>
-    </div>
+        <div class="tally-header">
+          <table class="tally-head-tbl">
+            <tr>
+              <td class="tally-title">TALLY TRACKER</td>
+              <td class="tally-hint">Mark tally lines (+ / &minus;) from each path you checked above</td>
+            </tr>
+          </table>
+        </div>
 
-    <table class="tally-cols">
-      <tr>
-        <td class="t-col">
-          <div class="t-group phys">
-            <div class="t-group-head">PHYSICAL</div>
-            <table class="t-grid">
-              <tr class="t-subhead"><td colspan="3">STATUS POOL (BASE 10)</td></tr>
-              <tr><td colspan="3" class="t-box-pool"><div class="t-label">Body <span class="t-base">base 10</span></div><div class="t-sign">+ / &minus;</div></td></tr>
-              <tr class="t-subhead"><td colspan="3">ATTRIBUTES (BASE 10)</td></tr>
-              <tr>
-                <td class="t-box-attr"><div class="t-label">STR</div><div class="t-sign">+ / &minus;</div></td>
-                <td class="t-box-attr"><div class="t-label">DEX</div><div class="t-sign">+ / &minus;</div></td>
-                <td class="t-box-attr"><div class="t-label">END</div><div class="t-sign">+ / &minus;</div></td>
-              </tr>
-              <tr class="t-subhead"><td colspan="3">SKILLS (BASE 0)</td></tr>
-              <tr>
-                <td class="t-box-skill"><div class="t-label">Melee</div></td>
-                <td class="t-box-skill"><div class="t-label">Athletics</div></td>
-                <td class="t-box-skill"><div class="t-label">Aim</div></td>
-              </tr>
-              <tr class="last-row">
-                <td class="t-box-skill"><div class="t-label">Acrobatics</div></td>
-                <td class="t-box-skill"><div class="t-label">Fortitude</div></td>
-                <td class="t-box-skill"><div class="t-label">Exertion</div></td>
-              </tr>
-            </table>
-          </div>
-        </td>
-        <td class="t-col">
-          <div class="t-group ment">
-            <div class="t-group-head">MENTAL</div>
-            <table class="t-grid">
-              <tr class="t-subhead"><td colspan="3">STATUS POOL (BASE 10)</td></tr>
-              <tr><td colspan="3" class="t-box-pool"><div class="t-label">Mind <span class="t-base">base 10</span></div><div class="t-sign">+ / &minus;</div></td></tr>
-              <tr class="t-subhead"><td colspan="3">ATTRIBUTES (BASE 10)</td></tr>
-              <tr>
-                <td class="t-box-attr"><div class="t-label">INT</div><div class="t-sign">+ / &minus;</div></td>
-                <td class="t-box-attr"><div class="t-label">WIT</div><div class="t-sign">+ / &minus;</div></td>
-                <td class="t-box-attr"><div class="t-label">RES</div><div class="t-sign">+ / &minus;</div></td>
-              </tr>
-              <tr class="t-subhead"><td colspan="3">SKILLS (BASE 0)</td></tr>
-              <tr>
-                <td class="t-box-skill"><div class="t-label">Arcana</div></td>
-                <td class="t-box-skill"><div class="t-label">Tinkering</div></td>
-                <td class="t-box-skill"><div class="t-label">Perception</div></td>
-              </tr>
-              <tr class="last-row">
-                <td class="t-box-skill"><div class="t-label">Deduction</div></td>
-                <td class="t-box-skill"><div class="t-label">Focus</div></td>
-                <td class="t-box-skill"><div class="t-label">Composure</div></td>
-              </tr>
-            </table>
-          </div>
-        </td>
-        <td class="t-col">
-          <div class="t-group emot">
-            <div class="t-group-head">EMOTIONAL</div>
-            <table class="t-grid">
-              <tr class="t-subhead"><td colspan="3">STATUS POOL (BASE 10)</td></tr>
-              <tr><td colspan="3" class="t-box-pool"><div class="t-label">Emotion <span class="t-base">base 10</span></div><div class="t-sign">+ / &minus;</div></td></tr>
-              <tr class="t-subhead"><td colspan="3">ATTRIBUTES (BASE 10)</td></tr>
-              <tr>
-                <td class="t-box-attr"><div class="t-label">CHA</div><div class="t-sign">+ / &minus;</div></td>
-                <td class="t-box-attr"><div class="t-label">EMP</div><div class="t-sign">+ / &minus;</div></td>
-                <td class="t-box-attr"><div class="t-label">PRE</div><div class="t-sign">+ / &minus;</div></td>
-              </tr>
-              <tr class="t-subhead"><td colspan="3">SKILLS (BASE 0)</td></tr>
-              <tr>
-                <td class="t-box-skill"><div class="t-label">Persuasion</div></td>
-                <td class="t-box-skill"><div class="t-label">Leadership</div></td>
-                <td class="t-box-skill"><div class="t-label">Insight</div></td>
-              </tr>
-              <tr class="last-row">
-                <td class="t-box-skill"><div class="t-label">Streetwise</div></td>
-                <td class="t-box-skill"><div class="t-label">Intimidation</div></td>
-                <td class="t-box-skill"><div class="t-label">Deception</div></td>
-              </tr>
-            </table>
-          </div>
-        </td>
-      </tr>
-    </table>
+        <table class="tally-cols">
+          <tr>
+            <td class="t-col">
+              <div class="t-group phys">
+                <div class="t-group-head">PHYSICAL</div>
+                <table class="t-grid">
+                  <tr class="t-subhead"><td colspan="3">STATUS POOL (BASE 10)</td></tr>
+                  <tr><td colspan="3" class="t-box-pool"><div class="t-label">Body <span class="t-base">base 10</span></div><div class="t-sign">+ / &minus;</div></td></tr>
+                  <tr class="t-subhead"><td colspan="3">ATTRIBUTES (BASE 10)</td></tr>
+                  <tr>
+                    <td class="t-box-attr"><div class="t-label">STR</div><div class="t-sign">+ / &minus;</div></td>
+                    <td class="t-box-attr"><div class="t-label">DEX</div><div class="t-sign">+ / &minus;</div></td>
+                    <td class="t-box-attr"><div class="t-label">END</div><div class="t-sign">+ / &minus;</div></td>
+                  </tr>
+                  <tr class="t-subhead"><td colspan="3">SKILLS (BASE 0)</td></tr>
+                  <tr>
+                    <td class="t-box-skill"><div class="t-label">Melee</div></td>
+                    <td class="t-box-skill"><div class="t-label">Athletics</div></td>
+                    <td class="t-box-skill"><div class="t-label">Aim</div></td>
+                  </tr>
+                  <tr class="last-row">
+                    <td class="t-box-skill"><div class="t-label">Acrobatics</div></td>
+                    <td class="t-box-skill"><div class="t-label">Fortitude</div></td>
+                    <td class="t-box-skill"><div class="t-label">Exertion</div></td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+            <td class="t-col">
+              <div class="t-group ment">
+                <div class="t-group-head">MENTAL</div>
+                <table class="t-grid">
+                  <tr class="t-subhead"><td colspan="3">STATUS POOL (BASE 10)</td></tr>
+                  <tr><td colspan="3" class="t-box-pool"><div class="t-label">Mind <span class="t-base">base 10</span></div><div class="t-sign">+ / &minus;</div></td></tr>
+                  <tr class="t-subhead"><td colspan="3">ATTRIBUTES (BASE 10)</td></tr>
+                  <tr>
+                    <td class="t-box-attr"><div class="t-label">INT</div><div class="t-sign">+ / &minus;</div></td>
+                    <td class="t-box-attr"><div class="t-label">WIT</div><div class="t-sign">+ / &minus;</div></td>
+                    <td class="t-box-attr"><div class="t-label">RES</div><div class="t-sign">+ / &minus;</div></td>
+                  </tr>
+                  <tr class="t-subhead"><td colspan="3">SKILLS (BASE 0)</td></tr>
+                  <tr>
+                    <td class="t-box-skill"><div class="t-label">Arcana</div></td>
+                    <td class="t-box-skill"><div class="t-label">Tinkering</div></td>
+                    <td class="t-box-skill"><div class="t-label">Perception</div></td>
+                  </tr>
+                  <tr class="last-row">
+                    <td class="t-box-skill"><div class="t-label">Deduction</div></td>
+                    <td class="t-box-skill"><div class="t-label">Focus</div></td>
+                    <td class="t-box-skill"><div class="t-label">Composure</div></td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+            <td class="t-col">
+              <div class="t-group emot">
+                <div class="t-group-head">EMOTIONAL</div>
+                <table class="t-grid">
+                  <tr class="t-subhead"><td colspan="3">STATUS POOL (BASE 10)</td></tr>
+                  <tr><td colspan="3" class="t-box-pool"><div class="t-label">Emotion <span class="t-base">base 10</span></div><div class="t-sign">+ / &minus;</div></td></tr>
+                  <tr class="t-subhead"><td colspan="3">ATTRIBUTES (BASE 10)</td></tr>
+                  <tr>
+                    <td class="t-box-attr"><div class="t-label">CHA</div><div class="t-sign">+ / &minus;</div></td>
+                    <td class="t-box-attr"><div class="t-label">EMP</div><div class="t-sign">+ / &minus;</div></td>
+                    <td class="t-box-attr"><div class="t-label">PRE</div><div class="t-sign">+ / &minus;</div></td>
+                  </tr>
+                  <tr class="t-subhead"><td colspan="3">SKILLS (BASE 0)</td></tr>
+                  <tr>
+                    <td class="t-box-skill"><div class="t-label">Persuasion</div></td>
+                    <td class="t-box-skill"><div class="t-label">Leadership</div></td>
+                    <td class="t-box-skill"><div class="t-label">Insight</div></td>
+                  </tr>
+                  <tr class="last-row">
+                    <td class="t-box-skill"><div class="t-label">Streetwise</div></td>
+                    <td class="t-box-skill"><div class="t-label">Intimidation</div></td>
+                    <td class="t-box-skill"><div class="t-label">Deception</div></td>
+                  </tr>
+                </table>
+              </div>
+            </td>
+          </tr>
+        </table>
 
-    <div class="align-group">
-      <div class="align-head">ALIGNMENT <span style="font-weight:400; color:#555555; letter-spacing:0.02em;">(base 0 &mdash; tally marks)</span></div>
-      <table class="align-tbl">
-        <tr>
-          <td><div class="align-lbl">Law</div></td>
-          <td><div class="align-lbl">Chaos</div></td>
-          <td><div class="align-lbl">Good</div></td>
-          <td><div class="align-lbl">Evil</div></td>
-        </tr>
-      </table>
+        <div class="align-group">
+          <div class="align-head">ALIGNMENT <span style="font-weight:400; color:#555555; letter-spacing:0.02em;">(base 0 &mdash; tally marks)</span></div>
+          <table class="align-tbl">
+            <tr>
+              <td><div class="align-lbl">Law</div></td>
+              <td><div class="align-lbl">Chaos</div></td>
+              <td><div class="align-lbl">Good</div></td>
+              <td><div class="align-lbl">Evil</div></td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="bk-foot">
+          <table>
+            <tr>
+              <td>Modular TTRPG &middot; Beginnings &middot; Supplemental &middot; Worksheet</td>
+              <td class="r">Page 2 / {{.TotalPages}}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- PAGES 3-4: 4 EXAMPLE BUILDS (NON-EVIL) -->
+  <!-- PAGES 3-4: EXAMPLE BUILDS (SUPPLEMENTAL) -->
   {{range .PreGenPages}}
-  <section class="pg-sheet{{if eq .Number .Total}} last{{end}}">
-    {{template "pgCardRules" .Top}}
-    <div class="cut-line">
-      <div class="cut-rule"></div>
-      <div class="cut-label">&#9986; Cut along dashed line &middot; Example Builds &middot; Page {{.Number}} / {{.Total}} &#9986;</div>
+  <section class="bk-page{{if eq .PageNumber .TotalPages}} last{{end}}">
+    <div class="bk-frame">
+      <div class="bk-frame-inner">
+        <table class="supp-band">
+          <tr>
+            <td><div class="supp-title">Example Builds</div></td>
+            <td class="supp-right"><span class="supp-tag">Supplemental</span></td>
+          </tr>
+        </table>
+
+        {{template "pgCardRules" .Top}}
+        <div class="cut-line">
+          <div class="cut-rule"></div>
+          <div class="cut-label">&#9986; {{.CutLabel}} &#9986;</div>
+        </div>
+        {{if .Bottom}}
+        {{template "pgCardRules" .Bottom}}
+        {{end}}
+
+        <div class="bk-foot">
+          <table>
+            <tr>
+              <td>Modular TTRPG &middot; Beginnings &middot; Supplemental &middot; Example Builds</td>
+              <td class="r">Page {{.PageNumber}} / {{.TotalPages}}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
     </div>
-    {{if .Bottom}}
-    {{template "pgCardRules" .Bottom}}
-    {{end}}
   </section>
   {{end}}
 </body>
 </html>
 
 {{define "pgCardRules"}}
-<div class="pg-card-wrap">
-  <div class="pg-card-inner">
-    <table class="pg-head">
-      <tr>
-        <td>
-          <div class="pg-arch">{{.Archetype}}</div>
-          <div class="pg-name">{{.Name}} &middot; {{.Heritage}}</div>
-        </td>
-        <td class="pg-align-cell">
-          <span class="pg-align-badge">{{.AlignSummary}}</span>
-          <div class="pg-align-tally">{{.AlignTallyLine}}</div>
-        </td>
-      </tr>
-    </table>
+<div class="pg-card">
+  <table class="pg-head">
+    <tr>
+      <td>
+        <div class="pg-arch">{{.Archetype}}</div>
+        <div class="pg-name">{{.Name}} &middot; {{.Heritage}}</div>
+      </td>
+      <td class="pg-align-cell">
+        <span class="pg-align-badge">{{.AlignSummary}}</span>
+        <div class="pg-align-tally">{{.AlignTallyLine}}</div>
+      </td>
+    </tr>
+  </table>
 
-    <div class="pg-concept">{{.Concept}}</div>
+  <div class="pg-concept">{{.Concept}}</div>
 
-    <table class="stat-grid">
-      <tr>
-        <td style="width:25%;">
-          <div class="stat-box">
-            <div class="stat-box-title">Status Pools</div>
-            <table class="kv">
-              {{range .Pools}}<tr><td>{{.Label}}</td><td class="v">{{.Value}}</td></tr>{{end}}
-            </table>
-          </div>
-        </td>
-        <td style="width:25%;">
-          <div class="stat-box phys">
-            <div class="stat-box-title">Physical</div>
-            <table class="kv">
-              {{range .PhysAttrs}}<tr><td>{{.Label}}</td><td class="v">{{.Value}}</td></tr>{{end}}
-            </table>
-          </div>
-        </td>
-        <td style="width:25%;">
-          <div class="stat-box ment">
-            <div class="stat-box-title">Mental</div>
-            <table class="kv">
-              {{range .MentAttrs}}<tr><td>{{.Label}}</td><td class="v">{{.Value}}</td></tr>{{end}}
-            </table>
-          </div>
-        </td>
-        <td style="width:25%;">
-          <div class="stat-box emot">
-            <div class="stat-box-title">Emotional</div>
-            <table class="kv">
-              {{range .EmotAttrs}}<tr><td>{{.Label}}</td><td class="v">{{.Value}}</td></tr>{{end}}
-            </table>
-          </div>
-        </td>
-      </tr>
-    </table>
+  <table class="stat-grid">
+    <tr>
+      <td style="width:25%;">
+        <div class="stat-box">
+          <div class="stat-box-title">Status Pools</div>
+          <table class="kv">
+            {{range .Pools}}<tr><td>{{.Label}}</td><td class="v">{{.Value}}</td></tr>{{end}}
+          </table>
+        </div>
+      </td>
+      <td style="width:25%;">
+        <div class="stat-box phys">
+          <div class="stat-box-title">Physical</div>
+          <table class="kv">
+            {{range .PhysAttrs}}<tr><td>{{.Label}}</td><td class="v">{{.Value}}</td></tr>{{end}}
+          </table>
+        </div>
+      </td>
+      <td style="width:25%;">
+        <div class="stat-box ment">
+          <div class="stat-box-title">Mental</div>
+          <table class="kv">
+            {{range .MentAttrs}}<tr><td>{{.Label}}</td><td class="v">{{.Value}}</td></tr>{{end}}
+          </table>
+        </div>
+      </td>
+      <td style="width:25%;">
+        <div class="stat-box emot">
+          <div class="stat-box-title">Emotional</div>
+          <table class="kv">
+            {{range .EmotAttrs}}<tr><td>{{.Label}}</td><td class="v">{{.Value}}</td></tr>{{end}}
+          </table>
+        </div>
+      </td>
+    </tr>
+  </table>
 
-    <div class="sub-head">Trained Skills (Rank)</div>
-    <div class="skill-strip">
-      {{range .Skills}}<span class="sk-chip">{{.Label}} +{{.Value}}</span>{{end}}
-    </div>
-
-    <div class="sub-head">9-Card Beginnings Path Trail</div>
-    <table class="hooks">
-      <thead>
-        <tr>
-          <th style="width:8%;">Act</th>
-          <th style="width:40%;">Card Title</th>
-          <th style="width:40%;">Path Chosen</th>
-          <th style="width:12%;">Align</th>
-        </tr>
-      </thead>
-      <tbody>
-        {{range $i, $h := .Hooks}}
-        <tr{{if eq $i 1 3 5 7}} class="alt"{{end}}>
-          <td><strong>{{$h.ActLabel}}</strong></td>
-          <td>{{$h.CardTitle}}</td>
-          <td>{{$h.PathName}}</td>
-          <td>{{$h.Alignment}}</td>
-        </tr>
-        {{end}}
-      </tbody>
-    </table>
-
-    <div class="card-foot">Derived from 9 validated Beginnings cards</div>
+  <div class="sub-head">Trained Skills (Rank)</div>
+  <div class="skill-strip">
+    {{range .Skills}}<span class="sk-chip">{{.Label}} +{{.Value}}</span>{{end}}
   </div>
+
+  <div class="sub-head">9-Card Beginnings Path Trail</div>
+  <table class="hooks">
+    <thead>
+      <tr>
+        <th style="width:8%;">Act</th>
+        <th style="width:40%;">Card Title</th>
+        <th style="width:40%;">Path Chosen</th>
+        <th style="width:12%;">Align</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range $i, $h := .Hooks}}
+      <tr{{if eq $i 1 3 5 7}} class="alt"{{end}}>
+        <td><strong>{{$h.ActLabel}}</strong></td>
+        <td>{{$h.CardTitle}}</td>
+        <td>{{$h.PathName}}</td>
+        <td>{{$h.Alignment}}</td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+
+  <div class="card-foot">Derived from 9 validated Beginnings cards</div>
 </div>
 {{end}}
 `))
