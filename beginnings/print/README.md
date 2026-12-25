@@ -1,0 +1,41 @@
+# Beginnings — Printable Assets & Backing Card (`Card.stl`)
+
+This directory holds the print-ready PDFs, HTML generators, and 3D-printable MTG-sized backing card used to prototype *Beginnings* Story Hook cards inside standard MTG sleeves.
+
+## Files in This Directory
+
+- **`Card.stl`** — 3D-printable backing card with 4 corner tuck slots for holding cut paper inserts inside standard MTG sleeves.
+- **`cards.html` / `cards.pdf`** — Complete 108-card Story Hook deck (`12` US Letter pages, `3×3` grid, `59 × 84 mm` sharp rectangular cuts, `2 mm` safe border, `55 × 80 mm` inner card frame, `50 mm` calibration bar).
+- **`rules.html` / `rules.pdf`** — 5-page *Beginnings* player packet (Page 1: rules, Page 2: Path Log Sheet, Pages 3–5: 6 example builds).
+- **`pregens.html` / `pregens.pdf`** — Standalone 3-page printable sheet of the 6 verified example characters (`2` half-page cards per page).
+- **`make_pdf.sh`** — Helper script to regenerate `cards.pdf`, `rules.pdf`, and `pregens.pdf` from their HTML files via WeasyPrint, Chromium, or `wkhtmltopdf`.
+
+## `Card.stl` Measurements (Verified Binary STL)
+
+- **File format & mesh integrity:** Binary STL (`15,284` bytes), `304` triangles, `146` vertices, `456` edges, `1` connected shell, watertight and manifold (`0` boundary, non-manifold, or degenerate edges; genus `4`).
+- **Outer card dimensions:** **`63.000 × 88.000 × 0.480 mm`** (standard MTG footprint, `~2.52 mm` corner radius, pure 2.5D extrusion between `Z = 0` and `Z = 0.480 mm`, volume `2,634.603 mm³`).
+- **Corner photo-corner tuck slots (`4` symmetric right-isosceles triangle through-holes):**
+  - Legs: **`5.004 × 5.004 mm`**
+  - Hypotenuse: **`7.077 mm`** at `±45°`
+  - Distance from outer straight edges: **`1.997 mm`**
+  - Inner corner distance: **`7.001 mm`**
+  - Perpendicular tuck depth: **`3.534 mm`**
+  - Sharp `59 × 84 mm` paper corners sit **`1.811 mm`** inside the rounded outer arc.
+
+## Paper Insert Pairing (`cards.pdf` + `Card.stl`)
+
+- Print `cards.pdf` at **100% / Actual Size** on US Letter and verify the **`50 mm` calibration bar** at the top of the page.
+- Cut along the sharp 90° dashed borders (**`59 × 84 mm`**, `border-radius: 0`), giving **`2 mm` clearance** on all four sides inside the `63 × 88 mm` backing card.
+- The **`2 mm` white safe border** leaves a **`55 × 80 mm`** inner card frame with all readable text at **`>= 8.0pt`**.
+- Tuck all four corners of the paper insert into `Card.stl` and slide the assembled card into a standard MTG sleeve (confirmed to fit cleanly in practice).
+
+## Regenerating Print Files
+
+From the repository root:
+
+```bash
+go run ./beginnings/cmd/printhooks -dir beginnings/cards -out beginnings/print/cards.html
+go run ./beginnings/cmd/printrules -dir beginnings/cards -out beginnings/print/rules.html
+go run ./beginnings/cmd/printpregens -dir beginnings/cards -out beginnings/print/pregens.html
+bash beginnings/print/make_pdf.sh
+```

@@ -157,6 +157,8 @@ Generate the 3-page printable ready-to-play example characters (`beginnings/prin
 go run ./beginnings/cmd/printpregens -dir beginnings/cards -out beginnings/print/pregens.html
 ```
 
+For the 3D-printable MTG backing card (`Card.stl`), verified mesh/slot measurements, and assembly specs, see [`print/README.md`](print/README.md).
+
 To export `cards.html` (plus `rules.html` and `pregens.html`, when present) to printable PDFs in Codespaces:
 
 ```bash
