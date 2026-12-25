@@ -406,6 +406,17 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     background: #ffffff;
   }
 
+  .path-bot-wrap {
+    position: absolute;
+    left: 1.6pt;
+    right: 1.6pt;
+    bottom: 3.6pt;
+  }
+
+  .path-bot-wrap .path {
+    margin-bottom: 0;
+  }
+
   table.card-top {
     width: 100%;
     border-collapse: collapse;
@@ -619,15 +630,26 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
                 </tr>
               </table>
               <h2 class="card-title">{{.Title}}</h2>
-              {{range .Paths}}
+              {{range $i, $p := .Paths}}{{if eq $i 0}}
               <div class="path">
-                <div class="path-name">{{.Name}}</div>
-                {{if .CharacterHook}}<p class="hook-text">{{.CharacterHook}}</p>{{end}}
+                <div class="path-name">{{$p.Name}}</div>
+                {{if $p.CharacterHook}}<p class="hook-text">{{$p.CharacterHook}}</p>{{end}}
                 <div class="mods">
-                  {{range .Modifiers}}<span class="mod {{.Category}}{{if .IsNeg}} neg{{end}}">{{.Label}}</span>{{end}}
+                  {{range $p.Modifiers}}<span class="mod {{.Category}}{{if .IsNeg}} neg{{end}}">{{.Label}}</span>{{end}}
                 </div>
               </div>
-              {{end}}
+              {{end}}{{end}}
+              {{range $i, $p := .Paths}}{{if eq $i 1}}
+              <div class="path-bot-wrap">
+                <div class="path">
+                  <div class="path-name">{{$p.Name}}</div>
+                  {{if $p.CharacterHook}}<p class="hook-text">{{$p.CharacterHook}}</p>{{end}}
+                  <div class="mods">
+                    {{range $p.Modifiers}}<span class="mod {{.Category}}{{if .IsNeg}} neg{{end}}">{{.Label}}</span>{{end}}
+                  </div>
+                </div>
+              </div>
+              {{end}}{{end}}
               {{if .ID}}<div class="card-foot">{{.ID}}</div>{{end}}
             </div>
           </article>
