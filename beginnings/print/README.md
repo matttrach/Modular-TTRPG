@@ -8,7 +8,7 @@ This directory holds the print-ready PDFs, HTML generators, and 3D-printable MTG
 - **`cards.html` / `cards.pdf`** — Complete 108-card Story Hook deck (`12` US Letter pages, `3×3` grid, `59 × 84 mm` sharp rectangular cuts, `2 mm` safe border, `55 × 80 mm` inner card frame, `50 mm` calibration bar).
 - **`rules.html` / `rules.pdf`** — 5-page *Beginnings* player packet (Page 1: rules, Page 2: Path Log Sheet, Pages 3–5: 6 example builds).
 - **`pregens.html` / `pregens.pdf`** — Standalone 3-page printable sheet of the 6 verified example characters (`2` half-page cards per page).
-- **`worksheet.html` / `worksheet.pdf`** — 3-page printable *Beginnings* checklist worksheet listing all `216` paths (`108` cards) with checkbox, path name, and modifiers (Page 1: Act I Origin & Events, Page 2: Act II, Page 3: Act III).
+- **`worksheet.html` / `worksheet.pdf`** — 1-page single-sided *Beginnings* checklist worksheet listing all `216` path names (`108` cards, 4 columns by Act) plus color-coded tally boxes for Status Pools, Attributes, Skills, and Alignment.
 - **`make_pdf.sh`** — Helper script to regenerate `cards.pdf`, `rules.pdf`, `pregens.pdf`, `worksheet.pdf`, and `docs/character-sheet.pdf` from their HTML files via WeasyPrint, Chromium, or `wkhtmltopdf`.
 
 ## `Card.stl` Measurements (Verified Binary STL)

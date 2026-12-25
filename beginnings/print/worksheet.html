@@ -6,7 +6,7 @@
 <style>
   @page {
     size: letter portrait;
-    margin: 0.28in 0.34in 0.26in 0.34in;
+    margin: 0.22in 0.26in 0.20in 0.26in;
   }
 
   * {
@@ -19,118 +19,74 @@
     font-family: "Liberation Sans", "DejaVu Sans", Arial, Helvetica, sans-serif;
     color: #1c1c1c;
     background: #ffffff;
-    font-size: 7.8pt;
-    line-height: 1.18;
-  }
-
-  .sheet-page {
-    page-break-after: always;
-    break-after: page;
-  }
-
-  .sheet-page:last-child {
-    page-break-after: auto;
-    break-after: auto;
+    font-size: 6.2pt;
+    line-height: 1.05;
   }
 
    
   table.ws-header {
     width: 100%;
     border-collapse: collapse;
-    border-bottom: 1.6pt solid #2a2a2a;
-    padding-bottom: 4pt;
-    margin-bottom: 5pt;
+    border-bottom: 1.4pt solid #2a2a2a;
+    margin-bottom: 3.5pt;
   }
 
   table.ws-header td {
     vertical-align: bottom;
-    padding: 0 0 5pt 0;
+    padding: 0 0 3pt 0;
   }
 
   .ws-title {
-    font-size: 14.5pt;
+    font-size: 13pt;
     font-weight: 800;
     letter-spacing: 0.08em;
     color: #1a1a1a;
-    line-height: 1.05;
+    line-height: 1.02;
   }
 
   .ws-sub {
-    font-size: 7.6pt;
+    font-size: 6.8pt;
     color: #4a4a4a;
-    margin-top: 2pt;
+    margin-top: 1.5pt;
   }
 
   .ws-player-cell {
     text-align: right;
-    width: 220pt;
-    font-size: 8.2pt;
+    width: 215pt;
+    font-size: 7.4pt;
     font-weight: 700;
     color: #2a2a2a;
   }
 
   .ws-line {
     display: inline-block;
-    width: 128pt;
-    border-bottom: 0.9pt solid #444444;
-    margin-left: 4pt;
-    height: 10pt;
-  }
-
-   
-  table.ws-cont-header {
-    width: 100%;
-    border-collapse: collapse;
-    border-bottom: 1.2pt solid #2a2a2a;
-    margin-bottom: 5pt;
-  }
-
-  table.ws-cont-header td {
-    padding: 0 0 4pt 0;
-    vertical-align: bottom;
-  }
-
-  .ws-cont-title {
-    font-size: 11pt;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: #1a1a1a;
-  }
-
-  .ws-cont-player {
-    text-align: right;
-    font-size: 7.6pt;
-    color: #555555;
-  }
-
-  .ws-cont-line {
-    display: inline-block;
-    width: 110pt;
-    border-bottom: 0.75pt solid #666666;
-    margin-left: 4pt;
+    width: 126pt;
+    border-bottom: 0.85pt solid #444444;
+    margin-left: 3pt;
+    height: 8pt;
   }
 
    
   .ws-section {
-    margin-bottom: 6pt;
+    margin-bottom: 2.8pt;
   }
 
   table.sec-bar {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 4pt;
+    margin-bottom: 1.2pt;
   }
 
   table.sec-bar td {
     background: #f2f2f2;
-    border-top: 1pt solid #333333;
-    border-bottom: 1pt solid #333333;
-    padding: 2.2pt 5pt;
+    border-top: 0.85pt solid #333333;
+    border-bottom: 0.85pt solid #333333;
+    padding: 1.1pt 4pt;
     vertical-align: middle;
   }
 
   .sec-title {
-    font-size: 9pt;
+    font-size: 7.2pt;
     font-weight: 800;
     letter-spacing: 0.07em;
     color: #1a1a1a;
@@ -138,867 +94,688 @@
 
   .sec-meta {
     text-align: right;
-    font-size: 7.4pt;
+    font-size: 6.2pt;
     font-weight: 600;
     color: #555555;
   }
 
    
-  table.two-col {
+  table.four-col {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
   }
 
-  table.two-col > tbody > tr > td.col-left {
-    width: 50%;
+  table.four-col > tbody > tr > td.ws-col {
+    width: 25%;
     vertical-align: top;
-    padding: 0 6pt 0 0;
+    padding: 0 3pt;
   }
 
-  table.two-col > tbody > tr > td.col-right {
-    width: 50%;
-    vertical-align: top;
-    padding: 0 0 0 6pt;
+  table.four-col > tbody > tr > td.ws-col:first-child {
+    padding: 0 4.5pt 0 0;
   }
 
-   
+  table.four-col > tbody > tr > td.ws-col:last-child {
+    padding: 0 0 0 4.5pt;
+  }
+
   table.card-pair {
     width: 100%;
     border-collapse: collapse;
-    border-bottom: 0.8pt solid #b8b8b8;
-    margin-bottom: 0.4pt;
-    page-break-inside: avoid;
-    break-inside: avoid;
+    border-bottom: 0.65pt solid #c0c0c0;
+    margin-bottom: 0;
   }
 
-  table.card-pair tr.path-row + tr.path-row td {
-    border-top: 0.5pt dotted #dcdcdc;
+  table.card-pair tr.second td {
+    border-top: 0.45pt dotted #e2e2e2;
   }
 
   table.card-pair td.cb-cell {
-    width: 14.5pt;
-    vertical-align: top;
-    padding: 1.7pt 0 1.4pt 0.5pt;
+    width: 10.2pt;
+    vertical-align: middle;
+    padding: 0.5pt 0 0.5pt 0.2pt;
   }
 
   .checkbox {
     display: inline-block;
-    width: 9pt;
-    height: 9pt;
-    border: 1pt solid #2f2f2f;
-    border-radius: 1pt;
+    width: 6.7pt;
+    height: 6.7pt;
+    border: 0.85pt solid #2f2f2f;
+    border-radius: 0.8pt;
     background: #ffffff;
+    vertical-align: middle;
+  }
+
+  table.card-pair td.name-cell {
+    vertical-align: middle;
+    padding: 0.55pt 0.5pt 0.55pt 0.3pt;
+    font-size: 6.7pt;
+    font-weight: 600;
+    color: #1c1c1c;
+    line-height: 1.0;
+    white-space: nowrap;
+  }
+
+   
+  .tally-header {
+    margin-top: 3pt;
+    margin-bottom: 2.5pt;
+    border-top: 1.4pt solid #2a2a2a;
+    border-bottom: 0.75pt solid #555555;
+    background: #f2f2f2;
+    padding: 2pt 5pt;
+  }
+
+  table.tally-head-tbl {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .tally-title {
+    font-size: 7.8pt;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    color: #1a1a1a;
+  }
+
+  .tally-hint {
+    text-align: right;
+    font-size: 6.3pt;
+    color: #4a4a4a;
+  }
+
+  table.tally-cols {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-bottom: 3pt;
+  }
+
+  table.tally-cols > tbody > tr > td.t-col {
+    width: 33.33%;
+    vertical-align: top;
+    padding: 0 2.5pt;
+  }
+
+  table.tally-cols > tbody > tr > td.t-col:first-child {
+    padding: 0 4pt 0 0;
+  }
+
+  table.tally-cols > tbody > tr > td.t-col:last-child {
+    padding: 0 0 0 4pt;
+  }
+
+  .t-group {
+    border: 1pt solid #555555;
+    border-radius: 3pt;
+    
+  }
+
+  .t-group.phys { border-color: #9e3c3a; }
+  .t-group.ment { border-color: #4a6b8a; }
+  .t-group.emot { border-color: #c48a34; }
+
+  .t-group-head {
+    font-size: 7.2pt;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-align: center;
+    padding: 2pt 3pt;
+    border-bottom: 0.8pt solid #888888;
+  }
+
+  .phys .t-group-head { background: #f5e6e5; color: #7e2826; border-bottom-color: #c89a99; }
+  .ment .t-group-head { background: #e8f0f6; color: #314d68; border-bottom-color: #9fb5ca; }
+  .emot .t-group-head { background: #faf1df; color: #8c5f18; border-bottom-color: #d9bd8a; }
+
+  table.t-grid {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  table.t-grid td {
+    border-right: 0.6pt solid #cccccc;
+    border-bottom: 0.6pt solid #cccccc;
+    padding: 2pt 3pt 1.5pt 3pt;
+    vertical-align: top;
+    background: #ffffff;
+  }
+
+  table.t-grid td:last-child {
+    border-right: none;
+  }
+
+  table.t-grid tr.last-row td {
+    border-bottom: none;
+  }
+
+  .t-subhead td {
+    background: #fafafa;
+    font-size: 5.7pt;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #555555;
+    padding: 1.2pt 3pt;
+    border-bottom: 0.6pt solid #d0d0d0;
+  }
+
+  .t-label {
+    font-size: 6.4pt;
+    font-weight: 800;
+    color: #222222;
+    line-height: 1.05;
+  }
+
+  .phys .t-label { color: #7e2826; }
+  .ment .t-label { color: #314d68; }
+  .emot .t-label { color: #8c5f18; }
+
+  .t-base {
+    font-size: 5.4pt;
+    font-weight: 400;
+    color: #666666;
+    float: right;
+  }
+
+  .t-box-pool {
+    height: 26pt;
+  }
+
+  .t-box-attr {
+    height: 28pt;
+  }
+
+  .t-box-skill {
+    height: 25pt;
+  }
+
+  .t-sign {
+    font-size: 5.5pt;
+    color: #999999;
     margin-top: 1pt;
   }
 
-  table.card-pair td.text-cell {
+   
+  .align-group {
+    border: 1pt solid #444444;
+    border-radius: 3pt;
+    
+  }
+
+  table.align-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  table.align-tbl td {
+    width: 25%;
+    border-right: 0.6pt solid #cccccc;
+    padding: 2pt 4pt 2pt 4pt;
     vertical-align: top;
-    padding: 1.3pt 1.5pt 1.3pt 0.5pt;
+    height: 31pt;
   }
 
-  .path-name {
-    font-size: 7.4pt;
-    font-weight: 700;
-    color: #181818;
-    line-height: 1.06;
+  table.align-tbl td:last-child {
+    border-right: none;
   }
 
-  .path-mods {
-    font-size: 6.2pt;
-    font-weight: 400;
-    color: #444444;
-    line-height: 1.06;
-    margin-top: 0.4pt;
+  .align-head {
+    background: #ededed;
+    font-size: 6.6pt;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #2a2a2a;
+    padding: 1.6pt 5pt;
+    border-bottom: 0.7pt solid #b8b8b8;
+  }
+
+  .align-lbl {
+    font-size: 6.8pt;
+    font-weight: 800;
+    color: #222222;
   }
 </style>
 </head>
 <body>
-
-<div class="sheet-page">
-  
   <table class="ws-header">
     <tr>
       <td>
         <div class="ws-title">BEGINNINGS WORKSHEET</div>
-        <div class="ws-sub">Check each path taken &mdash; no writing required. Hand a copy to your GM to look up matching hooks.</div>
+        <div class="ws-sub">Check each path taken; tally bonuses below. Hand a copy to your GM to look up hooks.</div>
       </td>
       <td class="ws-player-cell">Player / Character:<span class="ws-line"></span></td>
     </tr>
   </table>
-  
 
   
   <div class="ws-section">
     <table class="sec-bar">
       <tr>
-        <td class="sec-title">ACT I — ORIGIN</td>
-        <td class="sec-meta">24 paths</td>
+        <td class="sec-title">ACT I</td>
+        <td class="sec-meta">72 paths</td>
       </tr>
     </table>
-    <table class="two-col">
+    <table class="four-col">
       <tr>
-        <td class="col-left">
+        
+        <td class="ws-col">
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Gnome</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 RES · -1 INT · &#43;1 Focus · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Quiet Rebel</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Dark Elf</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 RES · &#43;1 Focus · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Perfectionist Critic</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Half-Orc</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 END · &#43;1 STR · -1 PRE · &#43;1 Aim · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Spirited Playmate</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Human</div>
-                <div class="path-mods">&#43;1 END · &#43;1 PRE · &#43;1 STR · -1 DEX · &#43;1 Aim · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Open-Hearted Listener</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Half-Elf</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 RES · &#43;1 WIT · -1 INT · &#43;1 Perception · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Dutiful Foster</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Orc</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 WIT · -1 INT · &#43;1 Perception · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Hopeful Helper</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Human</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 PRE · &#43;1 Deception · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Patient Observer</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Half-Elf</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 DEX · &#43;1 PRE · -1 WIT · &#43;1 Deception · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Gentle Watcher</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Mountain Dwarf</div>
-                <div class="path-mods">&#43;1 Body · -1 Mind · &#43;1 END · &#43;1 RES · &#43;1 STR · -1 DEX · &#43;1 Exertion · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Heir to Duty</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Orc</div>
-                <div class="path-mods">&#43;1 Body · -1 Emotion · &#43;1 DEX · &#43;1 END · &#43;1 STR · -1 CHA · &#43;1 Exertion · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Quiet Patron</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Wood Elf</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 WIT · -1 RES · &#43;1 Acrobatics · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Clever Trader</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Hill Dwarf</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 Acrobatics · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Debt-Collector</td>
             </tr>
-            
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Gnome</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Dark Elf</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Half-Orc</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Human</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Half-Elf</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Orc</td>
+            </tr>
           </table>
           
         </td>
-        <td class="col-right">
+        
+        <td class="ws-col">
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">High Elf</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 WIT · -1 END · &#43;1 Composure · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Human</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Wood Elf</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 RES · -1 STR · &#43;1 Composure · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Half-Elf</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Human</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 END · &#43;1 Leadership · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Mountain Dwarf</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Halfling</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 END · -1 WIT · &#43;1 Leadership · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Orc</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Gnome</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 INT · &#43;1 WIT · -1 PRE · &#43;1 Deduction · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Wood Elf</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Halfling</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 PRE · &#43;1 WIT · -1 EMP · &#43;1 Deduction · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Hill Dwarf</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Mountain Dwarf</div>
-                <div class="path-mods">&#43;1 Mind · -1 Body · &#43;1 DEX · &#43;1 END · &#43;1 PRE · -1 CHA · &#43;1 Athletics · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">High Elf</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Dark Elf</div>
-                <div class="path-mods">&#43;1 Mind · -1 Emotion · &#43;1 DEX · &#43;1 END · &#43;1 PRE · -1 EMP · &#43;1 Athletics · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Wood Elf</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">High Elf</div>
-                <div class="path-mods">&#43;1 Emotion · -1 Body · &#43;1 DEX · &#43;1 EMP · &#43;1 END · -1 STR · &#43;1 Arcana · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Human</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Hill Dwarf</div>
-                <div class="path-mods">&#43;1 Emotion · -1 Mind · &#43;1 DEX · &#43;1 EMP · &#43;1 PRE · -1 END · &#43;1 Arcana · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Halfling</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Half-Orc</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 END · &#43;1 RES · -1 WIT · &#43;1 Melee · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Gnome</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Human</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 END · &#43;1 RES · -1 WIT · &#43;1 Melee · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Halfling</td>
             </tr>
-            
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Mountain Dwarf</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Dark Elf</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">High Elf</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Hill Dwarf</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Ledger Keeper</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Fair Broker</td>
+            </tr>
           </table>
           
         </td>
+        
+        <td class="ws-col">
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Steady Hand</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Neighborly Helper</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Strict Apprentice</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Bitter Rival</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Disciplined Guide</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Shrewd Drifter</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Self-Taught Steward</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Steady Companion</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Restless Fieldhand</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Hard-Driven Worker</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Free-Roaming Youth</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Self-First Tactician</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Daydreaming Wanderer</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Detached Skeptic</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Keeper of Household Peace</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Overindulged Favorite</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Obedient Learner</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Protector of Younger Kin</td>
+            </tr>
+          </table>
+          
+        </td>
+        
+        <td class="ws-col">
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Daring Challenger</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Bitter Competitor</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Measured Duelist</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Encouraging Sparring Partner</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Restless Scout</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Warm Wayfarer</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Half-Orc</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Human</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Wayward Scion</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Spoiled Heir</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Imaginative Maker</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Generous Mender</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Self-Reliant Youth</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Guarded Survivor</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Inquisitive Student</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Compassionate Heir</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Devoted Pupil</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Cunning Protege</td>
+            </tr>
+          </table>
+          
+        </td>
+        
       </tr>
     </table>
   </div>
-  
-  <div class="ws-section">
-    <table class="sec-bar">
-      <tr>
-        <td class="sec-title">ACT I — EVENTS</td>
-        <td class="sec-meta">48 paths</td>
-      </tr>
-    </table>
-    <table class="two-col">
-      <tr>
-        <td class="col-left">
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Quiet Rebel</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 PRE · &#43;1 Intimidation · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Perfectionist Critic</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 PRE · -1 CHA · &#43;1 Intimidation · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Spirited Playmate</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 WIT · &#43;1 Athletics · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Open-Hearted Listener</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 WIT · -1 END · &#43;1 Athletics · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Dutiful Foster</div>
-                <div class="path-mods">&#43;1 RES · &#43;1 WIT · &#43;1 Persuasion · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Hopeful Helper</div>
-                <div class="path-mods">&#43;1 END · &#43;1 RES · &#43;1 WIT · -1 DEX · &#43;1 Persuasion · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Patient Observer</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 WIT · &#43;1 Perception · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Gentle Watcher</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 PRE · &#43;1 WIT · -1 INT · &#43;1 Perception · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Heir to Duty</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 RES · &#43;1 Acrobatics · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Quiet Patron</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 RES · &#43;1 WIT · -1 PRE · &#43;1 Acrobatics · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Clever Trader</div>
-                <div class="path-mods">&#43;1 PRE · &#43;1 WIT · &#43;1 Intimidation · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Debt-Collector</div>
-                <div class="path-mods">&#43;1 PRE · &#43;1 RES · &#43;1 WIT · -1 STR · &#43;1 Intimidation · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Ledger Keeper</div>
-                <div class="path-mods">&#43;1 PRE · &#43;1 RES · &#43;1 Deduction · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Fair Broker</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 PRE · &#43;1 RES · -1 CHA · &#43;1 Deduction · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Steady Hand</div>
-                <div class="path-mods">&#43;1 END · &#43;1 RES · &#43;1 Exertion · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Neighborly Helper</div>
-                <div class="path-mods">&#43;1 END · &#43;1 PRE · &#43;1 RES · -1 DEX · &#43;1 Exertion · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Strict Apprentice</div>
-                <div class="path-mods">&#43;1 PRE · &#43;1 WIT · &#43;1 Tinkering · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Bitter Rival</div>
-                <div class="path-mods">&#43;1 END · &#43;1 PRE · &#43;1 WIT · -1 INT · &#43;1 Tinkering · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Disciplined Guide</div>
-                <div class="path-mods">&#43;1 END · &#43;1 WIT · &#43;1 Melee · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Shrewd Drifter</div>
-                <div class="path-mods">&#43;1 END · &#43;1 RES · &#43;1 WIT · -1 PRE · &#43;1 Melee · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Self-Taught Steward</div>
-                <div class="path-mods">&#43;1 END · &#43;1 RES · &#43;1 Fortitude · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Steady Companion</div>
-                <div class="path-mods">&#43;1 END · &#43;1 RES · &#43;1 WIT · -1 STR · &#43;1 Fortitude · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Restless Fieldhand</div>
-                <div class="path-mods">&#43;1 END · &#43;1 RES · &#43;1 Fortitude · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Hard-Driven Worker</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 END · &#43;1 RES · -1 WIT · &#43;1 Fortitude · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-        </td>
-        <td class="col-right">
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Free-Roaming Youth</div>
-                <div class="path-mods">&#43;1 PRE · &#43;1 WIT · &#43;1 Streetwise · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Self-First Tactician</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 PRE · &#43;1 WIT · -1 RES · &#43;1 Streetwise · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Daydreaming Wanderer</div>
-                <div class="path-mods">&#43;1 END · &#43;1 RES · &#43;1 Aim · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Detached Skeptic</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 END · &#43;1 RES · -1 CHA · &#43;1 Aim · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Keeper of Household Peace</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 RES · &#43;1 Composure · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Overindulged Favorite</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 END · &#43;1 RES · -1 DEX · &#43;1 Composure · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Obedient Learner</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 RES · &#43;1 Leadership · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Protector of Younger Kin</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 PRE · &#43;1 RES · -1 END · &#43;1 Leadership · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Daring Challenger</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 PRE · &#43;1 Persuasion · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Bitter Competitor</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 PRE · &#43;1 RES · -1 END · &#43;1 Persuasion · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Measured Duelist</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 PRE · &#43;1 Focus · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Encouraging Sparring Partner</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 PRE · &#43;1 WIT · -1 INT · &#43;1 Focus · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Restless Scout</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 Insight · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Warm Wayfarer</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 END · -1 PRE · &#43;1 Insight · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Wayward Scion</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 PRE · &#43;1 Deception · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Spoiled Heir</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 PRE · -1 STR · &#43;1 Deception · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Imaginative Maker</div>
-                <div class="path-mods">&#43;1 END · &#43;1 PRE · &#43;1 Tinkering · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Generous Mender</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 END · &#43;1 PRE · -1 WIT · &#43;1 Tinkering · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Self-Reliant Youth</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 WIT · &#43;1 Streetwise · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Guarded Survivor</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 PRE · &#43;1 WIT · -1 CHA · &#43;1 Streetwise · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Inquisitive Student</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 Insight · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Compassionate Heir</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 EMP · &#43;1 RES · -1 END · &#43;1 Insight · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Devoted Pupil</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 WIT · &#43;1 Arcana · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Cunning Protege</div>
-                <div class="path-mods">&#43;1 DEX · &#43;1 INT · &#43;1 WIT · -1 PRE · &#43;1 Arcana · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-        </td>
-      </tr>
-    </table>
-  </div>
-  
-</div>
-
-<div class="sheet-page">
-  
-  <table class="ws-cont-header">
-    <tr>
-      <td><span class="ws-cont-title">BEGINNINGS WORKSHEET &mdash; ACT II</span></td>
-      <td class="ws-cont-player">Player / Character:<span class="ws-cont-line"></span></td>
-    </tr>
-  </table>
-  
-
   
   <div class="ws-section">
     <table class="sec-bar">
@@ -1007,750 +784,424 @@
         <td class="sec-meta">72 paths</td>
       </tr>
     </table>
-    <table class="two-col">
+    <table class="four-col">
       <tr>
-        <td class="col-left">
+        
+        <td class="ws-col">
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Fight by the Book</div>
-                <div class="path-mods">&#43;1 PRE · &#43;1 STR · &#43;1 Intimidation · &#43;1 Melee · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Fight by the Book</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Strike Below the Mark</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 PRE · &#43;1 STR · -1 WIT · &#43;1 Intimidation · &#43;1 Melee · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Strike Below the Mark</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Start Your Own Way</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 END · &#43;1 Athletics · &#43;1 Streetwise · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Start Your Own Way</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Coach Another Hopeful</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 END · &#43;1 Perception · &#43;1 Streetwise · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Coach Another Hopeful</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Confess Immediately</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 RES · &#43;1 Focus · &#43;1 Perception · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Confess Immediately</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Repair It Yourself</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 INT · &#43;1 RES · -1 DEX · &#43;1 Focus · &#43;1 Perception · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Repair It Yourself</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Study the Seals</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 RES · &#43;1 Arcana · &#43;1 Tinkering · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Study the Seals</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Slip Inside for Treasure</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 RES · &#43;1 Acrobatics · &#43;1 Tinkering · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Slip Inside for Treasure</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Hold the Narrow Pass</div>
-                <div class="path-mods">&#43;1 RES · &#43;1 STR · &#43;1 Leadership · &#43;1 Melee · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Hold the Narrow Pass</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Signal a Safe Retreat</div>
-                <div class="path-mods">&#43;1 RES · &#43;1 STR · &#43;1 Deduction · &#43;1 Melee · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Signal a Safe Retreat</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Deliver on Time, Every Time</div>
-                <div class="path-mods">&#43;1 END · &#43;1 STR · &#43;1 Athletics · &#43;1 Deduction · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Deliver on Time, Every Time</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Go the Extra Mile for Someone</div>
-                <div class="path-mods">&#43;1 END · &#43;1 STR · &#43;1 Aim · &#43;1 Deduction · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Go the Extra Mile for Someone</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Master the Fundamentals</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 RES · &#43;1 Arcana · &#43;1 Insight · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Master the Fundamentals</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Care for an Aging Teacher</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 RES · &#43;1 Composure · &#43;1 Insight · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Care for an Aging Teacher</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Double or Nothing</div>
-                <div class="path-mods">&#43;1 Mind · -1 Body · &#43;1 CHA · &#43;1 DEX · &#43;1 WIT · -1 RES · &#43;1 Deception · &#43;1 Intimidation · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Double or Nothing</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Rig the Odds</div>
-                <div class="path-mods">&#43;1 Mind · -1 Emotion · &#43;1 DEX · &#43;1 PRE · &#43;1 WIT · -1 EMP · &#43;1 Deception · &#43;1 Intimidation · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Rig the Odds</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Take a Wild Shortcut</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 PRE · &#43;1 Aim · &#43;1 Perception · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Take a Wild Shortcut</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Pocket the Payment and Walk</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 PRE · &#43;1 Athletics · &#43;1 Perception · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Pocket the Payment and Walk</td>
             </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Pull Off a Bold Stunt</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 PRE · &#43;1 STR · -1 INT · &#43;1 Acrobatics · &#43;1 Melee · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Stand Up for the Newcomer</div>
-                <div class="path-mods">&#43;1 PRE · &#43;1 STR · &#43;1 Acrobatics · &#43;1 Melee · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Ask Permission First</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 RES · &#43;1 Composure · &#43;1 Persuasion · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Strip the Tools and Frame the Junior</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 RES · &#43;1 Deception · &#43;1 Persuasion · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Test It on Your Own</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 INT · &#43;1 Persuasion · &#43;1 Tinkering · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Sell It to the Highest Bidder</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 INT · &#43;1 Leadership · &#43;1 Tinkering · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Earn a Proper Stamp</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 EMP · &#43;1 Composure · &#43;1 Insight · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Share Surplus With Neighbors</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 EMP · &#43;1 Arcana · &#43;1 Insight · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Brace the Frame</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 STR · &#43;1 Deception · &#43;1 Deduction · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Bar the Narrow Gap</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 RES · &#43;1 STR · -1 EMP · &#43;1 Deception · &#43;1 Deduction · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Dare the Threshold</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 END · &#43;1 STR · -1 INT · &#43;1 Fortitude · &#43;1 Insight · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Pull a Friend Back</div>
-                <div class="path-mods">&#43;1 END · &#43;1 STR · &#43;1 Fortitude · &#43;1 Insight · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Run the Rooftops</div>
-                <div class="path-mods">&#43;1 Body · -1 Emotion · &#43;1 CHA · &#43;1 DEX · &#43;1 END · -1 RES · &#43;1 Acrobatics · &#43;1 Athletics · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Draw the Watch Away</div>
-                <div class="path-mods">&#43;1 Body · -1 Mind · &#43;1 CHA · &#43;1 DEX · &#43;1 Acrobatics · &#43;1 Athletics · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Navigate by Careful Signs</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 RES · &#43;1 Deduction · &#43;1 Persuasion · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Share Warmth and Wait It Out</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 RES · &#43;1 Composure · &#43;1 Persuasion · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Make Yourself Loud</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 END · &#43;1 PRE · -1 STR · &#43;1 Acrobatics · &#43;1 Exertion · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Draw Its Chase Away</div>
-                <div class="path-mods">&#43;1 END · &#43;1 PRE · &#43;1 Acrobatics · &#43;1 Exertion · &#43;1 Good</div>
-              </td>
-            </tr>
-            
           </table>
           
         </td>
-        <td class="col-right">
+        
+        <td class="ws-col">
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Clear a Calm Firebreak</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 STR · &#43;1 Streetwise · &#43;1 Tinkering · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Pull Off a Bold Stunt</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Bolt the Shelter Shut</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 STR · &#43;1 Arcana · &#43;1 Tinkering · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Stand Up for the Newcomer</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Squeeze Through a Crack</div>
-                <div class="path-mods">&#43;1 END · &#43;1 STR · &#43;1 Acrobatics · &#43;1 Insight · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Ask Permission First</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Dig Out a Companion</div>
-                <div class="path-mods">&#43;1 END · &#43;1 STR · &#43;1 Athletics · &#43;1 Insight · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Strip the Tools and Frame the Junior</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Hold Still and Outwait It</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 RES · &#43;1 Composure · &#43;1 Melee · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Test It on Your Own</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Leave a Distraction Behind</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 RES · &#43;1 Arcana · &#43;1 Melee · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Sell It to the Highest Bidder</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Bend the Method Your Way</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 INT · &#43;1 Deduction · &#43;1 Streetwise · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Earn a Proper Stamp</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Take Credit and Walk Out</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 INT · &#43;1 Exertion · &#43;1 Streetwise · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Share Surplus With Neighbors</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Ride the Current on Debris</div>
-                <div class="path-mods">&#43;1 PRE · &#43;1 STR · &#43;1 Aim · &#43;1 Exertion · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Brace the Frame</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Take the Only Boat</div>
-                <div class="path-mods">&#43;1 PRE · &#43;1 STR · &#43;1 Exertion · &#43;1 Leadership · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Bar the Narrow Gap</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Serve the Penalty Quietly</div>
-                <div class="path-mods">&#43;1 END · &#43;1 RES · &#43;1 Exertion · &#43;1 Fortitude · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Dare the Threshold</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Trade Someone&#39;s Name</div>
-                <div class="path-mods">&#43;1 END · &#43;1 RES · &#43;1 Composure · &#43;1 Fortitude · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Pull a Friend Back</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Tinker With Leftover Scraps</div>
-                <div class="path-mods">&#43;1 Emotion · -1 Body · &#43;1 END · &#43;1 INT · &#43;1 Arcana · &#43;1 Tinkering · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Run the Rooftops</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Finish a Friend&#39;s Late Order</div>
-                <div class="path-mods">&#43;1 Emotion · -1 Mind · &#43;1 END · &#43;1 INT · &#43;1 Arcana · &#43;1 Tinkering · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Draw the Watch Away</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Turn It Over Intact</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 RES · &#43;1 Arcana · &#43;1 Perception · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Navigate by Careful Signs</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Return It to Its Owner</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 RES · &#43;1 Aim · &#43;1 Perception · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Share Warmth and Wait It Out</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Push Straight Through</div>
-                <div class="path-mods">&#43;1 END · &#43;1 PRE · &#43;1 Deception · &#43;1 Focus · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Make Yourself Loud</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Take the Only Lantern</div>
-                <div class="path-mods">&#43;1 END · &#43;1 PRE · &#43;1 Focus · &#43;1 Persuasion · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Draw Its Chase Away</td>
             </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Kick Up Dust and Bolt</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 PRE · &#43;1 WIT · -1 STR · &#43;1 Aim · &#43;1 Intimidation · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Steal the Only Mount</div>
-                <div class="path-mods">&#43;1 PRE · &#43;1 WIT · &#43;1 Aim · &#43;1 Intimidation · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Leap the Burning Line</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 END · &#43;1 Fortitude · &#43;1 Perception · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Lead Others Through Smoke</div>
-                <div class="path-mods">&#43;1 EMP · &#43;1 END · &#43;1 Fortitude · &#43;1 Leadership · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Replace It Quietly</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 PRE · &#43;1 Aim · &#43;1 Focus · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Blame Someone Else</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 PRE · &#43;1 Deduction · &#43;1 Focus · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Improvise a Wild Gambit</div>
-                <div class="path-mods">&#43;1 END · &#43;1 PRE · &#43;1 Leadership · &#43;1 Persuasion · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Steady the Underdog</div>
-                <div class="path-mods">&#43;1 END · &#43;1 PRE · &#43;1 Composure · &#43;1 Persuasion · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Outwork Every Veteran</div>
-                <div class="path-mods">&#43;1 RES · &#43;1 STR · &#43;1 Exertion · &#43;1 Fortitude · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Crush a Rival Recruit</div>
-                <div class="path-mods">&#43;1 RES · &#43;1 STR · &#43;1 Aim · &#43;1 Fortitude · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Hawk Goods From a Pack</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 PRE · &#43;1 Deception · &#43;1 Streetwise · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Peddle Broken Wares to the Desperate</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 END · &#43;1 PRE · -1 DEX · &#43;1 Deception · &#43;1 Streetwise · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Prepare Until They Cannot Refuse</div>
-                <div class="path-mods">&#43;1 PRE · &#43;1 RES · &#43;1 Focus · &#43;1 Intimidation · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Ruin the Chosen Candidate</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 PRE · &#43;1 RES · -1 END · &#43;1 Focus · &#43;1 Intimidation · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Pay the Debt in Full</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 END · &#43;1 Composure · &#43;1 Leadership · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Take the Blame for All</div>
-                <div class="path-mods">&#43;1 CHA · &#43;1 END · &#43;1 Leadership · &#43;1 Streetwise · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Guide Everyone to High Ground</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 STR · &#43;1 Athletics · &#43;1 Leadership · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Haul the Stranded Clear</div>
-                <div class="path-mods">&#43;1 INT · &#43;1 STR · &#43;1 Athletics · &#43;1 Exertion · &#43;1 Good</div>
-              </td>
-            </tr>
-            
           </table>
           
         </td>
+        
+        <td class="ws-col">
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Clear a Calm Firebreak</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Bolt the Shelter Shut</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Squeeze Through a Crack</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Dig Out a Companion</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Hold Still and Outwait It</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Leave a Distraction Behind</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Bend the Method Your Way</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Take Credit and Walk Out</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Ride the Current on Debris</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Take the Only Boat</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Serve the Penalty Quietly</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Trade Someone&#39;s Name</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Tinker With Leftover Scraps</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Finish a Friend&#39;s Late Order</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Turn It Over Intact</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Return It to Its Owner</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Push Straight Through</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Take the Only Lantern</td>
+            </tr>
+          </table>
+          
+        </td>
+        
+        <td class="ws-col">
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Kick Up Dust and Bolt</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Steal the Only Mount</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Leap the Burning Line</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Lead Others Through Smoke</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Replace It Quietly</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Blame Someone Else</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Improvise a Wild Gambit</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Steady the Underdog</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Outwork Every Veteran</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Crush a Rival Recruit</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Hawk Goods From a Pack</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Peddle Broken Wares to the Desperate</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Prepare Until They Cannot Refuse</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Ruin the Chosen Candidate</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Pay the Debt in Full</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Take the Blame for All</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Guide Everyone to High Ground</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Haul the Stranded Clear</td>
+            </tr>
+          </table>
+          
+        </td>
+        
       </tr>
     </table>
   </div>
-  
-</div>
-
-<div class="sheet-page">
-  
-  <table class="ws-cont-header">
-    <tr>
-      <td><span class="ws-cont-title">BEGINNINGS WORKSHEET &mdash; ACT III</span></td>
-      <td class="ws-cont-player">Player / Character:<span class="ws-cont-line"></span></td>
-    </tr>
-  </table>
-  
-
   
   <div class="ws-section">
     <table class="sec-bar">
@@ -1759,739 +1210,548 @@
         <td class="sec-meta">72 paths</td>
       </tr>
     </table>
-    <table class="two-col">
+    <table class="four-col">
       <tr>
-        <td class="col-left">
+        
+        <td class="ws-col">
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Hold the Gate Until They Yield</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 CHA · &#43;1 Composure · &#43;1 Exertion · &#43;1 Fortitude · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Hold the Gate Until They Yield</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Open a Safe Passage for Everyone</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 CHA · &#43;1 Deception · &#43;1 Exertion · &#43;1 Fortitude · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Open a Safe Passage for Everyone</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Verify and Record Every Detail</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 INT · &#43;1 Deduction · &#43;1 Perception · &#43;1 Streetwise · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Verify and Record Every Detail</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Sell Dangerous Secrets for Profit</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 INT · &#43;1 Aim · &#43;1 Perception · &#43;1 Streetwise · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Sell Dangerous Secrets for Profit</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Unravel the Ward by Rule</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 INT · &#43;1 Athletics · &#43;1 Exertion · &#43;1 Focus · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Unravel the Ward by Rule</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Shove the Burden Onto an Innocent</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 INT · &#43;1 Composure · &#43;1 Exertion · &#43;1 Focus · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Shove the Burden Onto an Innocent</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Slip Out of the Spotlight</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 DEX · &#43;1 Acrobatics · &#43;1 Aim · &#43;1 Insight · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Slip Out of the Spotlight</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Share the Praise With Your Crew</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 DEX · &#43;1 Aim · &#43;1 Fortitude · &#43;1 Insight · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Share the Praise With Your Crew</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Outwit a Petty Warden</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 CHA · &#43;1 Leadership · &#43;1 Persuasion · &#43;1 Streetwise · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Outwit a Petty Warden</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Stand Up to an Unfair Boss</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 CHA · &#43;1 Arcana · &#43;1 Persuasion · &#43;1 Streetwise · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Stand Up to an Unfair Boss</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Outwit It With a Wild Trap</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 STR · &#43;1 Intimidation · &#43;1 Melee · &#43;1 Tinkering · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Outwit It With a Wild Trap</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Overthrow a Gentle Guardian</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 Emotion · -1 Mind · &#43;1 CHA · &#43;1 STR · -1 EMP · &#43;1 Intimidation · &#43;1 Melee · &#43;1 Tinkering · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Overthrow a Gentle Guardian</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Shake Up Old Bureaucracy</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 WIT · &#43;1 Acrobatics · &#43;1 Aim · &#43;1 Persuasion · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Shake Up Old Bureaucracy</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Drain the Public Coffers</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 CHA · &#43;1 WIT · -1 PRE · &#43;1 Acrobatics · &#43;1 Aim · &#43;1 Persuasion · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Drain the Public Coffers</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Run a Mobile, Independent Trade</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 CHA · &#43;1 Athletics · &#43;1 Perception · &#43;1 Streetwise · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Run a Mobile, Independent Trade</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Build a Trusted Neighborhood Haven</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 CHA · &#43;1 Insight · &#43;1 Perception · &#43;1 Streetwise · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Build a Trusted Neighborhood Haven</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Swear to the Code</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 STR · &#43;1 Athletics · &#43;1 Fortitude · &#43;1 Melee · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Swear to the Code</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Shield Those Who Cannot Fight</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 STR · &#43;1 Acrobatics · &#43;1 Fortitude · &#43;1 Melee · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Shield Those Who Cannot Fight</td>
             </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Flout Stuffy Tradition</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 CHA · &#43;1 DEX · -1 RES · &#43;1 Athletics · &#43;1 Fortitude · &#43;1 Perception · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Extort Struggling Dues-Payers</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 Emotion · -1 Mind · &#43;1 CHA · &#43;1 Athletics · &#43;1 Fortitude · &#43;1 Perception · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Leave the Past Behind Overnight</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 EMP · &#43;1 Acrobatics · &#43;1 Aim · &#43;1 Insight · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Forgive Yourself and Help Others Heal</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 EMP · &#43;1 Aim · &#43;1 Composure · &#43;1 Insight · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Preserve Forgotten Knowledge</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 Mind · -1 Body · &#43;1 INT · &#43;1 Arcana · &#43;1 Deception · &#43;1 Deduction · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Bury a Rival&#39;s Career</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 INT · &#43;1 Arcana · &#43;1 Deception · &#43;1 Deduction · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Uphold the Charter</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 INT · &#43;1 Composure · &#43;1 Leadership · &#43;1 Persuasion · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Protect Smaller Members</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 INT · &#43;1 Composure · &#43;1 Focus · &#43;1 Leadership · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Pull Off an Outrageous Upset</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 STR · &#43;1 Acrobatics · &#43;1 Aim · &#43;1 Intimidation · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Crush Them After the Whistle</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 Mind · -1 Emotion · &#43;1 CHA · &#43;1 STR · -1 RES · &#43;1 Acrobatics · &#43;1 Aim · &#43;1 Intimidation · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Face Old Doubts With Resolve</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 RES · &#43;1 Deception · &#43;1 Deduction · &#43;1 Focus · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Silence the Truth-Teller</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 RES · &#43;1 Deduction · &#43;1 Focus · &#43;1 Insight · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Win Fairly in Full View</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 RES · &#43;1 Composure · &#43;1 Deduction · &#43;1 Leadership · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">End the Feud and Walk Away</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 RES · &#43;1 Athletics · &#43;1 Composure · &#43;1 Leadership · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Secure the Peace Cleanly</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 EMP · &#43;1 Insight · &#43;1 Leadership · &#43;1 Melee · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Spare Your Rival and Lift Them Up</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 EMP · &#43;1 Athletics · &#43;1 Leadership · &#43;1 Melee · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Improvise a Daring Extraction</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 DEX · &#43;1 Acrobatics · &#43;1 Intimidation · &#43;1 Tinkering · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Save the Valuables, Leave the Trapped</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 Emotion · -1 Mind · &#43;1 DEX · &#43;1 Acrobatics · &#43;1 Intimidation · &#43;1 Tinkering · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
           </table>
           
         </td>
-        <td class="col-right">
+        
+        <td class="ws-col">
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Follow the Trail Unannounced</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 CHA · &#43;1 Aim · &#43;1 Arcana · &#43;1 Perception · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Flout Stuffy Tradition</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Share It Openly With Everyone</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 CHA · &#43;1 Arcana · &#43;1 Athletics · &#43;1 Perception · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Extort Struggling Dues-Payers</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Carry the Name With Dignity</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 PRE · &#43;1 Focus · &#43;1 Fortitude · &#43;1 Intimidation · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Leave the Past Behind Overnight</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Use Fame to Silence Critics</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 CHA · &#43;1 PRE · -1 END · &#43;1 Focus · &#43;1 Fortitude · &#43;1 Intimidation · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Forgive Yourself and Help Others Heal</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Expose a Corrupt Steward by Proof</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 PRE · &#43;1 Deception · &#43;1 Deduction · &#43;1 Intimidation · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Preserve Forgotten Knowledge</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Cast Out a Fair Caretaker</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 Mind · -1 Emotion · &#43;1 CHA · &#43;1 PRE · -1 EMP · &#43;1 Deception · &#43;1 Deduction · &#43;1 Intimidation · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Bury a Rival&#39;s Career</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Judge Every Case Evenly</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 EMP · &#43;1 Composure · &#43;1 Deduction · &#43;1 Leadership · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Uphold the Charter</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Champion the Forgotten</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 EMP · &#43;1 Deduction · &#43;1 Leadership · &#43;1 Persuasion · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Protect Smaller Members</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Break Every Rule to Make It Sing</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 DEX · &#43;1 Arcana · &#43;1 Exertion · &#43;1 Persuasion · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Pull Off an Outrageous Upset</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Gift It Where It&#39;s Needed Most</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 DEX · &#43;1 Exertion · &#43;1 Insight · &#43;1 Persuasion · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Crush Them After the Whistle</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Outshine Them With Bold Style</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 WIT · &#43;1 Acrobatics · &#43;1 Deception · &#43;1 Streetwise · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Face Old Doubts With Resolve</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Betray a Trusting Friend</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 Mind · -1 Body · &#43;1 CHA · &#43;1 WIT · -1 DEX · &#43;1 Acrobatics · &#43;1 Deception · &#43;1 Streetwise · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Silence the Truth-Teller</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Keep Ironclad Books and Hours</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 END · &#43;1 Deception · &#43;1 Exertion · &#43;1 Focus · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Win Fairly in Full View</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Corner the Market Through Ruin</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 CHA · &#43;1 END · -1 STR · &#43;1 Deception · &#43;1 Exertion · &#43;1 Focus · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">End the Feud and Walk Away</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Set a Strict Quality Mark</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 WIT · &#43;1 Fortitude · &#43;1 Perception · &#43;1 Tinkering · &#43;1 Law</div>
-              </td>
+              <td class="name-cell">Secure the Peace Cleanly</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Sabotage a Peer&#39;s Masterwork</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 WIT · &#43;1 Deduction · &#43;1 Perception · &#43;1 Tinkering · &#43;1 Evil</div>
-              </td>
+              <td class="name-cell">Spare Your Rival and Lift Them Up</td>
             </tr>
-            
           </table>
           
           <table class="card-pair">
-            
-            <tr class="path-row">
+            <tr>
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Test Unproven Theories</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 WIT · &#43;1 Arcana · &#43;1 Insight · &#43;1 Leadership · &#43;1 Chaos</div>
-              </td>
+              <td class="name-cell">Improvise a Daring Extraction</td>
             </tr>
-            
-            <tr class="path-row">
+            <tr class="second">
               <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Teach Those Kept Outside</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 WIT · &#43;1 Athletics · &#43;1 Insight · &#43;1 Leadership · &#43;1 Good</div>
-              </td>
+              <td class="name-cell">Save the Valuables, Leave the Trapped</td>
             </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Fight Outside the Ranks</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 STR · &#43;1 Arcana · &#43;1 Melee · &#43;1 Tinkering · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Enforce Fear Over Peace</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 CHA · &#43;1 STR · -1 WIT · &#43;1 Arcana · &#43;1 Melee · &#43;1 Tinkering · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Slip Past and Unlock From Within</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 DEX · &#43;1 Athletics · &#43;1 Intimidation · &#43;1 Melee · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Shatter a Peaceful Sanctuary&#39;s Gate</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 DEX · &#43;1 Deduction · &#43;1 Intimidation · &#43;1 Melee · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Perfect Every Single Line</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 INT · &#43;1 Focus · &#43;1 Streetwise · &#43;1 Tinkering · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Claim Another&#39;s Labor as Yours</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 Mind · -1 Body · &#43;1 INT · &#43;1 Focus · &#43;1 Streetwise · &#43;1 Tinkering · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Invent a Bold New Design</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 END · &#43;1 Arcana · &#43;1 Exertion · &#43;1 Tinkering · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Build Free Repairs for the Struggling</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 Mind · -1 Emotion · &#43;1 END · &#43;1 Arcana · &#43;1 Exertion · &#43;1 Tinkering · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Strike an Unlikely Handshake</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 EMP · &#43;1 Insight · &#43;1 Persuasion · &#43;1 Streetwise · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Give Ground for Lasting Harmony</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 EMP · &#43;1 Arcana · &#43;1 Persuasion · &#43;1 Streetwise · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Drive Back a Threatening Beast</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 EMP · &#43;1 Composure · &#43;1 Insight · &#43;1 Melee · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Spare the Creature and Guide It Home</div>
-                <div class="path-mods">&#43;1 Emotion · &#43;1 EMP · &#43;1 Acrobatics · &#43;1 Composure · &#43;1 Melee · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Seal a Fair, Binding Truce</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 WIT · &#43;1 Composure · &#43;1 Deception · &#43;1 Persuasion · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Rig the Terms to Ruin Them</div>
-                <div class="path-mods">&#43;1 Mind · &#43;1 CHA · &#43;1 WIT · -1 INT · &#43;1 Composure · &#43;1 Deception · &#43;1 Persuasion · &#43;1 Evil</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Coordinate Every Step</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 STR · &#43;1 Athletics · &#43;1 Exertion · &#43;1 Focus · &#43;1 Law</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Carry the Last One Out Yourself</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 STR · &#43;1 Aim · &#43;1 Athletics · &#43;1 Exertion · &#43;1 Good</div>
-              </td>
-            </tr>
-            
-          </table>
-          
-          <table class="card-pair">
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Shatter It With a Wild Gamble</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 DEX · &#43;1 Aim · &#43;1 Fortitude · &#43;1 Perception · &#43;1 Chaos</div>
-              </td>
-            </tr>
-            
-            <tr class="path-row">
-              <td class="cb-cell"><span class="checkbox"></span></td>
-              <td class="text-cell">
-                <div class="path-name">Take the Sting to Spare Another</div>
-                <div class="path-mods">&#43;1 Body · &#43;1 DEX · &#43;1 Fortitude · &#43;1 Leadership · &#43;1 Perception · &#43;1 Good</div>
-              </td>
-            </tr>
-            
           </table>
           
         </td>
+        
+        <td class="ws-col">
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Follow the Trail Unannounced</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Share It Openly With Everyone</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Carry the Name With Dignity</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Use Fame to Silence Critics</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Expose a Corrupt Steward by Proof</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Cast Out a Fair Caretaker</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Judge Every Case Evenly</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Champion the Forgotten</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Break Every Rule to Make It Sing</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Gift It Where It&#39;s Needed Most</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Outshine Them With Bold Style</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Betray a Trusting Friend</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Keep Ironclad Books and Hours</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Corner the Market Through Ruin</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Set a Strict Quality Mark</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Sabotage a Peer&#39;s Masterwork</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Test Unproven Theories</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Teach Those Kept Outside</td>
+            </tr>
+          </table>
+          
+        </td>
+        
+        <td class="ws-col">
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Fight Outside the Ranks</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Enforce Fear Over Peace</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Slip Past and Unlock From Within</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Shatter a Peaceful Sanctuary&#39;s Gate</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Perfect Every Single Line</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Claim Another&#39;s Labor as Yours</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Invent a Bold New Design</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Build Free Repairs for the Struggling</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Strike an Unlikely Handshake</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Give Ground for Lasting Harmony</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Drive Back a Threatening Beast</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Spare the Creature and Guide It Home</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Seal a Fair, Binding Truce</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Rig the Terms to Ruin Them</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Coordinate Every Step</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Carry the Last One Out Yourself</td>
+            </tr>
+          </table>
+          
+          <table class="card-pair">
+            <tr>
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Shatter It With a Wild Gamble</td>
+            </tr>
+            <tr class="second">
+              <td class="cb-cell"><span class="checkbox"></span></td>
+              <td class="name-cell">Take the Sting to Spare Another</td>
+            </tr>
+          </table>
+          
+        </td>
+        
       </tr>
     </table>
   </div>
   
-</div>
 
+  <div class="tally-header">
+    <table class="tally-head-tbl">
+      <tr>
+        <td class="tally-title">TALLY TRACKER</td>
+        <td class="tally-hint">Mark tally lines (+ / &minus;) from each path you checked above</td>
+      </tr>
+    </table>
+  </div>
+
+  <table class="tally-cols">
+    <tr>
+      
+      <td class="t-col">
+        <div class="t-group phys">
+          <div class="t-group-head">PHYSICAL</div>
+          <table class="t-grid">
+            <tr class="t-subhead"><td colspan="3">STATUS POOL (BASE 10)</td></tr>
+            <tr>
+              <td colspan="3" class="t-box-pool">
+                <div class="t-label">Body <span class="t-base">base 10</span></div>
+                <div class="t-sign">+ / &minus;</div>
+              </td>
+            </tr>
+            <tr class="t-subhead"><td colspan="3">ATTRIBUTES (BASE 10)</td></tr>
+            <tr>
+              <td class="t-box-attr"><div class="t-label">STR</div><div class="t-sign">+ / &minus;</div></td>
+              <td class="t-box-attr"><div class="t-label">DEX</div><div class="t-sign">+ / &minus;</div></td>
+              <td class="t-box-attr"><div class="t-label">END</div><div class="t-sign">+ / &minus;</div></td>
+            </tr>
+            <tr class="t-subhead"><td colspan="3">SKILLS (BASE 0)</td></tr>
+            <tr>
+              <td class="t-box-skill"><div class="t-label">Melee</div></td>
+              <td class="t-box-skill"><div class="t-label">Athletics</div></td>
+              <td class="t-box-skill"><div class="t-label">Aim</div></td>
+            </tr>
+            <tr class="last-row">
+              <td class="t-box-skill"><div class="t-label">Acrobatics</div></td>
+              <td class="t-box-skill"><div class="t-label">Fortitude</div></td>
+              <td class="t-box-skill"><div class="t-label">Exertion</div></td>
+            </tr>
+          </table>
+        </div>
+      </td>
+
+      
+      <td class="t-col">
+        <div class="t-group ment">
+          <div class="t-group-head">MENTAL</div>
+          <table class="t-grid">
+            <tr class="t-subhead"><td colspan="3">STATUS POOL (BASE 10)</td></tr>
+            <tr>
+              <td colspan="3" class="t-box-pool">
+                <div class="t-label">Mind <span class="t-base">base 10</span></div>
+                <div class="t-sign">+ / &minus;</div>
+              </td>
+            </tr>
+            <tr class="t-subhead"><td colspan="3">ATTRIBUTES (BASE 10)</td></tr>
+            <tr>
+              <td class="t-box-attr"><div class="t-label">INT</div><div class="t-sign">+ / &minus;</div></td>
+              <td class="t-box-attr"><div class="t-label">WIT</div><div class="t-sign">+ / &minus;</div></td>
+              <td class="t-box-attr"><div class="t-label">RES</div><div class="t-sign">+ / &minus;</div></td>
+            </tr>
+            <tr class="t-subhead"><td colspan="3">SKILLS (BASE 0)</td></tr>
+            <tr>
+              <td class="t-box-skill"><div class="t-label">Arcana</div></td>
+              <td class="t-box-skill"><div class="t-label">Tinkering</div></td>
+              <td class="t-box-skill"><div class="t-label">Perception</div></td>
+            </tr>
+            <tr class="last-row">
+              <td class="t-box-skill"><div class="t-label">Deduction</div></td>
+              <td class="t-box-skill"><div class="t-label">Focus</div></td>
+              <td class="t-box-skill"><div class="t-label">Composure</div></td>
+            </tr>
+          </table>
+        </div>
+      </td>
+
+      
+      <td class="t-col">
+        <div class="t-group emot">
+          <div class="t-group-head">EMOTIONAL</div>
+          <table class="t-grid">
+            <tr class="t-subhead"><td colspan="3">STATUS POOL (BASE 10)</td></tr>
+            <tr>
+              <td colspan="3" class="t-box-pool">
+                <div class="t-label">Emotion <span class="t-base">base 10</span></div>
+                <div class="t-sign">+ / &minus;</div>
+              </td>
+            </tr>
+            <tr class="t-subhead"><td colspan="3">ATTRIBUTES (BASE 10)</td></tr>
+            <tr>
+              <td class="t-box-attr"><div class="t-label">CHA</div><div class="t-sign">+ / &minus;</div></td>
+              <td class="t-box-attr"><div class="t-label">EMP</div><div class="t-sign">+ / &minus;</div></td>
+              <td class="t-box-attr"><div class="t-label">PRE</div><div class="t-sign">+ / &minus;</div></td>
+            </tr>
+            <tr class="t-subhead"><td colspan="3">SKILLS (BASE 0)</td></tr>
+            <tr>
+              <td class="t-box-skill"><div class="t-label">Persuasion</div></td>
+              <td class="t-box-skill"><div class="t-label">Leadership</div></td>
+              <td class="t-box-skill"><div class="t-label">Insight</div></td>
+            </tr>
+            <tr class="last-row">
+              <td class="t-box-skill"><div class="t-label">Streetwise</div></td>
+              <td class="t-box-skill"><div class="t-label">Intimidation</div></td>
+              <td class="t-box-skill"><div class="t-label">Deception</div></td>
+            </tr>
+          </table>
+        </div>
+      </td>
+    </tr>
+  </table>
+
+  <div class="align-group">
+    <div class="align-head">ALIGNMENT <span style="font-weight:400; color:#555555; letter-spacing:0.02em;">(base 0 &mdash; tally marks)</span></div>
+    <table class="align-tbl">
+      <tr>
+        <td><div class="align-lbl">Law</div></td>
+        <td><div class="align-lbl">Chaos</div></td>
+        <td><div class="align-lbl">Good</div></td>
+        <td><div class="align-lbl">Evil</div></td>
+      </tr>
+    </table>
+  </div>
 </body>
 </html>
