@@ -3,6 +3,7 @@ package beginnings
 import (
 	"html/template"
 	"io"
+	"strings"
 )
 
 type rulesPreGenPage struct {
@@ -13,38 +14,60 @@ type rulesPreGenPage struct {
 }
 
 type rulesPacketData struct {
-	PreGenPages []rulesPreGenPage
+	WorksheetSections []wsSection
+	PreGenPages       []rulesPreGenPage
+	TotalPages        int
+	ExampleCount      int
 }
 
-// RenderRulesHTML renders the 5-page Beginnings player packet (Page 1: clean
-// rules, Page 2: Path Log Sheet, Pages 3-5: 6 example builds) with no pre-gens
-// if called directly without card data. Prefer RenderRulesPacketHTML.
+// RenderRulesHTML renders the Beginnings player packet with no card/pre-gen
+// data. Prefer RenderRulesPacketWithCardsHTML.
 func RenderRulesHTML(w io.Writer) error {
-	return RenderRulesPacketHTML(w, nil)
+	return RenderRulesPacketWithCardsHTML(w, nil, nil)
 }
 
-// RenderRulesPacketHTML renders a crisp, ink-saving, 5-page US Letter printable
-// Beginnings packet:
+// RenderRulesPacketHTML renders the Beginnings packet without embedded card
+// worksheet data. Prefer RenderRulesPacketWithCardsHTML.
+func RenderRulesPacketHTML(w io.Writer, pregens []PreGenCharacter) error {
+	return RenderRulesPacketWithCardsHTML(w, nil, pregens)
+}
+
+// RenderRulesPacketWithCardsHTML renders a crisp, ink-saving, 4-page US Letter
+// printable Beginnings booklet:
 //   - Page 1: BEGINNINGS rules (no jargon, no color legend, no sheet explainer)
-//   - Page 2: Path Log Sheet (9 spacious write-in rows: 3 per Act)
-//   - Pages 3-5: 6 verified example builds (2 per page with dashed cut lines)
+//   - Page 2: 1-page Beginnings Worksheet (216 path checkboxes + tally tracker)
+//   - Pages 3-4: 4 non-Evil verified example builds (2 per page with cut lines)
 //
 // Uses WeasyPrint 61-safe HTML tables only.
-func RenderRulesPacketHTML(w io.Writer, pregens []PreGenCharacter) error {
+func RenderRulesPacketWithCardsHTML(w io.Writer, cards []HookCard, pregens []PreGenCharacter) error {
+	var filtered []PreGenCharacter
+	for _, pg := range pregens {
+		if strings.Contains(pg.AlignSummary, "Evil") {
+			continue
+		}
+		filtered = append(filtered, pg)
+	}
+
 	var pages []rulesPreGenPage
-	for i := 0; i < len(pregens); i += 2 {
+	for i := 0; i < len(filtered); i += 2 {
 		p := rulesPreGenPage{
 			Number: i/2 + 1,
-			Total:  (len(pregens) + 1) / 2,
-			Top:    pregens[i],
+			Total:  (len(filtered) + 1) / 2,
+			Top:    filtered[i],
 		}
-		if i+1 < len(pregens) {
-			hasBot := pregens[i+1]
+		if i+1 < len(filtered) {
+			hasBot := filtered[i+1]
 			p.Bottom = &hasBot
 		}
 		pages = append(pages, p)
 	}
-	return rulesTmpl.Execute(w, rulesPacketData{PreGenPages: pages})
+
+	return rulesTmpl.Execute(w, rulesPacketData{
+		WorksheetSections: buildWorksheetSections(cards),
+		PreGenPages:       pages,
+		TotalPages:        2 + len(pages),
+		ExampleCount:      len(filtered),
+	})
 }
 
 var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
@@ -630,6 +653,95 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
     text-align: right;
   }
 
+
+  /* === Embedded Page 2: Beginnings Worksheet (scoped under .ws-sheet) === */
+  .ws-sheet {
+    width: 215.9mm;
+    height: 279.4mm;
+    margin: 0 auto 14px;
+    padding: 0.22in 0.26in 0.20in 0.26in;
+    position: relative;
+    background: #ffffff;
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, Helvetica, sans-serif;
+    color: #1c1c1c;
+    font-size: 6.2pt;
+    line-height: 1.05;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .ws-sheet table.ws-header {
+    width: 100%;
+    border-collapse: collapse;
+    border-bottom: 1.4pt solid #2a2a2a;
+    margin-bottom: 3.5pt;
+  }
+  .ws-sheet table.ws-header td { vertical-align: bottom; padding: 0 0 3pt 0; }
+  .ws-sheet .ws-title { font-size: 13pt; font-weight: 800; letter-spacing: 0.08em; color: #1a1a1a; line-height: 1.02; }
+  .ws-sheet .ws-sub { font-size: 6.8pt; color: #4a4a4a; margin-top: 1.5pt; }
+  .ws-sheet .ws-player-cell { text-align: right; width: 215pt; font-size: 7.4pt; font-weight: 700; color: #2a2a2a; }
+  .ws-sheet .ws-line { display: inline-block; width: 126pt; border-bottom: 0.85pt solid #444444; margin-left: 3pt; height: 8pt; }
+
+  .ws-sheet .ws-section { margin-bottom: 2.8pt; }
+  .ws-sheet table.sec-bar { width: 100%; border-collapse: collapse; margin-bottom: 1.2pt; }
+  .ws-sheet table.sec-bar td { background: #f2f2f2; border-top: 0.85pt solid #333333; border-bottom: 0.85pt solid #333333; padding: 1.1pt 4pt; vertical-align: middle; }
+  .ws-sheet .sec-title { font-size: 7.2pt; font-weight: 800; letter-spacing: 0.07em; color: #1a1a1a; }
+  .ws-sheet .sec-meta { text-align: right; font-size: 6.2pt; font-weight: 600; color: #555555; }
+
+  .ws-sheet table.four-col { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .ws-sheet table.four-col > tbody > tr > td.ws-col { width: 25%; vertical-align: top; padding: 0 3pt; }
+  .ws-sheet table.four-col > tbody > tr > td.ws-col:first-child { padding: 0 4.5pt 0 0; }
+  .ws-sheet table.four-col > tbody > tr > td.ws-col:last-child { padding: 0 0 0 4.5pt; }
+
+  .ws-sheet table.card-pair { width: 100%; border-collapse: collapse; border-bottom: 0.65pt solid #c0c0c0; margin-bottom: 0; }
+  .ws-sheet table.card-pair tr.second td { border-top: 0.45pt dotted #e2e2e2; }
+  .ws-sheet table.card-pair td.cb-cell { width: 10.2pt; vertical-align: middle; padding: 0.5pt 0 0.5pt 0.2pt; }
+  .ws-sheet .checkbox { display: inline-block; width: 6.7pt; height: 6.7pt; border: 0.85pt solid #2f2f2f; border-radius: 0.8pt; background: #ffffff; vertical-align: middle; }
+  .ws-sheet table.card-pair td.name-cell { vertical-align: middle; padding: 0.55pt 0.5pt 0.55pt 0.3pt; font-size: 6.7pt; font-weight: 600; color: #1c1c1c; line-height: 1.0; white-space: nowrap; }
+
+  .ws-sheet .tally-header { margin-top: 3pt; margin-bottom: 2.5pt; border-top: 1.4pt solid #2a2a2a; border-bottom: 0.75pt solid #555555; background: #f2f2f2; padding: 2pt 5pt; }
+  .ws-sheet table.tally-head-tbl { width: 100%; border-collapse: collapse; }
+  .ws-sheet .tally-title { font-size: 7.8pt; font-weight: 800; letter-spacing: 0.07em; color: #1a1a1a; }
+  .ws-sheet .tally-hint { text-align: right; font-size: 6.3pt; color: #4a4a4a; }
+
+  .ws-sheet table.tally-cols { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 3pt; }
+  .ws-sheet table.tally-cols > tbody > tr > td.t-col { width: 33.33%; vertical-align: top; padding: 0 2.5pt; }
+  .ws-sheet table.tally-cols > tbody > tr > td.t-col:first-child { padding: 0 4pt 0 0; }
+  .ws-sheet table.tally-cols > tbody > tr > td.t-col:last-child { padding: 0 0 0 4pt; }
+
+  .ws-sheet .t-group { border: 1pt solid #555555; border-radius: 3pt; }
+  .ws-sheet .t-group.phys { border-color: #9e3c3a; }
+  .ws-sheet .t-group.ment { border-color: #4a6b8a; }
+  .ws-sheet .t-group.emot { border-color: #c48a34; }
+
+  .ws-sheet .t-group-head { font-size: 7.2pt; font-weight: 800; letter-spacing: 0.07em; text-align: center; padding: 2pt 3pt; border-bottom: 0.8pt solid #888888; }
+  .ws-sheet .phys .t-group-head { background: #f5e6e5; color: #7e2826; border-bottom-color: #c89a99; }
+  .ws-sheet .ment .t-group-head { background: #e8f0f6; color: #314d68; border-bottom-color: #9fb5ca; }
+  .ws-sheet .emot .t-group-head { background: #faf1df; color: #8c5f18; border-bottom-color: #d9bd8a; }
+
+  .ws-sheet table.t-grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .ws-sheet table.t-grid td { border-right: 0.6pt solid #cccccc; border-bottom: 0.6pt solid #cccccc; padding: 2pt 3pt 1.5pt 3pt; vertical-align: top; background: #ffffff; }
+  .ws-sheet table.t-grid td:last-child { border-right: none; }
+  .ws-sheet table.t-grid tr.last-row td { border-bottom: none; }
+
+  .ws-sheet .t-subhead td { background: #fafafa; font-size: 5.7pt; font-weight: 700; letter-spacing: 0.05em; color: #555555; padding: 1.2pt 3pt; border-bottom: 0.6pt solid #d0d0d0; }
+  .ws-sheet .t-label { font-size: 6.4pt; font-weight: 800; color: #222222; line-height: 1.05; }
+  .ws-sheet .phys .t-label { color: #7e2826; }
+  .ws-sheet .ment .t-label { color: #314d68; }
+  .ws-sheet .emot .t-label { color: #8c5f18; }
+  .ws-sheet .t-base { font-size: 5.4pt; font-weight: 400; color: #666666; float: right; }
+  .ws-sheet .t-box-pool { height: 26pt; }
+  .ws-sheet .t-box-attr { height: 28pt; }
+  .ws-sheet .t-box-skill { height: 25pt; }
+  .ws-sheet .t-sign { font-size: 5.5pt; color: #999999; margin-top: 1pt; }
+
+  .ws-sheet .align-group { border: 1pt solid #444444; border-radius: 3pt; }
+  .ws-sheet table.align-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .ws-sheet table.align-tbl td { width: 25%; border-right: 0.6pt solid #cccccc; padding: 2pt 4pt 2pt 4pt; vertical-align: top; height: 31pt; }
+  .ws-sheet table.align-tbl td:last-child { border-right: none; }
+  .ws-sheet .align-head { background: #ededed; font-size: 6.6pt; font-weight: 800; letter-spacing: 0.06em; color: #2a2a2a; padding: 1.6pt 5pt; border-bottom: 0.7pt solid #b8b8b8; }
+  .ws-sheet .align-lbl { font-size: 6.8pt; font-weight: 800; color: #222222; }
+
   @page {
     size: 215.9mm 279.4mm;
     margin: 0;
@@ -644,7 +756,7 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
     .toolbar {
       display: none !important;
     }
-    .sheet, .pg-sheet {
+    .sheet, .ws-sheet, .pg-sheet {
       margin: 0;
     }
   }
@@ -654,7 +766,7 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
   <div class="toolbar">
     <table>
       <tr>
-        <td><strong>Beginnings</strong> <span style="color:#666666;margin-left:6px;">5 US Letter pages &middot; Rules, Path Log &amp; 6 Example Builds</span></td>
+        <td><strong>Beginnings</strong> <span style="color:#666666;margin-left:6px;">{{.TotalPages}} US Letter pages &middot; Rules, Beginnings Worksheet &amp; {{.ExampleCount}} Example Builds</span></td>
         <td class="btn-cell"><button type="button" onclick="window.print()">Print Packet</button></td>
       </tr>
     </table>
@@ -678,7 +790,7 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
             <td class="step-body-cell">
               <div class="step-title">Set Up</div>
               <ul class="clean-list">
-                <li>Take a blank Character Sheet and a copy of the <strong>Path Log Sheet</strong> (next page).</li>
+                <li>Take a blank Character Sheet and a copy of the <strong>Beginnings Worksheet</strong> (next page).</li>
                 <li>Separate the cards into the <strong>Act I</strong>, <strong>Act II</strong>, and <strong>Act III</strong> decks and shuffle each pile.</li>
                 <li>Flip a number of <strong>Act I</strong> cards face up <strong>equal to the number of players</strong> to form the board.</li>
                 <li>Give each player <strong>3 Fate tokens</strong> (and keep a <strong>d10</strong> handy).</li>
@@ -705,7 +817,7 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
                 </li>
                 <li><strong>Choose one of the two paths</strong> after reading the circumstance. Multiple players may pick the same path to share a backstory tie. If the path lists a check, roll <strong>1d10 + Stat/Skill</strong> against its DC &mdash; when players share a path, the <strong>highest total check</strong> resolves it for everyone walking it.</li>
                 <li><strong>Apply every stat change</strong> (bonuses and penalties) on your chosen path to your Character Sheet, and add <strong>+1</strong> to that path&rsquo;s Alignment tally.</li>
-                <li><strong>Log your choice</strong> on your Path Log Sheet. That fills <strong>1 of your 3 slots</strong> for the Act.</li>
+                <li><strong>Check off your choice</strong> on your Beginnings Worksheet. That fills <strong>1 of your 3 slots</strong> for the Act.</li>
               </ol>
               <div class="round-note"><strong>End of Round:</strong> Shuffle passed cards and any unpinned cards back into the current Act&rsquo;s deck, then flip a fresh board equal to the number of players.</div>
             </td>
@@ -740,7 +852,7 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
           <table>
             <tr>
               <td>Beginnings</td>
-              <td class="r">Page 1 / 5</td>
+              <td class="r">Page 1 / {{.TotalPages}}</td>
             </tr>
           </table>
         </div>
@@ -748,59 +860,155 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
     </div>
   </section>
 
-  <!-- PAGE 2: PATH LOG SHEET -->
-  <section class="sheet">
-    <div class="frame">
-      <div class="frame-inner">
-        <div class="banner compact">
-          <h1>Path Log Sheet</h1>
-        </div>
+  <!-- PAGE 2: BEGINNINGS WORKSHEET -->
+  <section class="ws-sheet">
+    <table class="ws-header">
+      <tr>
+        <td>
+          <div class="ws-title">BEGINNINGS WORKSHEET</div>
+          <div class="ws-sub">Check each path taken; tally bonuses below. Hand a copy to your GM to look up hooks.</div>
+        </td>
+        <td class="ws-player-cell">Player / Character:<span class="ws-line"></span></td>
+      </tr>
+    </table>
 
-        <table class="log-meta">
-          <tr>
-            <td style="width:52%;"><span class="meta-label">Character Name</span></td>
-            <td style="width:24%;"><span class="meta-label">Heritage</span></td>
-            <td style="width:24%;"><span class="meta-label">Final Alignment</span></td>
-          </tr>
-        </table>
+    {{range .WorksheetSections}}
+    <div class="ws-section">
+      <table class="sec-bar">
+        <tr>
+          <td class="sec-title">{{.Title}}</td>
+          <td class="sec-meta">{{.Count}} paths</td>
+        </tr>
+      </table>
+      <table class="four-col">
+        <tr>
+          {{range .Cols}}
+          <td class="ws-col">
+            {{range .}}
+            <table class="card-pair">
+              <tr>
+                <td class="cb-cell"><span class="checkbox"></span></td>
+                <td class="name-cell">{{.PathA}}</td>
+              </tr>
+              <tr class="second">
+                <td class="cb-cell"><span class="checkbox"></span></td>
+                <td class="name-cell">{{.PathB}}</td>
+              </tr>
+            </table>
+            {{end}}
+          </td>
+          {{end}}
+        </tr>
+      </table>
+    </div>
+    {{end}}
 
-        <table class="path-log">
-          <thead>
-            <tr>
-              <th style="width:28%;">Card / Path Chosen</th>
-              <th style="width:26%;">Stat &amp; Alignment Changes</th>
-              <th style="width:46%;">How It Shaped Your Character</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="act-band"><td colspan="3">Act I &mdash; Child</td></tr>
-            <tr><td><span class="slot-num">1</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-            <tr><td><span class="slot-num">2</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-            <tr><td><span class="slot-num">3</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-            <tr class="act-band"><td colspan="3">Act II &mdash; Adolescent</td></tr>
-            <tr><td><span class="slot-num">4</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-            <tr><td><span class="slot-num">5</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-            <tr><td><span class="slot-num">6</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-            <tr class="act-band"><td colspan="3">Act III &mdash; Young Adult</td></tr>
-            <tr><td><span class="slot-num">7</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-            <tr><td><span class="slot-num">8</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-            <tr><td><span class="slot-num">9</span></td><td>&nbsp;</td><td>&nbsp;</td></tr>
-          </tbody>
-        </table>
+    <div class="tally-header">
+      <table class="tally-head-tbl">
+        <tr>
+          <td class="tally-title">TALLY TRACKER</td>
+          <td class="tally-hint">Mark tally lines (+ / &minus;) from each path you checked above</td>
+        </tr>
+      </table>
+    </div>
 
-        <div class="page-foot">
-          <table>
-            <tr>
-              <td>Beginnings &middot; Path Log</td>
-              <td class="r">Page 2 / 5</td>
-            </tr>
-          </table>
-        </div>
-      </div>
+    <table class="tally-cols">
+      <tr>
+        <td class="t-col">
+          <div class="t-group phys">
+            <div class="t-group-head">PHYSICAL</div>
+            <table class="t-grid">
+              <tr class="t-subhead"><td colspan="3">STATUS POOL (BASE 10)</td></tr>
+              <tr><td colspan="3" class="t-box-pool"><div class="t-label">Body <span class="t-base">base 10</span></div><div class="t-sign">+ / &minus;</div></td></tr>
+              <tr class="t-subhead"><td colspan="3">ATTRIBUTES (BASE 10)</td></tr>
+              <tr>
+                <td class="t-box-attr"><div class="t-label">STR</div><div class="t-sign">+ / &minus;</div></td>
+                <td class="t-box-attr"><div class="t-label">DEX</div><div class="t-sign">+ / &minus;</div></td>
+                <td class="t-box-attr"><div class="t-label">END</div><div class="t-sign">+ / &minus;</div></td>
+              </tr>
+              <tr class="t-subhead"><td colspan="3">SKILLS (BASE 0)</td></tr>
+              <tr>
+                <td class="t-box-skill"><div class="t-label">Melee</div></td>
+                <td class="t-box-skill"><div class="t-label">Athletics</div></td>
+                <td class="t-box-skill"><div class="t-label">Aim</div></td>
+              </tr>
+              <tr class="last-row">
+                <td class="t-box-skill"><div class="t-label">Acrobatics</div></td>
+                <td class="t-box-skill"><div class="t-label">Fortitude</div></td>
+                <td class="t-box-skill"><div class="t-label">Exertion</div></td>
+              </tr>
+            </table>
+          </div>
+        </td>
+        <td class="t-col">
+          <div class="t-group ment">
+            <div class="t-group-head">MENTAL</div>
+            <table class="t-grid">
+              <tr class="t-subhead"><td colspan="3">STATUS POOL (BASE 10)</td></tr>
+              <tr><td colspan="3" class="t-box-pool"><div class="t-label">Mind <span class="t-base">base 10</span></div><div class="t-sign">+ / &minus;</div></td></tr>
+              <tr class="t-subhead"><td colspan="3">ATTRIBUTES (BASE 10)</td></tr>
+              <tr>
+                <td class="t-box-attr"><div class="t-label">INT</div><div class="t-sign">+ / &minus;</div></td>
+                <td class="t-box-attr"><div class="t-label">WIT</div><div class="t-sign">+ / &minus;</div></td>
+                <td class="t-box-attr"><div class="t-label">RES</div><div class="t-sign">+ / &minus;</div></td>
+              </tr>
+              <tr class="t-subhead"><td colspan="3">SKILLS (BASE 0)</td></tr>
+              <tr>
+                <td class="t-box-skill"><div class="t-label">Arcana</div></td>
+                <td class="t-box-skill"><div class="t-label">Tinkering</div></td>
+                <td class="t-box-skill"><div class="t-label">Perception</div></td>
+              </tr>
+              <tr class="last-row">
+                <td class="t-box-skill"><div class="t-label">Deduction</div></td>
+                <td class="t-box-skill"><div class="t-label">Focus</div></td>
+                <td class="t-box-skill"><div class="t-label">Composure</div></td>
+              </tr>
+            </table>
+          </div>
+        </td>
+        <td class="t-col">
+          <div class="t-group emot">
+            <div class="t-group-head">EMOTIONAL</div>
+            <table class="t-grid">
+              <tr class="t-subhead"><td colspan="3">STATUS POOL (BASE 10)</td></tr>
+              <tr><td colspan="3" class="t-box-pool"><div class="t-label">Emotion <span class="t-base">base 10</span></div><div class="t-sign">+ / &minus;</div></td></tr>
+              <tr class="t-subhead"><td colspan="3">ATTRIBUTES (BASE 10)</td></tr>
+              <tr>
+                <td class="t-box-attr"><div class="t-label">CHA</div><div class="t-sign">+ / &minus;</div></td>
+                <td class="t-box-attr"><div class="t-label">EMP</div><div class="t-sign">+ / &minus;</div></td>
+                <td class="t-box-attr"><div class="t-label">PRE</div><div class="t-sign">+ / &minus;</div></td>
+              </tr>
+              <tr class="t-subhead"><td colspan="3">SKILLS (BASE 0)</td></tr>
+              <tr>
+                <td class="t-box-skill"><div class="t-label">Persuasion</div></td>
+                <td class="t-box-skill"><div class="t-label">Leadership</div></td>
+                <td class="t-box-skill"><div class="t-label">Insight</div></td>
+              </tr>
+              <tr class="last-row">
+                <td class="t-box-skill"><div class="t-label">Streetwise</div></td>
+                <td class="t-box-skill"><div class="t-label">Intimidation</div></td>
+                <td class="t-box-skill"><div class="t-label">Deception</div></td>
+              </tr>
+            </table>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="align-group">
+      <div class="align-head">ALIGNMENT <span style="font-weight:400; color:#555555; letter-spacing:0.02em;">(base 0 &mdash; tally marks)</span></div>
+      <table class="align-tbl">
+        <tr>
+          <td><div class="align-lbl">Law</div></td>
+          <td><div class="align-lbl">Chaos</div></td>
+          <td><div class="align-lbl">Good</div></td>
+          <td><div class="align-lbl">Evil</div></td>
+        </tr>
+      </table>
     </div>
   </section>
 
-  <!-- PAGES 3-5: 6 EXAMPLE BUILDS -->
+  <!-- PAGES 3-4: 4 EXAMPLE BUILDS (NON-EVIL) -->
   {{range .PreGenPages}}
   <section class="pg-sheet{{if eq .Number .Total}} last{{end}}">
     {{template "pgCardRules" .Top}}

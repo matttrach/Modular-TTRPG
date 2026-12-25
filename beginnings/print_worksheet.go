@@ -70,7 +70,7 @@ func buildWSSection(title string, cards []HookCard, numCols int) wsSection {
 // RenderWorksheetHTML renders a 1-page US Letter printable checklist worksheet
 // with all 216 path names (grouped by Act, 4 columns) and color-coded tally boxes
 // for Status Pools, Attributes, Skills, and Alignment.
-func RenderWorksheetHTML(w io.Writer, cards []HookCard) error {
+func buildWorksheetSections(cards []HookCard) []wsSection {
 	var act1, act2, act3 []HookCard
 	for _, c := range cards {
 		switch c.Act {
@@ -84,12 +84,16 @@ func RenderWorksheetHTML(w io.Writer, cards []HookCard) error {
 	}
 
 	const numCols = 4
+	return []wsSection{
+		buildWSSection("ACT I", act1, numCols),
+		buildWSSection("ACT II", act2, numCols),
+		buildWSSection("ACT III", act3, numCols),
+	}
+}
+
+func RenderWorksheetHTML(w io.Writer, cards []HookCard) error {
 	data := wsPageData{
-		Sections: []wsSection{
-			buildWSSection("ACT I", act1, numCols),
-			buildWSSection("ACT II", act2, numCols),
-			buildWSSection("ACT III", act3, numCols),
-		},
+		Sections: buildWorksheetSections(cards),
 	}
 
 	tmpl, err := template.New("worksheet").Parse(worksheetTemplateHTML)

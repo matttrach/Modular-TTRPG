@@ -1,5 +1,5 @@
-// Command printrules generates the 5-page ink-saving US Letter printable
-// Beginnings packet (rules, path log sheet, and 6 example builds).
+// Command printrules generates the 4-page ink-saving US Letter printable
+// Beginnings booklet (rules, Beginnings worksheet, and 4 non-Evil example builds).
 package main
 
 import (
@@ -39,10 +39,10 @@ func main() {
 	}
 	defer f.Close()
 
-	if err := beginnings.RenderRulesPacketHTML(f, pregens); err != nil {
+	if err := beginnings.RenderRulesPacketWithCardsHTML(f, cards, pregens); err != nil {
 		fmt.Fprintf(os.Stderr, "error rendering rules HTML: %v\n", err)
 		os.Exit(1)
 	}
 
-	fmt.Printf("Generated %s with %d example build(s).\n", *outPath, len(pregens))
+	fmt.Printf("Generated %s (%d total pre-gen(s); Evil-aligned examples omitted from booklet).\n", *outPath, len(pregens))
 }
