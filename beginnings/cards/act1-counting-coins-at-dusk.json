@@ -24,9 +24,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Kept tidy records and honest weights, trusting order and fair measure to build lasting respect.",
-      "check": "Resolve",
-      "dc": 11
+      "character_hook": "Kept tidy records and honest weights, trusting order and fair measure to build lasting respect."
     },
     {
       "name": "Fair Broker",
@@ -58,9 +56,7 @@
           "delta": -1
         }
       ],
-      "character_hook": "Tried to ensure every trade left both sides better off, valuing goodwill over a quick profit.",
-      "check": "Presence",
-      "dc": 12
+      "character_hook": "Tried to ensure every trade left both sides better off, valuing goodwill over a quick profit."
     }
   ]
 }

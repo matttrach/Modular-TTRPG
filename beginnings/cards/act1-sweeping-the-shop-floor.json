@@ -24,9 +24,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Disliked rigid instructions and loved bending scrap parts into clever, unexpected fixes.",
-      "check": "Presence",
-      "dc": 12
+      "character_hook": "Disliked rigid instructions and loved bending scrap parts into clever, unexpected fixes."
     },
     {
       "name": "Generous Mender",
@@ -58,9 +56,7 @@
           "delta": -1
         }
       ],
-      "character_hook": "Spent quiet evenings repairing worn tools and keepsakes for neighbors without asking for pay.",
-      "check": "Endurance",
-      "dc": 13
+      "character_hook": "Spent quiet evenings repairing worn tools and keepsakes for neighbors without asking for pay."
     }
   ]
 }

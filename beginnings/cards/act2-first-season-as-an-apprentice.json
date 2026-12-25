@@ -31,7 +31,7 @@
       ],
       "character_hook": "Amazed and exasperated a patient teacher by tossing half the manual aside and inventing a wilder method that worked.",
       "check": "Streetwise",
-      "dc": 15
+      "dc": 22
     },
     {
       "name": "Take Credit and Walk Out",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Copied a trusting mentor's finest work, took the credit for yourself, and left them unable to pay their debts.",
       "check": "Exertion",
-      "dc": 14
+      "dc": 21
     }
   ],
   "requirement": "Chaos 1+"

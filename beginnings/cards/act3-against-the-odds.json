@@ -36,7 +36,7 @@
       ],
       "character_hook": "Ignored every textbook plan and won your first big victory with a dazzling, reckless gambit.",
       "check": "Intimidation",
-      "dc": 17
+      "dc": 24
     },
     {
       "name": "Crush Them After the Whistle",
@@ -90,7 +90,7 @@
       ],
       "character_hook": "Refused to stop once the contest was already won, using needless cruelty to make an example of a helpless rival.",
       "check": "Aim",
-      "dc": 16
+      "dc": 23
     }
   ]
 }

@@ -31,7 +31,7 @@
       ],
       "character_hook": "Set your back to a narrow gap and held the line steady until the ambushers decided you were too much trouble.",
       "check": "Melee",
-      "dc": 14
+      "dc": 21
     },
     {
       "name": "Signal a Safe Retreat",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Caught the ambush a heartbeat early and quietly led every traveler around the trap before a blow fell.",
       "check": "Deduction",
-      "dc": 15
+      "dc": 22
     }
   ]
 }

@@ -36,7 +36,7 @@
       ],
       "character_hook": "Skipped brute force and sent a hulking foe tumbling into a clever, hastily rigged snare.",
       "check": "Tinkering",
-      "dc": 18
+      "dc": 25
     },
     {
       "name": "Overthrow a Gentle Guardian",
@@ -90,7 +90,7 @@
       ],
       "character_hook": "Drove out a gentle creature defending its young just to claim the quiet den and prize it protected.",
       "check": "Melee",
-      "dc": 16
+      "dc": 23
     }
   ]
 }

@@ -36,7 +36,7 @@
       ],
       "character_hook": "Tested every angle twice and documented the find cleanly so nobody could doubt or misuse the proof.",
       "check": "Streetwise",
-      "dc": 17
+      "dc": 24
     },
     {
       "name": "Sell Dangerous Secrets for Profit",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Knowingly sold a hazardous discovery to a ruthless buyer eager to exploit innocent people, purely for the gold.",
       "check": "Perception",
-      "dc": 16
+      "dc": 23
     }
   ],
   "requirement": "Evil 2+"

@@ -36,7 +36,7 @@
       ],
       "character_hook": "Stood your ground and drove a dangerous creature far from settled paths so travelers could pass safely.",
       "check": "Melee",
-      "dc": 17
+      "dc": 24
     },
     {
       "name": "Spare the Creature and Guide It Home",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Subdued a frightened creature without cruelty and steered it back toward its own quiet territory.",
       "check": "Composure",
-      "dc": 18
+      "dc": 25
     }
   ],
   "requirement": "Good 2+"

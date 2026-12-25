@@ -36,7 +36,7 @@
       ],
       "character_hook": "Skipped the fixed lease and built a thriving independent name moving wherever curiosity and coin led.",
       "check": "Streetwise",
-      "dc": 17
+      "dc": 24
     },
     {
       "name": "Build a Trusted Neighborhood Haven",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Opened your doors with fair prices and an open hearth, becoming the first stop neighbors trust in hard times.",
       "check": "Perception",
-      "dc": 16
+      "dc": 23
     }
   ]
 }

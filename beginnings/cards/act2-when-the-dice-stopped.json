@@ -31,7 +31,7 @@
       ],
       "character_hook": "Lost a boastful wager and earned grudging respect by refusing to duck the terms.",
       "check": "Leadership",
-      "dc": 14
+      "dc": 21
     },
     {
       "name": "Take the Blame for All",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Stepped forward to own the whole dare so younger companions wouldn't face the fallout.",
       "check": "Streetwise",
-      "dc": 15
+      "dc": 22
     }
   ],
   "requirement": "Good 1+"

@@ -51,7 +51,7 @@
       ],
       "character_hook": "Pushed a boast too far and doubled the wager before anyone could call it off.",
       "check": "Intimidation",
-      "dc": 15
+      "dc": 22
     },
     {
       "name": "Rig the Odds",
@@ -100,7 +100,7 @@
       ],
       "character_hook": "Cheated a struggling challenger who couldn't afford the loss and walked off with their family's last savings and tools.",
       "check": "Deception",
-      "dc": 14
+      "dc": 21
     }
   ]
 }

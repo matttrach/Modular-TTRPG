@@ -36,7 +36,7 @@
       ],
       "character_hook": "Looked squarely at the mistake that haunted you for years, owned your part in it, and stepped forward clear-headed.",
       "check": "Focus",
-      "dc": 17
+      "dc": 24
     },
     {
       "name": "Silence the Truth-Teller",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Instead of facing a hard truth, you drove away the trusting friend—or parent—who spoke it, leaving them shunned and alone.",
       "check": "Insight",
-      "dc": 18
+      "dc": 25
     }
   ]
 }

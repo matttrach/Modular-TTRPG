@@ -36,7 +36,7 @@
       ],
       "character_hook": "Stepped into office and tossed aside dusty procedures to fix long-ignored problems directly.",
       "check": "Persuasion",
-      "dc": 16
+      "dc": 23
     },
     {
       "name": "Drain the Public Coffers",
@@ -80,7 +80,7 @@
       ],
       "character_hook": "Used public trust to siphon funds meant for repairs and aid, leaving ordinary households worse off.",
       "check": "Aim",
-      "dc": 17
+      "dc": 24
     }
   ]
 }

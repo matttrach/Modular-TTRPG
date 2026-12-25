@@ -31,7 +31,7 @@
       ],
       "character_hook": "Stepped into a contest against older, seasoned challengers and refused to abandon honest form.",
       "check": "Melee",
-      "dc": 14
+      "dc": 21
     },
     {
       "name": "Strike Below the Mark",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Kept striking a bruised opponent after they had already yielded, using cruel, needless violence just to frighten everyone watching.",
       "check": "Intimidation",
-      "dc": 15
+      "dc": 22
     }
   ],
   "requirement": "Law 1+"

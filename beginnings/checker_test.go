@@ -25,11 +25,11 @@ func TestCheckCard_AlignmentPairRules(t *testing.T) {
 			Title: "Pair Test",
 			Act:   ActI,
 			Paths: []HookPath{
-				{Name: "P1", Alignment: a, Check: "Strength", DC: 12, Modifiers: []Modifier{
+				{Name: "P1", Alignment: a, Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Strength", Delta: 2},
 					{Layer: LayerSkill, Target: "Melee", Delta: 1},
 				}},
-				{Name: "P2", Alignment: b, Check: "Dexterity", DC: 13, Modifiers: []Modifier{
+				{Name: "P2", Alignment: b, Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Dexterity", Delta: 2},
 					{Layer: LayerSkill, Target: "Aim", Delta: 1},
 				}},
@@ -81,8 +81,6 @@ func TestCheckCard_BornAnOrcParity(t *testing.T) {
 			{
 				Name:      "Path A",
 				Alignment: AlignLaw,
-				Check:     "Strength",
-				DC:        12,
 				Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Strength", Delta: 2},
 					{Layer: LayerAttribute, Target: "Endurance", Delta: 2},
@@ -93,8 +91,6 @@ func TestCheckCard_BornAnOrcParity(t *testing.T) {
 			{
 				Name:      "Path B",
 				Alignment: AlignGood,
-				Check:     "Endurance",
-				DC:        13,
 				Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Endurance", Delta: 2},
 					{Layer: LayerAttribute, Target: "Empathy", Delta: 2},
@@ -176,8 +172,6 @@ func TestCheckCard_RejectsActIGateAndIllegalTuple(t *testing.T) {
 			{
 				Name:      "Illegal Tuple",
 				Alignment: AlignLaw,
-				Check:     "Strength",
-				DC:        12,
 				Modifiers: []Modifier{
 					// Net +2, but (1, 1, 1, 1, -2) is NOT in Act I's legal tuple menu.
 					{Layer: LayerAttribute, Target: "Strength", Delta: 1},
@@ -191,8 +185,6 @@ func TestCheckCard_RejectsActIGateAndIllegalTuple(t *testing.T) {
 			{
 				Name:      "Valid Path",
 				Alignment: AlignGood,
-				Check:     "Charisma",
-				DC:        13,
 				Modifiers: []Modifier{
 					{Layer: LayerAttribute, Target: "Charisma", Delta: 1},
 					{Layer: LayerAttribute, Target: "Empathy", Delta: 1},
@@ -410,16 +402,16 @@ func TestCheckCard_CheckAndDCRules(t *testing.T) {
 		t.Fatalf("expected 2 issues for check+dc on heritage origin card, got %d: %v", len(issues), issues)
 	}
 
-	// Act II card with out-of-range DC (12 instead of 14..15) must fail.
+	// Act II card with out-of-range DC (18 instead of 21..22) must fail.
 	act2Bad := HookCard{
 		Title: "Act II DC Test",
 		Act:   ActII,
 		Paths: []HookPath{
-			{Name: "A", Alignment: AlignLaw, Check: "Melee", DC: 12, Modifiers: []Modifier{
+			{Name: "A", Alignment: AlignLaw, Check: "Melee", DC: 18, Modifiers: []Modifier{
 				{Layer: LayerAttribute, Target: "Strength", Delta: 2},
 				{Layer: LayerSkill, Target: "Melee", Delta: 2},
 			}},
-			{Name: "B", Alignment: AlignGood, Check: "Aim", DC: 14, Modifiers: []Modifier{
+			{Name: "B", Alignment: AlignGood, Check: "Aim", DC: 21, Modifiers: []Modifier{
 				{Layer: LayerAttribute, Target: "Dexterity", Delta: 2},
 				{Layer: LayerSkill, Target: "Aim", Delta: 2},
 			}},
@@ -427,22 +419,22 @@ func TestCheckCard_CheckAndDCRules(t *testing.T) {
 	}
 	issues = CheckCard(act2Bad)
 	if len(issues) != 1 || issues[0].Field != "dc" {
-		t.Fatalf("expected 1 dc issue for Act II DC 12, got: %v", issues)
+		t.Fatalf("expected 1 dc issue for Act II DC 18, got: %v", issues)
 	}
 
-	// Act III card with valid check and DC 17 must pass.
+	// Act III card with valid check and DC 24 / 25 must pass.
 	act3Good := HookCard{
 		Title:       "Act III DC Test",
 		Act:         ActIII,
 		Requirement: "Law 2+",
 		Paths: []HookPath{
-			{Name: "A", Alignment: AlignLaw, Check: "Melee", DC: 17, Modifiers: []Modifier{
+			{Name: "A", Alignment: AlignLaw, Check: "Melee", DC: 24, Modifiers: []Modifier{
 				{Layer: LayerStatusPool, Target: "Body", Delta: 1},
 				{Layer: LayerAttribute, Target: "Strength", Delta: 1},
 				{Layer: LayerSkill, Target: "Melee", Delta: 2},
 				{Layer: LayerSkill, Target: "Fortitude", Delta: 1},
 			}},
-			{Name: "B", Alignment: AlignGood, Check: "Persuasion", DC: 18, Modifiers: []Modifier{
+			{Name: "B", Alignment: AlignGood, Check: "Persuasion", DC: 25, Modifiers: []Modifier{
 				{Layer: LayerStatusPool, Target: "Emotion", Delta: 1},
 				{Layer: LayerAttribute, Target: "Charisma", Delta: 1},
 				{Layer: LayerSkill, Target: "Persuasion", Delta: 2},

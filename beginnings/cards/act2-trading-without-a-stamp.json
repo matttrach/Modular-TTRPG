@@ -31,7 +31,7 @@
       ],
       "character_hook": "Peddled honest handmade goods from a shoulder pack without a permit, folding up fast whenever officials passed.",
       "check": "Streetwise",
-      "dc": 14
+      "dc": 21
     },
     {
       "name": "Peddle Broken Wares to the Desperate",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Knowingly sold defective supplies to struggling buyers who couldn't afford the loss, then vanished with their last coins.",
       "check": "Deception",
-      "dc": 15
+      "dc": 22
     }
   ],
   "requirement": "Chaos 1+"

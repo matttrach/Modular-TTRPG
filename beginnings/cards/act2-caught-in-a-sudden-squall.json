@@ -31,7 +31,7 @@
       ],
       "character_hook": "Mapped every turn by slope and wind while others panicked, guiding a steady return once the gusts eased.",
       "check": "Persuasion",
-      "dc": 14
+      "dc": 21
     },
     {
       "name": "Share Warmth and Wait It Out",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Huddled under one tattered cloak through a freezing night, keeping a shivering companion awake until morning.",
       "check": "Composure",
-      "dc": 15
+      "dc": 22
     }
   ],
   "requirement": "Law 1+"

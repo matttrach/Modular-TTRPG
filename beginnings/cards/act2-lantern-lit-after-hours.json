@@ -41,7 +41,7 @@
       ],
       "character_hook": "Slipped into a quiet workspace after dark to teach yourself a craft using scraps no one would miss.",
       "check": "Tinkering",
-      "dc": 14
+      "dc": 21
     },
     {
       "name": "Finish a Friend's Late Order",
@@ -80,7 +80,7 @@
       ],
       "character_hook": "Stayed up silently to finish a struggling friend's overdue task so they wouldn't lose their livelihood.",
       "check": "Arcana",
-      "dc": 15
+      "dc": 22
     }
   ]
 }

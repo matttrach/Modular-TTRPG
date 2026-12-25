@@ -36,7 +36,7 @@
       ],
       "character_hook": "Met newfound fame with quiet dignity, treating your good name as a trust to protect through every deed.",
       "check": "Intimidation",
-      "dc": 17
+      "dc": 24
     },
     {
       "name": "Use Fame to Silence Critics",
@@ -80,7 +80,7 @@
       ],
       "character_hook": "Turned cheering crowds against honest critics, using your shiny new fame to bully and ruin anyone who questioned you.",
       "check": "Fortitude",
-      "dc": 16
+      "dc": 23
     }
   ],
   "requirement": "Law 2+"

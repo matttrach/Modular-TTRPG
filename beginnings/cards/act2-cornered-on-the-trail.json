@@ -41,7 +41,7 @@
       ],
       "character_hook": "Waved sparks, shouted wildly, and bluff-charged a cornered beast until it turned and fled.",
       "check": "Exertion",
-      "dc": 15
+      "dc": 22
     },
     {
       "name": "Draw Its Chase Away",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Whistled and ran the opposite way so a frightened group could scramble to safety unharmed.",
       "check": "Acrobatics",
-      "dc": 14
+      "dc": 21
     }
   ]
 }

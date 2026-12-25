@@ -31,7 +31,7 @@
       ],
       "character_hook": "Kept your head down, followed every strict order, and quietly outlasted skeptics until they respected your grit.",
       "check": "Fortitude",
-      "dc": 15
+      "dc": 22
     },
     {
       "name": "Crush a Rival Recruit",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Beat down an outmatched recruit during trials just to impress the toughest members and claim their spot.",
       "check": "Aim",
-      "dc": 14
+      "dc": 21
     }
   ]
 }

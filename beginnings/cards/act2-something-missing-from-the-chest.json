@@ -31,7 +31,7 @@
       ],
       "character_hook": "Pulled off a frantic secret swap that barely fooled the owner—and still wonders if anyone noticed.",
       "check": "Focus",
-      "dc": 15
+      "dc": 22
     },
     {
       "name": "Blame Someone Else",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Framed an innocent, vulnerable peer with planted proof and watched them face exile and lasting ruin so you stayed clean.",
       "check": "Deduction",
-      "dc": 14
+      "dc": 21
     }
   ]
 }

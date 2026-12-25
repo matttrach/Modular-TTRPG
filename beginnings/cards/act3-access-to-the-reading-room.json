@@ -46,7 +46,7 @@
       ],
       "character_hook": "Earned formal standing by carefully indexing fragile records so vital knowledge would survive another generation.",
       "check": "Deduction",
-      "dc": 18
+      "dc": 25
     },
     {
       "name": "Bury a Rival's Career",
@@ -80,7 +80,7 @@
       ],
       "character_hook": "Falsified a rival scholar's findings to have them cast out in disgrace and claim their seat for yourself.",
       "check": "Deception",
-      "dc": 16
+      "dc": 23
     }
   ]
 }

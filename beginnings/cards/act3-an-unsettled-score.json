@@ -36,7 +36,7 @@
       ],
       "character_hook": "Defeated a fierce rival strictly within the rules, leaving no doubt or bitterness over who earned the victory.",
       "check": "Leadership",
-      "dc": 18
+      "dc": 25
     },
     {
       "name": "End the Feud and Walk Away",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Won the decisive contest and immediately offered peace, choosing reconciliation over humiliation.",
       "check": "Composure",
-      "dc": 17
+      "dc": 24
     }
   ]
 }

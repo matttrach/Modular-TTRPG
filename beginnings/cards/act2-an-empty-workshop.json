@@ -31,7 +31,7 @@
       ],
       "character_hook": "Offered extra cleanup chores in exchange for supervised evening access and never misplaced a single tool.",
       "check": "Persuasion",
-      "dc": 14
+      "dc": 21
     },
     {
       "name": "Strip the Tools and Frame the Junior",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Stole valuable tools after closing and pinned the loss on a younger helper, costing them their place and pay.",
       "check": "Deception",
-      "dc": 15
+      "dc": 22
     }
   ]
 }

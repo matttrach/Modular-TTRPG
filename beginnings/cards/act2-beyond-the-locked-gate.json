@@ -41,7 +41,7 @@
       ],
       "character_hook": "Crept past a warning marker on a dare and saw something no youth was meant to witness.",
       "check": "Insight",
-      "dc": 14
+      "dc": 21
     },
     {
       "name": "Pull a Friend Back",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Followed a reckless friend into a restricted place only to drag them back to safety.",
       "check": "Fortitude",
-      "dc": 15
+      "dc": 22
     }
   ]
 }

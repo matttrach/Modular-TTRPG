@@ -36,7 +36,7 @@
       ],
       "character_hook": "Stamped every finished piece with pride, earning a reputation for work that outlasted its makers.",
       "check": "Tinkering",
-      "dc": 17
+      "dc": 24
     },
     {
       "name": "Sabotage a Peer's Masterwork",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Secretly weakened a rival journeyman's showcase work so they lost their license and livelihood.",
       "check": "Perception",
-      "dc": 16
+      "dc": 23
     }
   ]
 }

@@ -36,7 +36,7 @@
       ],
       "character_hook": "Your name began echoing through taverns—and you quietly slipped away before anyone could tie you down.",
       "check": "Insight",
-      "dc": 18
+      "dc": 25
     },
     {
       "name": "Share the Praise With Your Crew",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Refused to stand in the light alone, pulling every overlooked helper forward so the whole group earned renown.",
       "check": "Fortitude",
-      "dc": 17
+      "dc": 24
     }
   ],
   "requirement": "Chaos 2+"

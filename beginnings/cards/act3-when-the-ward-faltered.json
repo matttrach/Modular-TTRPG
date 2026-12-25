@@ -36,7 +36,7 @@
       ],
       "character_hook": "Ignored careful warnings and shattered a creeping threat in one fearless, improvised stroke.",
       "check": "Perception",
-      "dc": 18
+      "dc": 25
     },
     {
       "name": "Take the Sting to Spare Another",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Stepped forward to end a spreading threat yourself so vulnerable neighbors would never have to face it.",
       "check": "Leadership",
-      "dc": 16
+      "dc": 23
     }
   ],
   "requirement": "Chaos 2+"

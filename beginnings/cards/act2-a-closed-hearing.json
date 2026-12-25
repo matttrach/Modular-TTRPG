@@ -31,7 +31,7 @@
       ],
       "character_hook": "Laughed off a closed door and began offering your skills directly to anyone willing to take a chance.",
       "check": "Streetwise",
-      "dc": 15
+      "dc": 22
     },
     {
       "name": "Coach Another Hopeful",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Turned your own disappointment into kindness, helping another hopeful prepare so they succeeded where you didn't.",
       "check": "Perception",
-      "dc": 14
+      "dc": 21
     }
   ],
   "requirement": "Chaos 1+"

@@ -36,7 +36,7 @@
       ],
       "character_hook": "Beat a longtime rival not through grudge, but with a daring, unexpected move that left the crowd cheering.",
       "check": "Streetwise",
-      "dc": 18
+      "dc": 25
     },
     {
       "name": "Betray a Trusting Friend",
@@ -90,7 +90,7 @@
       ],
       "character_hook": "Defeated the rival who mattered most—a trusting friend—by turning their private fears against them to take their place.",
       "check": "Deception",
-      "dc": 16
+      "dc": 23
     }
   ]
 }

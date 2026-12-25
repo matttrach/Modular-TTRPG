@@ -31,7 +31,7 @@
       ],
       "character_hook": "Earned a mentor's quiet pride by memorizing every basic rule and practicing until the work felt effortless.",
       "check": "Insight",
-      "dc": 14
+      "dc": 21
     },
     {
       "name": "Care for an Aging Teacher",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Stayed loyal through an aging mentor's hardest season, keeping their workshop running with gentle care.",
       "check": "Composure",
-      "dc": 15
+      "dc": 22
     }
   ]
 }

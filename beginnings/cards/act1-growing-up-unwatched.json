@@ -24,9 +24,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "With little hand-holding, invented strict daily habits to stay steady, capable, and accountable.",
-      "check": "Resolve",
-      "dc": 11
+      "character_hook": "With little hand-holding, invented strict daily habits to stay steady, capable, and accountable."
     },
     {
       "name": "Steady Companion",
@@ -58,9 +56,7 @@
           "delta": -1
         }
       ],
-      "character_hook": "Learned independence early and chose to be the dependable presence that others could lean on.",
-      "check": "Wits",
-      "dc": 13
+      "character_hook": "Learned independence early and chose to be the dependable presence that others could lean on."
     }
   ]
 }

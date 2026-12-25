@@ -24,9 +24,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Filled silent afternoons with wandering daydreams and restless curiosity about what lay beyond sight.",
-      "check": "Resolve",
-      "dc": 12
+      "character_hook": "Filled silent afternoons with wandering daydreams and restless curiosity about what lay beyond sight."
     },
     {
       "name": "Detached Skeptic",
@@ -58,9 +56,7 @@
           "delta": -1
         }
       ],
-      "character_hook": "Treated other people's losses as weakness and left hurting neighbors without aid simply because helping felt inconvenient.",
-      "check": "Endurance",
-      "dc": 11
+      "character_hook": "Treated other people's losses as weakness and left hurting neighbors without aid simply because helping felt inconvenient."
     }
   ]
 }

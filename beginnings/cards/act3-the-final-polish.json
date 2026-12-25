@@ -36,7 +36,7 @@
       ],
       "character_hook": "Finished a first true masterwork worthy of lasting pride, meeting every strict standard without shortcuts.",
       "check": "Tinkering",
-      "dc": 18
+      "dc": 25
     },
     {
       "name": "Claim Another's Labor as Yours",
@@ -80,7 +80,7 @@
       ],
       "character_hook": "Stamped your own name on an apprentice's masterpiece and had them cast out penniless when they protested.",
       "check": "Streetwise",
-      "dc": 16
+      "dc": 23
     }
   ]
 }

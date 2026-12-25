@@ -24,9 +24,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Valued harmony and tradition so much that keeping the peace became a quiet personal duty.",
-      "check": "Resolve",
-      "dc": 12
+      "character_hook": "Valued harmony and tradition so much that keeping the peace became a quiet personal duty."
     },
     {
       "name": "Overindulged Favorite",
@@ -58,9 +56,7 @@
           "delta": -1
         }
       ],
-      "character_hook": "Let loyal friends take harsh blame for your cruel pranks, hiding behind affection while others lost their standing.",
-      "check": "Endurance",
-      "dc": 13
+      "character_hook": "Let loyal friends take harsh blame for your cruel pranks, hiding behind affection while others lost their standing."
     }
   ]
 }

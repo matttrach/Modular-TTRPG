@@ -41,7 +41,7 @@
       ],
       "character_hook": "Toppled the lantern, flung loose dirt, and vanished into the brush before the circle closed.",
       "check": "Intimidation",
-      "dc": 15
+      "dc": 22
     },
     {
       "name": "Steal the Only Mount",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Shoved a frightened traveler out of the saddle and rode off into the night, leaving them stranded before the ambushers.",
       "check": "Aim",
-      "dc": 14
+      "dc": 21
     }
   ]
 }

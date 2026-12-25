@@ -24,9 +24,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Absorbed every careful lesson from a patient elder and still measures decisions against those teachings.",
-      "check": "Wits",
-      "dc": 13
+      "character_hook": "Absorbed every careful lesson from a patient elder and still measures decisions against those teachings."
     },
     {
       "name": "Cunning Protege",
@@ -58,9 +56,7 @@
           "delta": -1
         }
       ],
-      "character_hook": "Twisted your elder's hard-earned teachings to exploit trusting learners and strip away their confidence for your own gain.",
-      "check": "Intellect",
-      "dc": 11
+      "character_hook": "Twisted your elder's hard-earned teachings to exploit trusting learners and strip away their confidence for your own gain."
     }
   ]
 }

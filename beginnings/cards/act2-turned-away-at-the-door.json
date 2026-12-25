@@ -31,7 +31,7 @@
       ],
       "character_hook": "Took a sharp rejection quietly, spent months sharpening every weak spot, and returned ready to pass cleanly.",
       "check": "Intimidation",
-      "dc": 15
+      "dc": 22
     },
     {
       "name": "Ruin the Chosen Candidate",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Sabotaged the work of the candidate picked over you, ruining their chance just so the seat would open again.",
       "check": "Focus",
-      "dc": 14
+      "dc": 21
     }
   ],
   "requirement": "Evil 1+"

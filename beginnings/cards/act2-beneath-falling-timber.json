@@ -31,7 +31,7 @@
       ],
       "character_hook": "Stayed calm beneath shifting timber, wedged a makeshift brace, and crawled out before the final drop.",
       "check": "Deduction",
-      "dc": 15
+      "dc": 22
     },
     {
       "name": "Bar the Narrow Gap",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Slipped through the last opening and pulled loose stone across it to keep dust back—leaving someone behind trapped in the dark.",
       "check": "Deception",
-      "dc": 14
+      "dc": 21
     }
   ]
 }

@@ -31,7 +31,7 @@
       ],
       "character_hook": "Called out clear orders and paced a careful line up to high ground before the rushing water crested.",
       "check": "Leadership",
-      "dc": 15
+      "dc": 22
     },
     {
       "name": "Haul the Stranded Clear",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Waded back into waist-deep current to haul a trapped neighbor up onto dry stone.",
       "check": "Exertion",
-      "dc": 14
+      "dc": 21
     }
   ],
   "requirement": "Law 1+"

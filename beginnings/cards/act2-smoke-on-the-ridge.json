@@ -31,7 +31,7 @@
       ],
       "character_hook": "Charged straight through a gap in the flames with singed cloak and watering eyes when the wind shifted.",
       "check": "Perception",
-      "dc": 14
+      "dc": 21
     },
     {
       "name": "Lead Others Through Smoke",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Soaked a scrap of cloth and guided frightened neighbors low beneath the smoke until everyone reached open air.",
       "check": "Leadership",
-      "dc": 15
+      "dc": 22
     }
   ]
 }

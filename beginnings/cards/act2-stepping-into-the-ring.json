@@ -31,7 +31,7 @@
       ],
       "character_hook": "Entered a test far above your rank and stunned onlookers with one outrageous, improvised shot.",
       "check": "Persuasion",
-      "dc": 14
+      "dc": 21
     },
     {
       "name": "Steady the Underdog",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Lost the top prize against seasoned rivals, yet turned a harsh defeat into camaraderie for everyone watching.",
       "check": "Composure",
-      "dc": 15
+      "dc": 22
     }
   ]
 }

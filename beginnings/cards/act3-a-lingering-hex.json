@@ -36,7 +36,7 @@
       ],
       "character_hook": "Carefully broke a lingering curse or hazard without letting a spark of it harm anyone nearby.",
       "check": "Focus",
-      "dc": 17
+      "dc": 24
     },
     {
       "name": "Shove the Burden Onto an Innocent",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Freed yourself from a terrible burden by tricking an innocent bystander into carrying it in your place.",
       "check": "Exertion",
-      "dc": 18
+      "dc": 25
     }
   ]
 }

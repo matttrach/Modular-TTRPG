@@ -31,7 +31,7 @@
       ],
       "character_hook": "Discovered something unusual and handed it over unspoiled, though the memory of it still tugs at your thoughts.",
       "check": "Perception",
-      "dc": 15
+      "dc": 22
     },
     {
       "name": "Return It to Its Owner",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Tracked down the rightful owner of a strange find despite risk, making an unexpected ally.",
       "check": "Aim",
-      "dc": 14
+      "dc": 21
     }
   ]
 }

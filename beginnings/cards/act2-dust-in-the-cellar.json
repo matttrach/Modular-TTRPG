@@ -31,7 +31,7 @@
       ],
       "character_hook": "Took an untested crawlspace through falling dust and tumbled out bruised into open air.",
       "check": "Insight",
-      "dc": 15
+      "dc": 22
     },
     {
       "name": "Dig Out a Companion",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Refused to bolt while another voice echoed inside, clawing rubble free until both of you stumbled clear.",
       "check": "Athletics",
-      "dc": 14
+      "dc": 21
     }
   ]
 }

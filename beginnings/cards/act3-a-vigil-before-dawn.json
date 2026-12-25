@@ -36,7 +36,7 @@
       ],
       "character_hook": "Knelt to take a lifelong martial oath and stood up determined never to bend duty for convenience.",
       "check": "Melee",
-      "dc": 17
+      "dc": 24
     },
     {
       "name": "Shield Those Who Cannot Fight",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Defined your oath not by banners or rank, but by putting yourself between danger and the helpless.",
       "check": "Fortitude",
-      "dc": 18
+      "dc": 25
     }
   ]
 }

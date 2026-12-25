@@ -36,7 +36,7 @@
       ],
       "character_hook": "Tossed aside stiff formalities and settled a simmering standoff with a bold joke and a shared handshake.",
       "check": "Streetwise",
-      "dc": 17
+      "dc": 24
     },
     {
       "name": "Give Ground for Lasting Harmony",
@@ -70,7 +70,7 @@
       ],
       "character_hook": "Gave up personal profit so a fragile truce could finally take root and spare ordinary families years of grief.",
       "check": "Persuasion",
-      "dc": 16
+      "dc": 23
     }
   ]
 }

@@ -10,7 +10,7 @@ Solo or cooperative backstory/character-creation module inspired by a simplified
   - **Hold:** Pin a card in the row so it is **not** shuffled back at the end of the round.
   - **Push:** Add **+2** to a check.
 - **Simultaneous Path Selection:** Players pick an eligible Hook card and one of its two alignment-tied paths (`Law` / `Chaos` / `Good` / `Evil`). Multiple players may share a path.
-- **Resolution (`1d10 + Stat/Skill`):** Everyone on a path rolls; the **highest total check** resolves the path for everyone walking it. Passing fills **1 of 3 slots** for the Act and grants all path rewards (creating a shared backstory tie when done together).
+- **Resolution (`1d20 + Stat/Skill`, Acts II–III; Act I is automatic):** Everyone on a path rolls; the **highest total check** resolves the path for everyone walking it. Passing fills **1 of 3 slots** for the Act and grants all path rewards (creating a shared backstory tie when done together).
 - **End of Round:** Passed cards and unpinned cards shuffle back into the deck.
 - **Acts & Progression:** `3 Acts × 3 Hooks` per character (`9` total):
   - **Act I (Child):** No alignment gates. The **12 heritage cards** are auto-choice (no roll); the **24 event cards** use **`DC 11–13`** (distinct DC per path, avg `12.0`).

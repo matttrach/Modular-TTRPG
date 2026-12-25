@@ -24,9 +24,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Insisted on fair rules and clear scorekeeping, believing a victory only counts when earned cleanly.",
-      "check": "Presence",
-      "dc": 13
+      "character_hook": "Insisted on fair rules and clear scorekeeping, believing a victory only counts when earned cleanly."
     },
     {
       "name": "Encouraging Sparring Partner",
@@ -58,9 +56,7 @@
           "delta": -1
         }
       ],
-      "character_hook": "Used friendly competition to bring out the best in peers rather than to put anyone down.",
-      "check": "Wits",
-      "dc": 11
+      "character_hook": "Used friendly competition to bring out the best in peers rather than to put anyone down."
     }
   ]
 }

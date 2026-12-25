@@ -31,7 +31,7 @@
       ],
       "character_hook": "Defied the blinding wind and kept marching on pure grit until a lucky glimpse of light cut through the storm.",
       "check": "Focus",
-      "dc": 14
+      "dc": 21
     },
     {
       "name": "Take the Only Lantern",
@@ -60,7 +60,7 @@
       ],
       "character_hook": "Snatched the only working lantern and warm cloak while a weary companion slept, leaving them alone in the howling dark.",
       "check": "Persuasion",
-      "dc": 15
+      "dc": 22
     }
   ]
 }

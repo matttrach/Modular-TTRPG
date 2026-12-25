@@ -24,9 +24,7 @@
           "delta": 1
         }
       ],
-      "character_hook": "Repaid shelter with steady obedience and quiet discipline, rarely complaining when expectations felt heavy.",
-      "check": "Wits",
-      "dc": 12
+      "character_hook": "Repaid shelter with steady obedience and quiet discipline, rarely complaining when expectations felt heavy."
     },
     {
       "name": "Hopeful Helper",
@@ -58,9 +56,7 @@
           "delta": -1
         }
       ],
-      "character_hook": "Held onto warmth despite an uncertain start, always offering to carry a share of the household burden.",
-      "check": "Resolve",
-      "dc": 13
+      "character_hook": "Held onto warmth despite an uncertain start, always offering to carry a share of the household burden."
     }
   ]
 }
