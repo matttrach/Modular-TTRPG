@@ -381,18 +381,18 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     box-sizing: border-box;
     border: 0.5pt dashed #888888;
     border-radius: 0;
-    padding: 1mm;
+    padding: 2mm;
     vertical-align: top;
     background: #ffffff;
   }
 
-  /* Double-line charcoal frame inset inside 1mm safe border (57mm x 82mm card frame, unchanged) */
+  /* Double-line charcoal frame inset inside 2mm safe border (55mm x 80mm card frame) */
   article.card {
-    width: 57mm;
-    height: 82mm;
+    width: 55mm;
+    height: 80mm;
     border: 0.8pt solid #585858;
     border-radius: 0;
-    padding: 1.2pt;
+    padding: 1.0pt;
     background: #ffffff;
     overflow: hidden;
   }
@@ -401,7 +401,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     height: 100%;
     border: 0.35pt solid #999999;
     border-radius: 0;
-    padding: 1.5pt 2pt 1pt;
+    padding: 1.1pt 1.6pt 0.8pt;
     position: relative;
     background: #ffffff;
   }
@@ -490,13 +490,13 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
 
   .hook-text {
     font-size: 8pt;
-    line-height: 1.06;
+    line-height: 1.03;
     color: #2f2f2f;
-    margin-bottom: 0.9pt;
+    margin-bottom: 0.7pt;
   }
 
   .mods {
-    line-height: 1.10;
+    line-height: 1.05;
   }
 
   .mod {
@@ -504,8 +504,8 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
     font-size: 8pt;
     font-weight: 700;
     line-height: 1.02;
-    padding: 0.2pt 1.1pt;
-    margin: 0 0.6pt 0.6pt 0;
+    padding: 0.15pt 0.95pt;
+    margin: 0 0.5pt 0.45pt 0;
     border: 0.55pt solid #585858;
     background: #f5f5f5;
     color: #222222;
