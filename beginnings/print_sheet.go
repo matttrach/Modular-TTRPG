@@ -297,17 +297,22 @@ var sheetTmpl = template.Must(template.New("character_sheet").Parse(`<!DOCTYPE h
   /* 3-Column Pools & Attributes */
   table.three-col {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 8pt 0;
-    margin-left: -8pt;
-    width: calc(100% + 16pt);
+    border-collapse: collapse;
     table-layout: fixed;
     margin-bottom: 6pt;
   }
 
   table.three-col td.col-cell {
     vertical-align: top;
-    padding: 0;
+    padding: 0 2.67pt;
+  }
+
+  table.three-col td.col-cell:first-child {
+    padding: 0 5.33pt 0 0;
+  }
+
+  table.three-col td.col-cell:last-child {
+    padding: 0 0 0 5.33pt;
   }
 
   .cat-card {
