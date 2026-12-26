@@ -56,23 +56,22 @@ func RenderRulesPacketHTML(w io.Writer, pregens []PreGenCharacter) error {
 	return RenderRulesPacketWithCardsHTML(w, nil, pregens)
 }
 
-// RenderRulesPacketWithCardsHTML renders a cohesive, ink-saving, 4-page US Letter
-// printable Beginnings booklet with unified margins, double-line charcoal frame,
-// typography, header bands, and footers (Page 1/4 through Page 4/4):
-//   - Page 1: BEGINNINGS rules (standalone front sheet)
-//   - Page 2: BEGINNINGS WORKSHEET (216 path checkboxes + tally tracker)
-//   - Pages 3-4: 4 non-Evil verified example builds (2 per page with cut line)
+// RenderRulesPacketWithCardsHTML renders a cohesive, ink-saving, 8-page US Letter
+// printable Beginnings booklet:
+//   - Page 1 (Front Cover): BEGINNINGS rules
+//   - Pages 2-7 (Center): 12 non-Evil verified example builds (2 per page with cut line)
+//   - Page 8 (Back Cover): Borderless maximized BEGINNINGS WORKSHEET (216 paths + tally)
 //
 // Uses WeasyPrint 61-safe HTML tables only.
 func RenderRulesPacketWithCardsHTML(w io.Writer, cards []HookCard, pregens []PreGenCharacter) error {
 	return RenderRulesPacketBookletHTML(w, cards, pregens, false)
 }
 
-// RenderRulesPacketBookletHTML renders the 4-page US Letter Beginnings booklet.
-// When booklet is false, pages are in reading order (1, 2, 3, 4) with uniform
-// margins. When booklet is true, pages are imposed in saddle-stitch spread order
-// (4, 1, 2, 3) with mirrored spine/outer margins (12.5mm spine, 7.5mm outer)
-// and outer-corner page numbers for pasting onto facing spreads.
+// RenderRulesPacketBookletHTML renders the 8-page US Letter Beginnings booklet.
+// When booklet is false, pages are in reading order (1, 2, 3, 4, 5, 6, 7, 8).
+// When booklet is true, pages are imposed in saddle-stitch spread order
+// (8, 1, 2, 7, 6, 3, 4, 5) with mirrored spine/outer margins (12.5mm spine,
+// 7.5mm outer) and outer-corner page numbers for pasting onto facing spreads.
 func RenderRulesPacketBookletHTML(w io.Writer, cards []HookCard, pregens []PreGenCharacter, booklet bool) error {
 	var filtered []PreGenCharacter
 	for _, pg := range pregens {
@@ -85,7 +84,7 @@ func RenderRulesPacketBookletHTML(w io.Writer, cards []HookCard, pregens []PreGe
 	var pages []rulesPreGenPage
 	totalPages := 2 + (len(filtered)+1)/2
 	for i := 0; i < len(filtered); i += 2 {
-		pageNum := 3 + i/2
+		pageNum := 2 + i/2
 		p := rulesPreGenPage{
 			PageNumber: pageNum,
 			TotalPages: totalPages,
@@ -102,28 +101,39 @@ func RenderRulesPacketBookletHTML(w io.Writer, cards []HookCard, pregens []PreGe
 	}
 
 	var ordered []rulesOrderedPage
-	if booklet && len(pages) == 2 {
-		p3 := pages[0]
-		p4 := pages[1]
+	if booklet && len(pages) == 6 {
+		p2 := pages[0]
+		p3 := pages[1]
+		p4 := pages[2]
+		p5 := pages[3]
+		p6 := pages[4]
+		p7 := pages[5]
+		// Saddle-stitch 8-page imposition order: 8, 1, 2, 7, 6, 3, 4, 5
 		ordered = []rulesOrderedPage{
-			{Kind: "pregen", IsVerso: true, PreGen: &p4},
-			{Kind: "rules", IsRecto: true},
 			{Kind: "worksheet", IsVerso: true},
-			{Kind: "pregen", IsRecto: true, IsLast: true, PreGen: &p3},
+			{Kind: "rules", IsRecto: true},
+			{Kind: "pregen", IsVerso: true, PreGen: &p2},
+			{Kind: "pregen", IsRecto: true, PreGen: &p7},
+			{Kind: "pregen", IsVerso: true, PreGen: &p6},
+			{Kind: "pregen", IsRecto: true, PreGen: &p3},
+			{Kind: "pregen", IsVerso: true, PreGen: &p4},
+			{Kind: "pregen", IsRecto: true, IsLast: true, PreGen: &p5},
 		}
 	} else {
 		ordered = []rulesOrderedPage{
 			{Kind: "rules"},
-			{Kind: "worksheet"},
 		}
 		for i := range pages {
 			p := pages[i]
 			ordered = append(ordered, rulesOrderedPage{
 				Kind:   "pregen",
-				IsLast: i == len(pages)-1,
 				PreGen: &p,
 			})
 		}
+		ordered = append(ordered, rulesOrderedPage{
+			Kind:   "worksheet",
+			IsLast: true,
+		})
 	}
 
 	return rulesTmpl.Execute(w, rulesPacketData{
@@ -423,94 +433,112 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
     color: #262626;
   }
 
-  /* === PAGE 2: BEGINNINGS WORKSHEET === */
-  .ws-section { margin-bottom: 2.2pt; }
-  table.sec-bar { width: 100%; border-collapse: collapse; margin-bottom: 1.3pt; }
+  /* === PAGE 8 (BACK COVER): BORDERLESS MAXIMIZED BEGINNINGS WORKSHEET === */
+  .bk-page.ws-borderless {
+    padding: 6mm 7mm 5mm 7mm;
+  }
+  .bk-page.ws-borderless.verso {
+    padding: 6mm 11mm 5mm 6mm;
+  }
+  .ws-foot-tag {
+    position: absolute;
+    bottom: 2.2mm;
+    font-size: 6.4pt;
+    font-weight: 700;
+    color: #555555;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .ws-foot-tag.left { left: 6mm; }
+  .ws-foot-tag.right { right: 7mm; }
+
+  .ws-section { margin-bottom: 3pt; }
+  table.sec-bar { width: 100%; border-collapse: collapse; margin-bottom: 1.6pt; }
   table.sec-bar td {
     background: #f1f0ec;
-    border-top: 0.8pt solid #4d4d4d;
-    border-bottom: 0.8pt solid #4d4d4d;
-    padding: 0.9pt 4.5pt;
+    border-top: 0.9pt solid #4d4d4d;
+    border-bottom: 0.9pt solid #4d4d4d;
+    padding: 1.2pt 5pt;
     vertical-align: middle;
   }
-  .sec-title { font-size: 7pt; font-weight: 800; letter-spacing: 0.07em; color: #1c1c1c; }
-  .sec-meta { text-align: right; font-size: 6pt; font-weight: 600; color: #555555; }
+  .sec-title { font-size: 7.4pt; font-weight: 800; letter-spacing: 0.07em; color: #1c1c1c; }
+  .sec-meta { text-align: right; font-size: 6.3pt; font-weight: 600; color: #555555; }
 
   table.four-col { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  table.four-col > tbody > tr > td.ws-col { width: 25%; vertical-align: top; padding: 0 2.4pt; }
-  table.four-col > tbody > tr > td.ws-col:first-child { padding: 0 3.6pt 0 0; }
-  table.four-col > tbody > tr > td.ws-col:last-child { padding: 0 0 0 3.6pt; }
+  table.four-col > tbody > tr > td.ws-col { width: 25%; vertical-align: top; padding: 0 2.6pt; }
+  table.four-col > tbody > tr > td.ws-col:first-child { padding: 0 3.8pt 0 0; }
+  table.four-col > tbody > tr > td.ws-col:last-child { padding: 0 0 0 3.8pt; }
 
-  table.card-pair { width: 100%; border-collapse: collapse; border-bottom: 0.6pt solid #c2c2c2; font-size: 6.0pt; line-height: 1.0; }
-  table.card-pair tr.second td { border-top: 0.4pt dotted #e2e2e2; }
-  table.card-pair td.cb-cell { width: 9.0pt; vertical-align: middle; padding: 0.45pt 0 0.45pt 0.2pt; font-size: 6.0pt; line-height: 1.0; }
+  table.card-pair { width: 100%; border-collapse: collapse; border-bottom: 0.65pt solid #b8b8b8; font-size: 6.0pt; line-height: 1.0; }
+  table.card-pair tr.second td { border-top: 0.45pt dotted #dcdcdc; }
+  table.card-pair td.cb-cell { width: 9.8pt; vertical-align: middle; padding: 0.5pt 0 0.5pt 0.2pt; font-size: 6.0pt; line-height: 1.0; }
   .checkbox {
     display: inline-block;
-    width: 6.1pt;
-    height: 6.1pt;
-    border: 0.8pt solid #333333;
+    width: 6.5pt;
+    height: 6.5pt;
+    border: 0.85pt solid #2a2a2a;
     border-radius: 0.8pt;
     background: #ffffff;
     vertical-align: middle;
   }
   table.card-pair td.name-cell {
     vertical-align: middle;
-    padding: 0.45pt 0.3pt 0.45pt 0.3pt;
-    font-size: 6.15pt;
+    padding: 0.5pt 0.3pt 0.5pt 0.4pt;
+    font-size: 6.35pt;
     font-weight: 600;
-    color: #1c1c1c;
-    line-height: 1.02;
+    color: #181818;
+    line-height: 1.04;
     white-space: nowrap;
   }
 
   .tally-header {
-    margin-top: 2.5pt;
-    margin-bottom: 2pt;
+    margin-top: 3.5pt;
+    margin-bottom: 2.5pt;
     border-top: 1.1pt solid #4d4d4d;
-    border-bottom: 0.7pt solid #666666;
+    border-bottom: 0.75pt solid #666666;
     background: #f1f0ec;
-    padding: 2pt 5pt;
+    padding: 2.2pt 5.5pt;
   }
   table.tally-head-tbl { width: 100%; border-collapse: collapse; }
-  .tally-title { font-size: 7.4pt; font-weight: 800; letter-spacing: 0.07em; color: #1c1c1c; }
-  .tally-hint { text-align: right; font-size: 6pt; color: #4a4a4a; }
+  .tally-title { font-size: 7.8pt; font-weight: 800; letter-spacing: 0.07em; color: #1c1c1c; }
+  .tally-hint { text-align: right; font-size: 6.2pt; color: #4a4a4a; }
 
-  table.tally-cols { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 3.5pt; }
-  table.tally-cols > tbody > tr > td.t-col { width: 33.33%; vertical-align: top; padding: 0 2.5pt; }
-  table.tally-cols > tbody > tr > td.t-col:first-child { padding: 0 4pt 0 0; }
-  table.tally-cols > tbody > tr > td.t-col:last-child { padding: 0 0 0 4pt; }
+  table.tally-cols { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 4pt; }
+  table.tally-cols > tbody > tr > td.t-col { width: 33.33%; vertical-align: top; padding: 0 2.8pt; }
+  table.tally-cols > tbody > tr > td.t-col:first-child { padding: 0 4.2pt 0 0; }
+  table.tally-cols > tbody > tr > td.t-col:last-child { padding: 0 0 0 4.2pt; }
 
   .t-group { border: 0.9pt solid #555555; border-radius: 2pt; }
   .t-group.phys { border-color: #9e3c3a; }
   .t-group.ment { border-color: #4a6b8a; }
   .t-group.emot { border-color: #c48a34; }
 
-  .t-group-head { font-size: 6.9pt; font-weight: 800; letter-spacing: 0.07em; text-align: center; padding: 1.8pt 3pt; border-bottom: 0.7pt solid #888888; }
+  .t-group-head { font-size: 7.1pt; font-weight: 800; letter-spacing: 0.07em; text-align: center; padding: 2pt 3pt; border-bottom: 0.7pt solid #888888; }
   .phys .t-group-head { background: #f5e6e5; color: #7e2826; border-bottom-color: #c89a99; }
   .ment .t-group-head { background: #e8f0f6; color: #314d68; border-bottom-color: #9fb5ca; }
   .emot .t-group-head { background: #faf1df; color: #8c5f18; border-bottom-color: #d9bd8a; }
 
   table.t-grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  table.t-grid td { border-right: 0.55pt solid #cccccc; border-bottom: 0.55pt solid #cccccc; padding: 1.8pt 3pt 1.4pt 3pt; vertical-align: top; background: #ffffff; }
+  table.t-grid td { border-right: 0.55pt solid #cccccc; border-bottom: 0.55pt solid #cccccc; padding: 2pt 3.5pt 1.6pt 3.5pt; vertical-align: top; background: #ffffff; }
   table.t-grid td:last-child { border-right: none; }
   table.t-grid tr.last-row td { border-bottom: none; }
-  .t-subhead td { background: #fafafa; font-size: 5.5pt; font-weight: 700; letter-spacing: 0.05em; color: #555555; padding: 1.1pt 3pt; border-bottom: 0.55pt solid #d0d0d0; }
-  .t-label { font-size: 6.2pt; font-weight: 800; color: #222222; line-height: 1.05; }
+  .t-subhead td { background: #fafafa; font-size: 5.7pt; font-weight: 700; letter-spacing: 0.05em; color: #555555; padding: 1.2pt 3.5pt; border-bottom: 0.55pt solid #d0d0d0; }
+  .t-label { font-size: 6.4pt; font-weight: 800; color: #222222; line-height: 1.05; }
   .phys .t-label { color: #7e2826; }
   .ment .t-label { color: #314d68; }
   .emot .t-label { color: #8c5f18; }
-  .t-base { font-size: 5.2pt; font-weight: 400; color: #666666; float: right; }
-  .t-box-pool { height: 24pt; }
+  .t-base { font-size: 5.4pt; font-weight: 400; color: #666666; float: right; }
+  .t-box-pool { height: 25pt; }
   .t-box-attr { height: 26pt; }
-  .t-box-skill { height: 23pt; }
-  .t-sign { font-size: 5.3pt; color: #999999; margin-top: 1pt; }
+  .t-box-skill { height: 23.5pt; }
+  .t-sign { font-size: 5.5pt; color: #999999; margin-top: 1pt; }
 
   .align-group { border: 0.9pt solid #4d4d4d; border-radius: 2pt; }
   table.align-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  table.align-tbl td { width: 25%; border-right: 0.55pt solid #cccccc; padding: 1.8pt 4pt; vertical-align: top; height: 28pt; }
+  table.align-tbl td { width: 25%; border-right: 0.55pt solid #cccccc; padding: 2pt 4.5pt; vertical-align: top; height: 29pt; }
   table.align-tbl td:last-child { border-right: none; }
-  .align-head { background: #f1f0ec; font-size: 6.4pt; font-weight: 800; letter-spacing: 0.06em; color: #2a2a2a; padding: 1.5pt 5pt; border-bottom: 0.65pt solid #b8b8b8; }
-  .align-lbl { font-size: 6.6pt; font-weight: 800; color: #222222; }
+  .align-head { background: #f1f0ec; font-size: 6.6pt; font-weight: 800; letter-spacing: 0.06em; color: #2a2a2a; padding: 1.8pt 5.5pt; border-bottom: 0.65pt solid #b8b8b8; }
+  .align-lbl { font-size: 6.8pt; font-weight: 800; color: #222222; }
 
   /* === PAGES 3-4: EXAMPLE BUILDS === */
   .pg-card {
@@ -669,7 +697,7 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
   <div class="toolbar">
     <table>
       <tr>
-        <td><strong>Beginnings</strong> <span style="color:#666666;margin-left:6px;">{{.TotalPages}} US Letter pages &middot; Rules + Supplemental Worksheet &amp; {{.ExampleCount}} Example Builds{{if .Booklet}} &middot; Booklet Order (4, 1, 2, 3){{end}}</span></td>
+        <td><strong>Beginnings</strong> <span style="color:#666666;margin-left:6px;">{{.TotalPages}} US Letter pages &middot; Rules + Supplemental Worksheet &amp; {{.ExampleCount}} Example Builds{{if .Booklet}} &middot; Booklet Order (8, 1, 2, 7, 6, 3, 4, 5){{end}}</span></td>
         <td class="btn-cell"><button type="button" onclick="window.print()">Print Booklet</button></td>
       </tr>
     </table>
@@ -694,7 +722,7 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
             <td class="step-body-cell">
               <div class="step-title">Set Up</div>
               <ul class="clean-list">
-                <li>Take a blank Character Sheet and a copy of the <strong>Beginnings Worksheet</strong> (next page).</li>
+                <li>Take a blank Character Sheet and a copy of the <strong>Beginnings Worksheet</strong> (back cover, Page {{$.TotalPages}}).</li>
                 <li>Separate the cards into the <strong>Act I</strong>, <strong>Act II</strong>, and <strong>Act III</strong> decks and shuffle each pile.</li>
                 <li>Flip a number of <strong>Act I</strong> cards face up <strong>equal to the number of players</strong> to form the board.</li>
                 <li>Give each player <strong>3 Fate tokens</strong> (and keep a <strong>d20</strong> handy).</li>
@@ -764,9 +792,7 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
     </div>
   </section>
   {{else if eq .Kind "worksheet"}}
-  <section class="bk-page{{if .IsVerso}} verso{{end}}{{if .IsRecto}} recto{{end}}{{if .IsLast}} last{{end}}">
-    <div class="bk-frame">
-      <div class="bk-frame-inner">
+  <section class="bk-page ws-borderless{{if .IsVerso}} verso{{end}}{{if .IsRecto}} recto{{end}}{{if .IsLast}} last{{end}}">
         <table class="supp-band">
           <tr>
             <td>
@@ -912,21 +938,7 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
           </table>
         </div>
 
-        <div class="bk-foot">
-          <table>
-            <tr>
-              {{if .IsVerso}}
-              <td class="l-pg">Page 2 / {{$.TotalPages}}</td>
-              <td class="r-lbl">Modular TTRPG &middot; Beginnings &middot; Supplemental &middot; Worksheet</td>
-              {{else}}
-              <td>Modular TTRPG &middot; Beginnings &middot; Supplemental &middot; Worksheet</td>
-              <td class="r">Page 2 / {{$.TotalPages}}</td>
-              {{end}}
-            </tr>
-          </table>
-        </div>
-      </div>
-    </div>
+    <div class="ws-foot-tag{{if .IsVerso}} left{{else}} right{{end}}">Page {{$.TotalPages}} / {{$.TotalPages}}</div>
   </section>
   {{else if eq .Kind "pregen"}}
   <section class="bk-page{{if .IsVerso}} verso{{end}}{{if .IsRecto}} recto{{end}}{{if .IsLast}} last{{end}}">

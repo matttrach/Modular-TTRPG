@@ -316,6 +316,173 @@ func BuildPreGen(spec PreGenSpec, byID map[string]HookCard) (PreGenCharacter, er
 	}, nil
 }
 
+// BookletExtraPreGens returns 8 additional classic, non-Evil example characters
+// included in the 8-page Beginnings booklet (alongside the 4 non-Evil originals
+// from BuiltInPreGens for 12 total booklet examples).
+func BookletExtraPreGens() []PreGenSpec {
+	return []PreGenSpec{
+		{
+			Archetype: "The Iron Bulwark",
+			Name:      "Bram Stonewall",
+			Concept:   "A steadfast shieldbearer who plants his feet in the mud and takes every blow meant for his companions.",
+			Picks: []PreGenPick{
+				{"act1-born-on-the-darkest-day", 0},
+				{"act1-dawn-in-the-fields", 0},
+				{"act1-growing-up-unwatched", 0},
+				{"act2-footsteps-beyond-the-bell", 0},
+				{"act2-tested-by-the-veterans", 0},
+				{"act2-when-the-river-spilled-over", 1},
+				{"act3-a-vigil-before-dawn", 0},
+				{"act3-voices-below-the-ridge", 0},
+				{"act3-a-barred-crossing", 0},
+			},
+		},
+		{
+			Archetype: "The Oathbound Paladin",
+			Name:      "Seraphina Dawnshield",
+			Concept:   "A storm-born champion bound by solemn vow to hold the crossing and steady faltering hearts.",
+			Picks: []PreGenPick{
+				{"act1-stormborn", 1},
+				{"act1-raised-in-easy-comfort", 0},
+				{"act1-rules-written-on-the-door", 1},
+				{"act2-a-halt-at-the-narrow-pass", 0},
+				{"act2-a-trial-with-a-tough-crew", 0},
+				{"act2-when-the-dice-stopped", 0},
+				{"act3-a-barred-crossing", 0},
+				{"act3-a-vigil-before-dawn", 0},
+				{"act3-an-unsettled-score", 0},
+			},
+		},
+		{
+			Archetype: "The Storm-Born Sorcerer",
+			Name:      "Vaelen Ashcroft",
+			Concept:   "A sharp-tongued channeler who learned to command arcane currents long before anyone dared teach him.",
+			Picks: []PreGenPick{
+				{"act1-child-of-the-quiet-canopy", 0},
+				{"act1-a-demanding-household", 0},
+				{"act1-a-guest-who-stayed", 0},
+				{"act2-a-place-by-the-master", 0},
+				{"act2-an-empty-workshop", 0},
+				{"act2-an-unclaimed-bundle", 0},
+				{"act3-called-forward-at-the-feast", 0},
+				{"act3-judged-before-your-peers", 0},
+				{"act3-the-night-before-the-truce", 1},
+			},
+		},
+		{
+			Archetype: "The Wildwarden Druid",
+			Name:      "Maren Mossvale",
+			Concept:   "A quiet watcher of the treeline who reads smoke on the wind and guards the balance between ridge and town.",
+			Picks: []PreGenPick{
+				{"act1-born-under-the-pink-moon", 1},
+				{"act1-growing-up-unwatched", 1},
+				{"act1-a-quiet-childhood-corner", 0},
+				{"act2-smoke-on-the-ridge", 0},
+				{"act2-a-place-by-the-master", 0},
+				{"act2-before-the-market-clerk", 1},
+				{"act3-passing-the-inspection", 0},
+				{"act3-presented-to-the-lecturers", 0},
+				{"act3-a-sign-above-the-door", 1},
+			},
+		},
+		{
+			Archetype: "The Wayfarer Monk",
+			Name:      "Tamsin Reed",
+			Concept:   "A nimble traveler who turns hardship into poise, leaping past trouble to aid the vulnerable.",
+			Picks: []PreGenPick{
+				{"act1-child-of-a-river-town", 1},
+				{"act1-behind-tall-estate-walls", 1},
+				{"act1-side-by-side-with-a-rival", 1},
+				{"act2-caught-after-curfew", 0},
+				{"act2-a-cracked-keepsake", 0},
+				{"act2-a-humble-first-job", 0},
+				{"act3-an-unsettled-score", 1},
+				{"act3-a-lingering-hex", 0},
+				{"act3-admitted-to-a-guild", 1},
+			},
+		},
+		{
+			Archetype: "The Silver-Tongued Duelist",
+			Name:      "Rafael Corvo",
+			Concept:   "A bold blade who lives for the thrill of a fair wager, quick footwork, and the roar of the crowd.",
+			Picks: []PreGenPick{
+				{"act1-born-near-the-market-lane", 0},
+				{"act1-a-guest-who-stayed", 0},
+				{"act1-second-in-every-race", 0},
+				{"act2-a-reckless-wager", 0},
+				{"act2-shadows-on-the-road", 0},
+				{"act2-a-simple-delivery", 0},
+				{"act3-a-seat-at-the-table", 0},
+				{"act3-a-name-in-the-crowd", 0},
+				{"act3-one-last-contest", 0},
+			},
+		},
+		{
+			Archetype: "The Hearthside Cleric",
+			Name:      "Sister Clara Bright",
+			Concept:   "A calm, resolute caretaker whose quiet conviction mends spirits and keeps frightened crowds steady.",
+			Picks: []PreGenPick{
+				{"act1-born-under-the-harvest-eclipse", 1},
+				{"act1-raised-in-easy-comfort", 0},
+				{"act1-rules-written-on-the-door", 0},
+				{"act2-an-empty-workshop", 0},
+				{"act2-before-the-market-clerk", 0},
+				{"act2-a-place-by-the-master", 1},
+				{"act3-admitted-to-a-guild", 0},
+				{"act3-a-petition-ignored", 0},
+				{"act3-a-whisper-from-yesterday", 1},
+			},
+		},
+		{
+			Archetype: "The Clockwork Artificer",
+			Name:      "Bim Cogwhistle",
+			Concept:   "An insatiable tinkerer who spends late nights over brass gears, arcane diagrams, and loose floorboards.",
+			Picks: []PreGenPick{
+				{"act1-child-of-a-tinkers-burrow", 0},
+				{"act1-under-an-elders-roof", 0},
+				{"act1-a-quiet-childhood-corner", 0},
+				{"act2-lantern-lit-after-hours", 0},
+				{"act2-left-unattended-in-the-dust", 0},
+				{"act2-a-place-by-the-master", 0},
+				{"act3-access-to-the-reading-room", 0},
+				{"act3-passing-the-inspection", 0},
+				{"act3-beneath-a-false-floorboard", 0},
+			},
+		},
+	}
+}
+
+// BuildBookletPreGens returns the 12 verified non-Evil example characters for
+// the 8-page Beginnings booklet (4 non-Evil originals + 8 new archetypes).
+func BuildBookletPreGens(cards []HookCard) ([]PreGenCharacter, error) {
+	byID := make(map[string]HookCard, len(cards))
+	for _, c := range cards {
+		byID[c.ID] = c
+	}
+	var out []PreGenCharacter
+	for _, s := range BuiltInPreGens() {
+		ch, err := BuildPreGen(s, byID)
+		if err != nil {
+			return nil, err
+		}
+		if strings.Contains(ch.AlignSummary, "Evil") {
+			continue
+		}
+		out = append(out, ch)
+	}
+	for _, s := range BookletExtraPreGens() {
+		ch, err := BuildPreGen(s, byID)
+		if err != nil {
+			return nil, err
+		}
+		if strings.Contains(ch.AlignSummary, "Evil") {
+			return nil, fmt.Errorf("booklet build %s unexpectedly aligned %s", ch.Name, ch.AlignSummary)
+		}
+		out = append(out, ch)
+	}
+	return out, nil
+}
+
 // BuildAllPreGens builds and returns all 6 built-in example characters from the deck.
 func BuildAllPreGens(cards []HookCard) ([]PreGenCharacter, error) {
 	byID := make(map[string]HookCard, len(cards))

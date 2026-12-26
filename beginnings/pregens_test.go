@@ -87,3 +87,72 @@ func TestRenderPreGensHTML_DeterministicAndThreePages(t *testing.T) {
 		}
 	}
 }
+
+func TestBookletPreGens_TwelveNonEvilWithinCaps(t *testing.T) {
+	cards, err := LoadCardsFromDir("cards")
+	if err != nil {
+		t.Fatalf("LoadCardsFromDir(cards) failed: %v", err)
+	}
+	pregens, err := BuildBookletPreGens(cards)
+	if err != nil {
+		t.Fatalf("BuildBookletPreGens failed: %v", err)
+	}
+	if len(pregens) != 12 {
+		t.Fatalf("expected 12 booklet pre-gen characters, got %d", len(pregens))
+	}
+
+	seenArch := make(map[string]bool)
+	for _, pg := range pregens {
+		seenArch[pg.Archetype] = true
+		if len(pg.Hooks) != 9 {
+			t.Errorf("%s: expected 9 hooks, got %d", pg.Name, len(pg.Hooks))
+		}
+		if strings.Contains(pg.AlignSummary, "Evil") {
+			t.Errorf("%s: booklet build must not be Evil-aligned, got %q", pg.Name, pg.AlignSummary)
+		}
+		for _, pool := range ValidStatusPools {
+			v := pg.PoolMap[pool]
+			if v < MinStatusPool || v > MaxStatusPool {
+				t.Errorf("%s: status pool %s=%d outside %d..%d", pg.Name, pool, v, MinStatusPool, MaxStatusPool)
+			}
+		}
+		for _, attr := range ValidAttributes {
+			v := pg.AttrMap[attr]
+			if v < MinAttribute || v > MaxAttribute {
+				t.Errorf("%s: attribute %s=%d outside %d..%d", pg.Name, attr, v, MinAttribute, MaxAttribute)
+			}
+		}
+		for _, sk := range ValidSkills {
+			v := pg.SkillMap[sk]
+			if v < MinSkillRank || v > MaxSkillRank {
+				t.Errorf("%s: skill %s=%d outside %d..%d", pg.Name, sk, v, MinSkillRank, MaxSkillRank)
+			}
+		}
+		alignSum := 0
+		for _, c := range pg.AlignMap {
+			alignSum += c
+		}
+		if alignSum != 9 {
+			t.Errorf("%s: alignment tally sum=%d, want 9", pg.Name, alignSum)
+		}
+	}
+
+	for _, want := range []string{
+		"The Sworn Knight",
+		"The Bookish Arcanist",
+		"The Woods-Wise Ranger",
+		"The Charming Troubadour",
+		"The Iron Bulwark",
+		"The Oathbound Paladin",
+		"The Storm-Born Sorcerer",
+		"The Wildwarden Druid",
+		"The Wayfarer Monk",
+		"The Silver-Tongued Duelist",
+		"The Hearthside Cleric",
+		"The Clockwork Artificer",
+	} {
+		if !seenArch[want] {
+			t.Errorf("booklet pre-gens missing archetype %q", want)
+		}
+	}
+}

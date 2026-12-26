@@ -1,7 +1,9 @@
-// Command printrules generates the 4-page ink-saving US Letter printable
-// Beginnings booklet (rules, Beginnings worksheet, and 4 non-Evil example builds).
-// Pass -booklet to emit pages in saddle-stitch order (4, 1, 2, 3) with mirrored
-// spine/outer margins and outer-corner page numbers for pasting onto spreads.
+// Command printrules generates the 8-page ink-saving US Letter printable
+// Beginnings booklet (front cover rules, 12 non-Evil example builds across
+// pages 2-7, and borderless back cover Beginnings worksheet on page 8).
+// Pass -booklet to emit pages in saddle-stitch order (8, 1, 2, 7, 6, 3, 4, 5)
+// with mirrored spine/outer margins and outer-corner page numbers for pasting
+// onto facing spreads.
 package main
 
 import (
@@ -16,7 +18,7 @@ import (
 func main() {
 	dir := flag.String("dir", "beginnings/cards", "directory containing Story Hook card JSON files")
 	outPath := flag.String("out", "beginnings/print/rules.html", "output path for printable rules packet HTML")
-	booklet := flag.Bool("booklet", false, "emit pages in saddle-stitch booklet order (4, 1, 2, 3) with mirrored margins")
+	booklet := flag.Bool("booklet", false, "emit pages in saddle-stitch booklet order (8, 1, 2, 7, 6, 3, 4, 5) with mirrored margins")
 	flag.Parse()
 
 	cards, err := beginnings.LoadCardsFromDir(*dir)
@@ -24,9 +26,9 @@ func main() {
 		fmt.Fprintf(os.Stderr, "error loading cards from %s: %v\n", *dir, err)
 		os.Exit(1)
 	}
-	pregens, err := beginnings.BuildAllPreGens(cards)
+	pregens, err := beginnings.BuildBookletPreGens(cards)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error building example characters: %v\n", err)
+		fmt.Fprintf(os.Stderr, "error building booklet example characters: %v\n", err)
 		os.Exit(1)
 	}
 
@@ -47,9 +49,9 @@ func main() {
 		os.Exit(1)
 	}
 
-	mode := "reading order (1, 2, 3, 4)"
+	mode := "reading order (1, 2, 3, 4, 5, 6, 7, 8)"
 	if *booklet {
-		mode = "booklet order (4, 1, 2, 3)"
+		mode = "booklet order (8, 1, 2, 7, 6, 3, 4, 5)"
 	}
-	fmt.Printf("Generated %s in %s (%d total pre-gen(s); Evil-aligned examples omitted).\n", *outPath, mode, len(pregens))
+	fmt.Printf("Generated %s in %s (%d non-Evil booklet pre-gen(s)).\n", *outPath, mode, len(pregens))
 }
