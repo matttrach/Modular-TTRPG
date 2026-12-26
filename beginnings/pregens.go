@@ -514,7 +514,7 @@ type pregenViewData struct {
 }
 
 // RenderPreGensHTML renders 3 ink-saving US Letter pages (2 half-page pre-gen
-// character sheets per page with a dashed cut line across the middle).
+// character sheets per page with a subtle horizontal divider across the middle).
 func RenderPreGensHTML(w io.Writer, chars []PreGenCharacter) error {
 	var pages []pregenPage
 	total := (len(chars) + 1) / 2
@@ -609,15 +609,16 @@ var pregensTmpl = template.Must(template.New("pregens").Parse(`<!DOCTYPE html>
     padding: 2mm 0;
   }
 
-  .cut-line {
-    border-top: 0.7pt dashed #888888;
-    text-align: center;
+  .build-divider {
     height: 8mm;
-    line-height: 8mm;
-    font-size: 6.4pt;
-    color: #777777;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    position: relative;
+  }
+  .build-divider-rule {
+    border-top: 0.6pt solid #cccccc;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 4mm;
   }
 
   .card {
@@ -860,7 +861,7 @@ var pregensTmpl = template.Must(template.New("pregens").Parse(`<!DOCTYPE html>
   <div class="toolbar">
     <table>
       <tr>
-        <td><strong>Beginnings — Example Characters</strong> <span style="color:#666666;margin-left:6px;">{{.Count}} ready-to-play pre-gens · Cut on dashed line</span></td>
+        <td><strong>Beginnings — Example Characters</strong> <span style="color:#666666;margin-left:6px;">{{.Count}} ready-to-play pre-gens</span></td>
         <td class="btn-cell"><button type="button" onclick="window.print()">Print Pre-Gens</button></td>
       </tr>
     </table>
@@ -871,7 +872,7 @@ var pregensTmpl = template.Must(template.New("pregens").Parse(`<!DOCTYPE html>
     <div class="half-slot">
       {{template "pregenCard" .Top}}
     </div>
-    <div class="cut-line">&#9986; Cut along dashed line &middot; Pre-Gen Characters &middot; Page {{.Number}} / {{.Total}} &#9986;</div>
+    <div class="build-divider"><div class="build-divider-rule"></div></div>
     <div class="half-slot">
       {{if .Bottom}}{{template "pregenCard" .Bottom}}{{end}}
     </div>

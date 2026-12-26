@@ -9,7 +9,6 @@ import (
 type rulesPreGenPage struct {
 	PageNumber int
 	TotalPages int
-	CutLabel   string
 	Top        PreGenCharacter
 	Bottom     *PreGenCharacter
 	IsVerso    bool
@@ -59,7 +58,7 @@ func RenderRulesPacketHTML(w io.Writer, pregens []PreGenCharacter) error {
 // RenderRulesPacketWithCardsHTML renders a cohesive, ink-saving, 8-page US Letter
 // printable Beginnings booklet:
 //   - Page 1 (Front Cover): BEGINNINGS rules
-//   - Pages 2-7 (Center): 12 non-Evil verified example builds (2 per page with cut line)
+//   - Pages 2-7 (Center): 12 non-Evil verified example builds (2 per page)
 //   - Page 8 (Back Cover): Borderless maximized BEGINNINGS WORKSHEET (216 paths + tally)
 //
 // Uses WeasyPrint 61-safe HTML tables only.
@@ -88,7 +87,6 @@ func RenderRulesPacketBookletHTML(w io.Writer, cards []HookCard, pregens []PreGe
 		p := rulesPreGenPage{
 			PageNumber: pageNum,
 			TotalPages: totalPages,
-			CutLabel:   "Cut along dashed line",
 			Top:        filtered[i],
 			IsVerso:    booklet && pageNum%2 == 0,
 			IsRecto:    booklet && pageNum%2 == 1,
@@ -550,28 +548,16 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
     position: relative;
   }
 
-  .cut-line {
+  .build-divider {
     height: 8.5mm;
     position: relative;
-    text-align: center;
   }
-  .cut-rule {
-    border-top: 0.8pt dashed #888888;
+  .build-divider-rule {
+    border-top: 0.6pt solid #cccccc;
     position: absolute;
     left: 0;
     right: 0;
     top: 4.2mm;
-  }
-  .cut-label {
-    display: inline-block;
-    background: #ffffff;
-    padding: 0 7pt;
-    font-size: 6.5pt;
-    color: #666666;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    position: relative;
-    top: 2.3mm;
   }
 
   table.pg-head {
@@ -952,9 +938,8 @@ var rulesTmpl = template.Must(template.New("rules").Parse(`<!DOCTYPE html>
         </table>
 
         {{template "pgCardRules" .PreGen.Top}}
-        <div class="cut-line">
-          <div class="cut-rule"></div>
-          <div class="cut-label">&#9986; {{.PreGen.CutLabel}} &#9986;</div>
+        <div class="build-divider">
+          <div class="build-divider-rule"></div>
         </div>
         {{if .PreGen.Bottom}}
         {{template "pgCardRules" .PreGen.Bottom}}
