@@ -507,53 +507,53 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
   }
 
   .mods {
-    line-height: 1.05;
+    font-size: 8pt;
+    line-height: 1.14;
+    padding-top: 0.25pt;
   }
 
   .mod {
-    display: inline-block;
+    display: inline;
     font-size: 8pt;
     font-weight: 700;
-    line-height: 1.02;
-    padding: 0.15pt 0.95pt;
-    margin: 0 0.5pt 0.45pt 0;
-    border: 0.55pt solid #585858;
-    background: #f5f5f5;
+    line-height: 1.14;
     color: #222222;
+    white-space: nowrap;
   }
 
   .mod.phys {
-    border-color: #9e3c3a;
-    background: #fdf5f5;
-    color: #6b2321;
+    color: #8e2a28;
   }
 
   .mod.ment {
-    border-color: #4a6b8a;
-    background: #f3f7fa;
-    color: #274159;
+    color: #2d4f73;
   }
 
   .mod.emot {
-    border-color: #c48a34;
-    background: #fdf8ed;
-    color: #7a5010;
+    color: #8f5b0a;
   }
 
   .mod.align {
-    border-color: #3f3f3f;
-    background: #efefef;
     color: #1f1f1f;
   }
 
   .mod.check {
-    border-color: #2b2b2b;
-    background: #ffffff;
     color: #1f1f1f;
   }
 
   .mod.neg {
-    border-style: dashed;
+    font-weight: 700;
+  }
+
+  .mod-sep {
+    font-size: 8pt;
+    font-weight: 400;
+    color: #777777;
+  }
+
+  .mod-sep.mod-bar {
+    color: #555555;
+    font-weight: 700;
   }
 
   .card-foot {
@@ -594,11 +594,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
           <span style="color:#666666;margin-left:6px;">{{.CardCount}} cards · {{.PageCount}} US Letter pages (3×3)</span>
         </td>
         <td class="legend">
-          <span class="mod phys">Physical</span>
-          <span class="mod ment">Mental</span>
-          <span class="mod emot">Emotional</span>
-          <span class="mod align">Alignment</span>
-          <span class="mod neg">-1 Bane (dashed)</span>
+          <span class="mod phys">Physical</span><span class="mod-sep"> &middot; </span><span class="mod ment">Mental</span><span class="mod-sep"> &middot; </span><span class="mod emot">Emotional</span><span class="mod-sep"> &middot; </span><span class="mod align">Alignment</span><span class="mod-sep"> &middot; </span><span class="mod check">DC Check</span>
         </td>
         <td class="btn-cell">
           <button type="button" onclick="window.print()">Print Cards</button>
@@ -634,9 +630,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
               <div class="path">
                 <div class="path-name">{{$p.Name}}</div>
                 {{if $p.CharacterHook}}<p class="hook-text">{{$p.CharacterHook}}</p>{{end}}
-                <div class="mods">
-                  {{range $p.Modifiers}}<span class="mod {{.Category}}{{if .IsNeg}} neg{{end}}">{{.Label}}</span>{{end}}
-                </div>
+                <div class="mods">{{range $j, $m := $p.Modifiers}}{{if $j}}{{if eq $m.Category "check"}}<span class="mod-sep mod-bar"> | </span>{{else}}<span class="mod-sep"> &middot; </span>{{end}}{{end}}<span class="mod {{$m.Category}}{{if $m.IsNeg}} neg{{end}}">{{$m.Label}}</span>{{end}}</div>
               </div>
               {{end}}{{end}}
               {{range $i, $p := .Paths}}{{if eq $i 1}}
@@ -644,9 +638,7 @@ var printableTmpl = template.Must(template.New("cards").Parse(`<!DOCTYPE html>
                 <div class="path">
                   <div class="path-name">{{$p.Name}}</div>
                   {{if $p.CharacterHook}}<p class="hook-text">{{$p.CharacterHook}}</p>{{end}}
-                  <div class="mods">
-                    {{range $p.Modifiers}}<span class="mod {{.Category}}{{if .IsNeg}} neg{{end}}">{{.Label}}</span>{{end}}
-                  </div>
+                  <div class="mods">{{range $j, $m := $p.Modifiers}}{{if $j}}{{if eq $m.Category "check"}}<span class="mod-sep mod-bar"> | </span>{{else}}<span class="mod-sep"> &middot; </span>{{end}}{{end}}<span class="mod {{$m.Category}}{{if $m.IsNeg}} neg{{end}}">{{$m.Label}}</span>{{end}}</div>
                 </div>
               </div>
               {{end}}{{end}}
